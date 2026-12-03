@@ -756,6 +756,10 @@ gap: 5px;
 margin-right: 5px;
 }
 .cancel-booking-btn:hover { background: linear-gradient(135deg, #C62828, #B71C1C); }
+.booking-record-card {
+background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
+border-right: 4px solid #5C6BC0 !important;
+}
 </style>
 </head>
 <body>
@@ -1488,6 +1492,16 @@ let activeCount = 0;
 snapshot.forEach(doc => {
 currentIds.add(doc.id);
 activeCount++;
+// إشعار السائق إذا اكتملت المقاعد في رحلته
+const data = doc.data();
+if (data.driverId === currentDriver?.uid) {
+if (data.bookedSeats >= data.totalSeats && !lastNotifiedFullTrips.has(doc.id)) {
+lastNotifiedFullTrips.add(doc.id);
+Utils.playSound('requestSound');
+showToast(`🎉 اكتملت مقاعد رحلتك! (${data.bookedSeats}/${data.totalSeats})`, 'success', 4000);
+showNotificationArrow('driverSavedSpecialBtn', 'tripFullArrow', 'green', '🔻');
+}
+}
 });
 if (!currentDriver) {
 updateDriverTripsCount(activeCount);
@@ -1534,6 +1548,7 @@ function stopDriverTripsListener() {
 if (driverTripsListener) { driverTripsListener(); driverTripsListener = null; }
 if (driverTripBookingsListener) { driverTripBookingsListener(); driverTripBookingsListener = null; }
 clearNotificationArrow('newTripArrow');
+clearNotificationArrow('tripFullArrow');
 const countEl = document.getElementById('driverTripsCount');
 if (countEl) countEl.remove();
 }
@@ -1872,7 +1887,7 @@ showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
 }
 async function completeDriverTrip(tripId) {
 if (!tripId) return;
-if (!confirm('⚠️ هل تريد تأكيد إكمال الرحلة؟\n\n• ستختفي الرحلة من قائمة الركاب الجدد\n• ستبقى ظاهرة فقط للركاب الذين حجزوا\n• لا يمكن التراجع عن هذا الإجراء')) return;
+if (!confirm('⚠️ هل تريد تأكيد إكمال الرحلة؟\n• ستختفي الرحلة من قائمة الركاب الجدد\n• ستبقى ظاهرة فقط للركاب الذين حجزوا\n• لا يمكن التراجع عن هذا الإجراء')) return;
 try {
 await db.collection('driverTrips').doc(tripId).update({
 status: 'completed',
@@ -1946,7 +1961,7 @@ list.innerHTML = '<div style="text-align:center;color:red">خطأ في التح�
 }
 }
 window.cancelSavedSpecialRequest = async function(reqId) {
-if (!confirm(`⚠️ هل أنت متأكد من إلغاء هذا الطلب المحجوز؟\n\nسيتم:\n• إزالة الطلب من قائمتك\n• إشعار الراكب فوراً بالإلغاء\n• إعادة تفعيل حسابك كمتاح`)) return;
+if (!confirm(`⚠️ هل أنت متأكد من إلغاء هذا الطلب المحجوز؟\nسيتم:\n• إزالة الطلب من قائمتك\n• إشعار الراكب فوراً بالإلغاء\n• إعادة تفعيل حسابك كمتاح`)) return;
 try {
 const doc = await db.collection('specialRequests').doc(reqId).get();
 if (!doc.exists) return;
@@ -2268,7 +2283,7 @@ list.innerHTML = html;
 } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center;color:red">خطأ في التحميل</div>'; }
 }
 window.negotiateSpecialRequest = async function(reqId, phone) {
-if(confirm(`هل تريد الاتصال بالعميل للتفاوض؟\n\nرقم الهاتف: ${phone}\n\nسيتم حجز الطلب لك مؤقتاً.`)) {
+if(confirm(`هل تريد الاتصال بالعميل للتفاوض؟\nرقم الهاتف: ${phone}\nسيتم حجز الطلب لك مؤقتاً.`)) {
 try {
 await db.collection('specialRequests').doc(reqId).update({
 status: 'negotiating',
@@ -3233,19 +3248,33 @@ const specialSnapshot = await db.collection('specialRequests')
 specialSnapshot.forEach(doc => {
 allRecords.push({ id: doc.id, type: 'special', ...doc.data() });
 });
+// Load Bookings for Passenger
+const bookingsSnapshot = await db.collection('driverTrips').limit(100).get();
+bookingsSnapshot.forEach(doc => {
+const data = doc.data();
+if (data.passengers && data.passengers.some(p => p.passengerId === currentUser.uid)) {
+const myBooking = data.passengers.find(p => p.passengerId === currentUser.uid);
+allRecords.push({
+id: doc.id,
+type: 'booking',
+...data,
+myBooking: myBooking
+});
+}
+});
 }
 if (allRecords.length === 0) {
 container.innerHTML = '<div class="empty-state" style="padding:20px;"><div class="icon">📂</div><p>لا توجد طلبات سابقة</p></div>';
 return;
 }
 allRecords.sort((a, b) => {
-const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
-const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : (a.myBooking?.bookedAt ? new Date(a.myBooking.bookedAt).getTime() : 0);
+const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : (b.myBooking?.bookedAt ? new Date(b.myBooking.bookedAt).getTime() : 0);
 return timeB - timeA;
 });
 let html = '';
 allRecords.forEach(r => {
-const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('ar-DZ') : '';
+const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('ar-DZ') : (r.myBooking?.bookedAt ? new Date(r.myBooking.bookedAt).toLocaleDateString('ar-DZ') : '');
 if (r.type === 'driverTrip') {
 const statusColor = r.status === 'active' ? '#FF7043' : '#43A047';
 const statusText = r.status === 'active' ? '🟢 نشطة' : '✅ مكتملة';
@@ -3263,6 +3292,28 @@ html += `<div class="record-card" style="margin-bottom:10px; border-right: 4px s
 </div>
 <div class="record-actions" style="padding-left: 50px;">
 <button class="record-action-btn edit" style="background: linear-gradient(135deg, #FF7043, #E64A19);" onclick="openDriverTripBookingsModal('${r.id}')">👥 عرض الحجوزات</button>
+</div>
+</div>`;
+} else if (r.type === 'booking') {
+const statusColor = r.status === 'active' ? '#5C6BC0' : '#43A047';
+const statusText = r.status === 'active' ? '🎫 محجوز' : '✅ مكتملة';
+const seatsBooked = r.myBooking?.seats || 1;
+html += `<div class="record-card booking-record-card" style="margin-bottom:10px; position: relative;">
+<div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+<span style="font-weight:700; font-size:0.9em;">🎫 حجز رحلة • ${date}</span>
+<span style="background:${statusColor}; color:white; padding:2px 8px; border-radius:10px; font-size:0.75em;">${statusText}</span>
+</div>
+<div style="font-size:0.85em; color:#555; margin-bottom:5px;">📍 من: ${r.pickup}</div>
+<div style="font-size:0.85em; color:#555; margin-bottom:5px;">🏁 إلى: ${r.destination}</div>
+<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #ddd; padding-top:8px;">
+<span style="font-weight:700; color:#5C6BC0;">💰 ${r.price} د.ج</span>
+<span style="font-size:0.8em;">💺 ${seatsBooked} مقعد</span>
+</div>
+<div style="font-size:0.8em; color:#666; margin-top:5px;">📅 ${r.date} | ⏰ ${r.time}</div>
+<div style="font-size:0.8em; color:#666; margin-top:3px;">👨‍✈️ ${r.driverName || 'السائق'} | 📞 ${r.driverPhone || 'غير متوفر'}</div>
+<div class="record-actions">
+<button class="record-action-btn edit" onclick="window.location.href='tel:${r.driverPhone}'">📞 اتصال</button>
+<button class="record-action-btn delete" onclick="cancelMyBooking('${r.id}')">❌ إلغاء الحجز</button>
 </div>
 </div>`;
 } else if (r.type === 'special') {
@@ -3328,6 +3379,30 @@ console.error(e);
 container.innerHTML = `<div style="text-align:center;color:red; padding:20px;">حدث خطأ في تحميل السجل</div>`;
 }
 }
+window.cancelMyBooking = async function(tripId) {
+if (!confirm('هل أنت متأكد من إلغاء حجزك لهذه الرحلة؟')) return;
+try {
+const tripRef = db.collection('driverTrips').doc(tripId);
+await db.runTransaction(async (transaction) => {
+const tripDoc = await transaction.get(tripRef);
+if (!tripDoc.exists) throw new Error('الرحلة غير موجودة');
+const data = tripDoc.data();
+const passengers = data.passengers || [];
+const newPassengers = passengers.filter(p => p.passengerId !== currentUser.uid);
+const removedPassenger = passengers.find(p => p.passengerId === currentUser.uid);
+const seatsToRemove = removedPassenger ? (removedPassenger.seats || 1) : 1;
+transaction.update(tripRef, {
+passengers: newPassengers,
+bookedSeats: firebase.firestore.FieldValue.increment(-seatsToRemove)
+});
+});
+showToast('✅ تم إلغاء الحجز بنجاح', 'success');
+loadUserHistory();
+} catch (e) {
+console.error(e);
+showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
+}
+};
 window.deleteRideRecord = async function(rideId, btnElement) {
 try {
 await db.collection('rideRequests').doc(rideId).delete();
@@ -3365,6 +3440,8 @@ const dType = MapUtils.getDriverIconType(newType);
 window.driverMarker = MapUtils.createMarker([currentDriver.location.lat, currentDriver.location.lng], dType, `<b>${newName}</b><br>${newType}`).addTo(map);
 }
 startDriverRequestListener();
+stopSpecialRequestsNotificationListener();
+startSpecialRequestsNotificationListener();
 document.getElementById('popupDriverName').textContent = `${newName} | ${newType}`;
 btn.textContent = '✅ تم الحفظ';
 btn.style.background = 'linear-gradient(135deg, #66BB6A, #43A047)';
