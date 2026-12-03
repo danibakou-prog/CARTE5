@@ -760,6 +760,70 @@ margin-right: 5px;
 background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
 border-right: 4px solid #5C6BC0 !important;
 }
+/* Chat List Styles */
+.chat-list-btn {
+    position: absolute;
+    top: 20px;
+    right: 90px; /* Adjusted for RTL layout next to user icon */
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #42A5F5, #1E88E5);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+.chat-list-btn:hover { transform: translateY(-2px) scale(1.05); }
+.chat-list-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+    z-index: 5500; display: none; align-items: center; justify-content: center;
+}
+.chat-list-modal.active { display: flex; }
+.chat-list-box {
+    background: white; width: 90%; max-width: 400px; height: 80vh;
+    border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; overflow: hidden;
+    animation: slideUp 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.chat-list-header {
+    padding: 18px 20px; background: linear-gradient(135deg, #42A5F5, #1E88E5);
+    color: white; display: flex; justify-content: space-between; align-items: center;
+}
+.chat-list-body { flex: 1; overflow-y: auto; background: #f9f9f9; padding: 10px; }
+.chat-list-item {
+    background: white; padding: 14px; border-radius: 14px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    border: 1px solid var(--border); transition: 0.2s; position: relative;
+}
+.chat-list-item:hover { background: #f0f8ff; transform: translateX(-4px); }
+.chat-list-item.unread { border-right: 4px solid #42A5F5; background: #E3F2FD; }
+.chat-avatar-circle {
+    width: 45px; height: 45px; border-radius: 50%; background: #eee;
+    display: flex; align-items: center; justify-content: center; font-size: 1.4em;
+}
+.chat-list-info { flex: 1; overflow: hidden; }
+.chat-list-name { font-weight: 700; font-size: 0.95em; color: #333; margin-bottom: 4px; }
+.chat-list-preview { font-size: 0.85em; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-list-meta { text-align: left; min-width: 50px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.chat-list-time { font-size: 0.75em; color: #999; }
+.chat-unread-badge {
+    background: #EF5350; color: white; font-size: 0.7em; font-weight: 700;
+    padding: 2px 6px; border-radius: 10px; min-width: 18px; text-align: center;
+}
+.chat-delete-btn {
+    background: #FFEBEE; color: #C62828; border: none; width: 30px; height: 30px;
+    border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 0.9em; transition: 0.2s; margin-right: 5px;
+}
+.chat-delete-btn:hover { background: #EF5350; color: white; }
 </style>
 </head>
 <body>
@@ -795,6 +859,8 @@ border-right: 4px solid #5C6BC0 !important;
 <div class="floating-controls">
 <div class="user-menu-container">
 <button class="user-icon-btn" id="userIconBtn" onclick="toggleUserMenu(event)">👤</button>
+<!-- NEW CHAT LIST BUTTON -->
+<button class="chat-list-btn" id="chatListBtn" onclick="openChatListModal()" title="المحادثات">💬<span id="globalChatBadge" class="btn-notification-count" style="display:none;">0</span></button>
 <button class="floating-locate-btn" id="locateRouteBtn" onclick="drawDriverToPassengerRoute()" title="عرض مسار السائق للراكب">🛣️</button>
 <button class="special-request-btn" id="passengerSpecialReqBtn" onclick="openSpecialRequestModal()" title="طلب خاص" style="display:none;">📂➕</button>
 <button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
@@ -1201,6 +1267,22 @@ border-right: 4px solid #5C6BC0 !important;
 </div>
 </div>
 </div>
+<!-- Chat List Modal HTML -->
+<div id="chatListModal" class="chat-list-modal">
+    <div class="chat-list-box">
+        <div class="chat-list-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="font-size:1.5em;">💬</div>
+                <div style="font-weight:800; font-size:1.1em;">المحادثات</div>
+            </div>
+            <button class="popup-close" onclick="closeChatListModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
+        </div>
+        <div class="chat-list-body" id="chatListContainer">
+            <div class="empty-state"><div class="icon">💬</div><p>لا توجد محادثات حالياً</p></div>
+        </div>
+    </div>
+</div>
+
 <audio id="requestSound" preload="auto"><source src="https://bigsoundbank.com/UPLOAD/ogg/2365.ogg" type="audio/ogg"><source src="https://bigsoundbank.com/UPLOAD/mp3/2365.mp3" type="audio/mpeg"></audio>
 <audio id="chatMessageSound" preload="auto"><source src="https://bigsoundbank.com/UPLOAD/mp3/2947.mp3" type="audio/mpeg"></audio>
 <audio id="searchingSound" loop preload="auto"><source src="https://bigsoundbank.com/UPLOAD/ogg/0396.ogg.ogg" type="audio/ogg"></audio>
@@ -1232,6 +1314,8 @@ let driverTripsFirstLoad = true;
 let currentBookingTripId = null;
 let currentViewingTripId = null;
 let driverTripBookingsListener = null;
+// Chat List Variables
+let chatListUnsubscribe = null;
 const FIXED_LOCATIONS = [
 { id: '01', name: 'وسط المدينة', lat: 35.633438, lng: 3.222985 },
 { id: 'مستشفى 60 سرير', name: 'مستشفى 60 سرير', lat: 35.620169, lng: 3.213308 },
@@ -3514,6 +3598,153 @@ document.addEventListener('click', function(e) {
 const menu = document.getElementById('userDropdownMenu'); const btn = document.getElementById('userIconBtn');
 if (menu.classList.contains('show') && !menu.contains(e.target) && !btn.contains(e.target)) { menu.classList.remove('show'); }
 }, {passive: true});
+
+// --- NEW CHAT LIST FUNCTIONS ---
+function openChatListModal() {
+    document.getElementById('chatListModal').classList.add('active');
+    loadChatList();
+}
+function closeChatListModal() {
+    document.getElementById('chatListModal').classList.remove('active');
+}
+async function loadChatList() {
+    if (!currentUser) return;
+    const container = document.getElementById('chatListContainer');
+    container.innerHTML = '<div style="text-align:center;padding:20px"><span class="spinner"></span> جاري التحميل...</div>';
+    
+    if (chatListUnsubscribe) chatListUnsubscribe();
+
+    // Query chats where I am either driver or passenger
+    chatListUnsubscribe = db.collection('chats')
+        .where(firebase.firestore.Filter.or(
+            firebase.firestore.Filter('driverId', '==', currentUser.uid),
+            firebase.firestore.Filter('passengerId', '==', currentUser.uid)
+        ))
+        .orderBy('lastUpdate', 'desc')
+        .onSnapshot(snapshot => {
+            if (snapshot.empty) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">💬</div><p>لا توجد محادثات حالياً</p></div>';
+                updateGlobalChatBadge(0);
+                return;
+            }
+            
+            let html = '';
+            let totalUnread = 0;
+            
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const isDriver = data.driverId === currentUser.uid;
+                const otherId = isDriver ? data.passengerId : data.driverId;
+                const rideId = data.rideId;
+                
+                // Get Name logic
+                let name = "جاري التحميل...";
+                let avatar = "👤";
+                
+                // Fetch name asynchronously (simplified for UI speed, ideally cached)
+                db.collection(isDriver ? 'users' : 'drivers').doc(otherId).get().then(uDoc => {
+                    if(uDoc.exists) {
+                        const uData = uDoc.data();
+                        const n = uData.carName || uData.email?.split('@')[0] || (isDriver ? 'الراكب' : 'السائق');
+                        const el = document.getElementById(`chat-name-${doc.id}`);
+                        if(el) el.textContent = n;
+                        const av = document.getElementById(`chat-av-${doc.id}`);
+                        if(av) av.textContent = isDriver ? '👤' : '🚕';
+                    }
+                });
+
+                // Unread Count
+                const unreadCount = data.unreadCount?.[currentUser.uid] || 0;
+                totalUnread += unreadCount;
+
+                const lastMsg = data.lastMessage || "لا توجد رسائل";
+                const timeStr = data.lastUpdate ? new Date(data.lastUpdate.seconds * 1000).toLocaleTimeString('ar-DZ', {hour:'2-digit', minute:'2-digit'}) : '';
+
+                html += `
+                <div class="chat-list-item ${unreadCount > 0 ? 'unread' : ''}" onclick="openChatFromList('${rideId}', '${otherId}', '${isDriver ? 'passenger' : 'driver'}')">
+                    <div class="chat-avatar-circle" id="chat-av-${doc.id}">${isDriver ? '🚕' : '👤'}</div>
+                    <div class="chat-list-info">
+                        <div class="chat-list-name" id="chat-name-${doc.id}">...</div>
+                        <div class="chat-list-preview">${lastMsg}</div>
+                    </div>
+                    <div class="chat-list-meta">
+                        <span class="chat-list-time">${timeStr}</span>
+                        ${unreadCount > 0 ? `<span class="chat-unread-badge">${unreadCount}</span>` : ''}
+                    </div>
+                    <button class="chat-delete-btn" onclick="event.stopPropagation(); deleteChat('${doc.id}', '${rideId}')">🗑️</button>
+                </div>`;
+            });
+            
+            container.innerHTML = html;
+            updateGlobalChatBadge(totalUnread);
+        }, err => {
+            console.error(err);
+            container.innerHTML = '<div style="text-align:center;color:red">خطأ في تحميل المحادثات</div>';
+        });
+}
+
+async function deleteChat(chatId, rideId) {
+    if(!confirm('هل تريد حذف هذه المحادثة؟')) return;
+    try {
+        // Delete messages subcollection first (optional, but cleaner)
+        const msgs = await db.collection('chats').doc(chatId).collection('messages').get();
+        const batch = db.batch();
+        msgs.forEach(doc => batch.delete(doc.ref));
+        await batch.commit();
+        
+        // Delete chat doc
+        await db.collection('chats').doc(chatId).delete();
+        showToast('تم حذف المحادثة', 'success');
+    } catch(e) {
+        console.error(e);
+        showToast('حدث خطأ', 'error');
+    }
+}
+
+function updateGlobalChatBadge(count) {
+    const badge = document.getElementById('globalChatBadge');
+    if (count > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = count > 9 ? '9+' : count;
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+async function openChatFromList(rideId, otherId, role) {
+    closeChatListModal();
+    
+    // Mark as read locally before opening
+    const cid = `chat_${rideId}`;
+    await db.collection('chats').doc(cid).update({
+        [`unreadCount.${currentUser.uid}`]: 0
+    });
+
+    // Fetch ride data to pass to showChatInterface
+    const rideDoc = await db.collection('rideRequests').doc(rideId).get();
+    let rideData = null;
+    if (rideDoc.exists) {
+        rideData = rideDoc.data();
+    } else {
+        // Fallback if ride deleted but chat exists
+        rideData = { id: rideId, pickup: {}, destination: {} };
+    }
+
+    // Determine name
+    let name = "...";
+    if (role === 'driver') {
+        // I am driver, other is passenger
+        const u = await db.collection('users').doc(otherId).get();
+        if(u.exists) name = u.data().email?.split('@')[0] || 'الراكب';
+    } else {
+        // I am passenger, other is driver
+        const d = await db.collection('drivers').doc(otherId).get();
+        if(d.exists) name = d.data().carName || d.data().email?.split('@')[0] || 'السائق';
+    }
+
+    showChatInterface(rideId, currentUser.uid, otherId, role, name, rideData);
+}
+
 window.onload=initFirebase;
 </script>
 </body>
