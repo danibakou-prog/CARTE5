@@ -2252,6 +2252,8 @@ html += `
 </div>
 <div class="req-actions">
 <button class="req-btn accept-btn" style="background:linear-gradient(135deg, #42A5F5, #1E88E5)" onclick="negotiateSpecialRequest('${r.id}', '${r.passengerPhone}')">📞 اتصال للتفاوض</button>
+<button class="req-btn accept-btn" onclick="confirmSpecialRequest('${r.id}')">✅ تأكيد الحجز</button>
+<button class="req-btn decline-btn" onclick="rejectSpecialRequest('${r.id}')">❌ رفض</button>
 </div>
 </div>`;
 });
@@ -2274,6 +2276,7 @@ html += `
 <span>💰 ${r.price} د.ج</span>
 </div>
 <div class="req-actions">
+<button class="req-btn accept-btn" style="background:linear-gradient(135deg, #42A5F5, #1E88E5)" onclick="negotiateSpecialRequest('${r.id}', '${r.passengerPhone}')">📞 اتصال مجدداً</button>
 <button class="req-btn accept-btn" onclick="confirmSpecialRequest('${r.id}')">✅ تأكيد الحجز</button>
 <button class="req-btn decline-btn" onclick="cancelNegotiation('${r.id}')">❌ إلغاء التفاوض</button>
 </div>
@@ -2283,16 +2286,8 @@ list.innerHTML = html;
 } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center;color:red">خطأ في التحميل</div>'; }
 }
 window.negotiateSpecialRequest = async function(reqId, phone) {
-if(confirm(`هل تريد الاتصال بالعميل للتفاوض؟\nرقم الهاتف: ${phone}\nسيتم حجز الطلب لك مؤقتاً.`)) {
-try {
-await db.collection('specialRequests').doc(reqId).update({
-status: 'negotiating',
-negotiatingWith: currentDriver.uid
-});
+// تم التعديل: فتح الهاتف فقط دون تغيير الحالة في قاعدة البيانات ليبقى الطلب ظاهراً
 window.location.href = `tel:${phone}`;
-loadSpecialRequestsForDriver();
-} catch(e) { console.error(e); }
-}
 };
 window.confirmSpecialRequest = async function(reqId) {
 if(confirm('هل أنت متأكد من تأكيد هذا الطلب؟ سيتم تحويله إلى رحلة مقبولة وإنشاء محادثة.')) {
@@ -2355,6 +2350,12 @@ loadRequests();
 } catch(e) {
 console.error(e);
 }
+}
+};
+window.rejectSpecialRequest = async function(reqId) {
+if(confirm('هل تريد رفض هذا الطلب؟ سيعود للظهور للعامة.')) {
+// لا نفعل شيئاً لأن الطلب أصلاً عام (pending)، فقط نخفيه محلياً أو نتركه
+loadSpecialRequestsForDriver(); // إعادة تحميل لتحديث العرض إذا لزم الأمر
 }
 };
 window.cancelNegotiation = async function(reqId) {
