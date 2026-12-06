@@ -29,8 +29,8 @@ body { background: #f0f0f0; height: 100vh; width: 100vw; overflow: hidden; color
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .floating-controls { position: absolute; top: 20px; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 24px; pointer-events: none; }
 .floating-controls > * { pointer-events: auto; }
-.user-menu-container { position: relative; order: 1; }
-.user-icon-btn {
+.user-menu-container { position: relative; order: 1; display: flex; gap: 10px; }
+.user-icon-btn, .chat-list-btn {
 background: linear-gradient(135deg, rgba(156, 205, 50, 0.15), rgba(124, 179, 66, 0.25));
 backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
 border: 1px solid rgba(255,255,255,0.8);
@@ -43,14 +43,19 @@ color: #2e5c18;
 position: relative;
 overflow: hidden;
 }
+.chat-list-btn {
+    background: linear-gradient(135deg, #42A5F5, #1E88E5);
+    color: white;
+    border-color: rgba(255,255,255,0.5);
+}
 .user-icon-btn::before {
 content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
 background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
 transform: rotate(45deg); animation: glassShine 4s infinite; pointer-events: none;
 }
 @keyframes glassShine { 0% { transform: translateX(-100%) rotate(45deg); } 20%, 100% { transform: translateX(100%) rotate(45deg); } }
-.user-icon-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 25px rgba(156, 205, 50, 0.4); background: linear-gradient(135deg, rgba(156, 205, 50, 0.25), rgba(124, 179, 66, 0.35)); border-color: var(--primary); }
-.user-icon-btn:active { transform: scale(0.95); }
+.user-icon-btn:hover, .chat-list-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 25px rgba(156, 205, 50, 0.4); }
+.user-icon-btn:active, .chat-list-btn:active { transform: scale(0.95); }
 .floating-locate-btn {
 position: absolute; top: 68px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #29B6F6, #0288D1);
@@ -761,26 +766,6 @@ background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
 border-right: 4px solid #5C6BC0 !important;
 }
 /* Chat List Styles */
-.chat-list-btn {
-    position: absolute;
-    top: 20px;
-    right: 90px; /* Adjusted for RTL layout next to user icon */
-    width: 56px;
-    height: 56px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #42A5F5, #1E88E5);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.8);
-    box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.6em;
-    cursor: pointer;
-    z-index: 1001;
-    transition: all 0.3s ease;
-}
-.chat-list-btn:hover { transform: translateY(-2px) scale(1.05); }
 .chat-list-modal {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
@@ -859,15 +844,7 @@ border-right: 4px solid #5C6BC0 !important;
 <div class="floating-controls">
 <div class="user-menu-container">
 <button class="user-icon-btn" id="userIconBtn" onclick="toggleUserMenu(event)">👤</button>
-<!-- NEW CHAT LIST BUTTON -->
 <button class="chat-list-btn" id="chatListBtn" onclick="openChatListModal()" title="المحادثات">💬<span id="globalChatBadge" class="btn-notification-count" style="display:none;">0</span></button>
-<button class="floating-locate-btn" id="locateRouteBtn" onclick="drawDriverToPassengerRoute()" title="عرض مسار السائق للراكب">🛣️</button>
-<button class="special-request-btn" id="passengerSpecialReqBtn" onclick="openSpecialRequestModal()" title="طلب خاص" style="display:none;">📂➕</button>
-<button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
-<button class="special-request-btn" id="driverSpecialReqBtn" onclick="openDriverSpecialRequestsModal()" title="استقبال الطلبات الخاصة" style="display:none;">📂📨</button>
-<button class="saved-special-btn" id="driverSavedSpecialBtn" onclick="openDriverSavedSpecialModal()" title="الطلبات المحجوزة المؤكدة" style="display:none;">💼✅</button>
-<button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">🚌</button>
-<button class="view-trips-btn" id="passengerViewTripsBtn" onclick="openViewTripsModal()" title="رحلات السائقين المتاحة" style="display:none;">🚌</button>
 <div class="dropdown-menu" id="userDropdownMenu">
 <div class="dropdown-header">
 <span style="font-weight:700;" id="menuUserName">المستخدم</span>
@@ -1267,7 +1244,7 @@ border-right: 4px solid #5C6BC0 !important;
 </div>
 </div>
 </div>
-<!-- Chat List Modal HTML -->
+<!-- Chat List Modal -->
 <div id="chatListModal" class="chat-list-modal">
     <div class="chat-list-box">
         <div class="chat-list-header">
@@ -1971,7 +1948,7 @@ showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
 }
 async function completeDriverTrip(tripId) {
 if (!tripId) return;
-if (!confirm('⚠️ هل تريد تأكيد إكمال الرحلة؟\n• ستختفي الرحلة من قائمة الركاب الجدد\n• ستبقى ظاهرة فقط للركاب الذين حجزوا\n• لا يمكن التراجع عن هذا الإجراء')) return;
+if (!confirm('⚠️ هل تريد تأكيد إكمال الرحلة؟ • ستختفي الرحلة من قائمة الركاب الجدد • ستبقى ظاهرة فقط للركاب الذين حجزوا • لا يمكن التراجع عن هذا الإجراء')) return;
 try {
 await db.collection('driverTrips').doc(tripId).update({
 status: 'completed',
@@ -2045,7 +2022,7 @@ list.innerHTML = '<div style="text-align:center;color:red">خطأ في التح�
 }
 }
 window.cancelSavedSpecialRequest = async function(reqId) {
-if (!confirm(`⚠️ هل أنت متأكد من إلغاء هذا الطلب المحجوز؟\nسيتم:\n• إزالة الطلب من قائمتك\n• إشعار الراكب فوراً بالإلغاء\n• إعادة تفعيل حسابك كمتاح`)) return;
+if (!confirm('⚠️ هل أنت متأكد من إلغاء هذا الطلب المحجوز؟ سيتم: • إزالة الطلب من قائمتك • إشعار الراكب فوراً بالإلغاء • إعادة تفعيل حسابك كمتاح')) return;
 try {
 const doc = await db.collection('specialRequests').doc(reqId).get();
 if (!doc.exists) return;
