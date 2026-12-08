@@ -29,7 +29,15 @@ body { background: #f0f0f0; height: 100vh; width: 100vw; overflow: hidden; color
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .floating-controls { position: absolute; top: 20px; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 24px; pointer-events: none; }
 .floating-controls > * { pointer-events: auto; }
-.user-menu-container { position: relative; order: 1; display: flex; gap: 10px; }
+
+/* User Menu & Chat Container */
+.user-menu-container { 
+    position: relative; 
+    order: 1; 
+    display: flex; 
+    gap: 10px; /* Space between User Icon and Chat Icon */
+}
+
 .user-icon-btn {
 background: linear-gradient(135deg, rgba(156, 205, 50, 0.15), rgba(124, 179, 66, 0.25));
 backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
@@ -69,37 +77,48 @@ transform: rotate(45deg); animation: glassShine 4s infinite; pointer-events: non
 }
 .chat-list-btn:hover { transform: translateY(-2px) scale(1.05); }
 
+/* Vertical Column for other buttons under User Menu */
+.vertical-actions-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: absolute;
+    top: 68px; /* Below the user/chat icons */
+    left: 0;
+    z-index: 999;
+}
+
 .floating-locate-btn {
-position: absolute; top: 68px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #29B6F6, #0288D1);
 color: white; border: 2px solid rgba(255,255,255,0.9);
 box-shadow: 0 6px 20px rgba(2, 136, 209, 0.4);
 display: flex; align-items: center; justify-content: center;
-font-size: 1.4em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+font-size: 1.4em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .floating-locate-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(2, 136, 209, 0.6); }
 .floating-locate-btn:active { transform: scale(0.95); }
 .special-request-btn {
-position: absolute; top: 124px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #AB47BC, #8E24AA); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(142, 36, 170, 0.4); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .special-request-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(142, 36, 170, 0.6); }
 .special-request-btn:active { transform: scale(0.95); }
 .saved-special-btn {
-position: absolute; top: 180px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #26A69A, #00897B); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(0, 137, 123, 0.4); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .saved-special-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(0, 137, 123, 0.6); }
 .saved-special-btn:active { transform: scale(0.95); }
 .report-btn {
-position: absolute; top: 236px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #FFD54F, #FFC107); color: #1B1B1B; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(255, 193, 7, 0.45); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 animation: pulse-yellow-soft 3s infinite;
 }
 @keyframes pulse-yellow-soft {
@@ -109,10 +128,10 @@ animation: pulse-yellow-soft 3s infinite;
 .report-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(255, 193, 7, 0.7); }
 .report-btn:active { transform: scale(0.95); }
 .create-trip-btn {
-position: absolute; top: 292px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #FF7043, #E64A19); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(230, 74, 25, 0.45); display: flex; align-items: center; justify-content: center;
-font-size: 1.5em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+font-size: 1.5em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 font-weight: 900;
 animation: pulse-orange-soft 3s infinite;
 }
@@ -123,10 +142,10 @@ animation: pulse-orange-soft 3s infinite;
 .create-trip-btn:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 8px 25px rgba(230, 74, 25, 0.7); }
 .create-trip-btn:active { transform: scale(0.95); }
 .view-trips-btn {
-position: absolute; top: 348px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(57, 73, 171, 0.45); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 animation: pulse-indigo-soft 3s infinite;
 }
 @keyframes pulse-indigo-soft {
@@ -859,19 +878,24 @@ border-right: 4px solid #5C6BC0 !important;
 <div class="user-menu-container">
     <!-- User Icon -->
     <button class="user-icon-btn" id="userIconBtn" onclick="toggleUserMenu(event)">👤</button>
+    
     <!-- Chat List Icon -->
     <button class="chat-list-btn" id="chatListBtn" onclick="openChatListModal()" title="المحادثات">
         💬
         <span id="globalChatBadge" class="btn-notification-count" style="display:none;">0</span>
     </button>
+    
+    <!-- Vertical Column for other buttons -->
+    <div class="vertical-actions-col">
+        <button class="floating-locate-btn" id="locateRouteBtn" onclick="drawDriverToPassengerRoute()" title="عرض مسار السائق للراكب">🛣️</button>
+        <button class="special-request-btn" id="passengerSpecialReqBtn" onclick="openSpecialRequestModal()" title="طلب خاص" style="display:none;">📂➕</button>
+        <button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
+        <button class="special-request-btn" id="driverSpecialReqBtn" onclick="openDriverSpecialRequestsModal()" title="استقبال الطلبات الخاصة" style="display:none;">📂📨</button>
+        <button class="saved-special-btn" id="driverSavedSpecialBtn" onclick="openDriverSavedSpecialModal()" title="الطلبات المحجوزة المؤكدة" style="display:none;">💼✅</button>
+        <button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">🚌</button>
+        <button class="view-trips-btn" id="passengerViewTripsBtn" onclick="openViewTripsModal()" title="رحلات السائقين المتاحة" style="display:none;">🚌</button>
+    </div>
 
-    <button class="floating-locate-btn" id="locateRouteBtn" onclick="drawDriverToPassengerRoute()" title="عرض مسار السائق للراكب">🛣️</button>
-    <button class="special-request-btn" id="passengerSpecialReqBtn" onclick="openSpecialRequestModal()" title="طلب خاص" style="display:none;">📂➕</button>
-    <button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
-    <button class="special-request-btn" id="driverSpecialReqBtn" onclick="openDriverSpecialRequestsModal()" title="استقبال الطلبات الخاصة" style="display:none;">📂📨</button>
-    <button class="saved-special-btn" id="driverSavedSpecialBtn" onclick="openDriverSavedSpecialModal()" title="الطلبات المحجوزة المؤكدة" style="display:none;">💼✅</button>
-    <button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">🚌</button>
-    <button class="view-trips-btn" id="passengerViewTripsBtn" onclick="openViewTripsModal()" title="رحلات السائقين المتاحة" style="display:none;">🚌</button>
     <div class="dropdown-menu" id="userDropdownMenu">
     <div class="dropdown-header">
     <span style="font-weight:700;" id="menuUserName">المستخدم</span>
