@@ -29,15 +29,7 @@ body { background: #f0f0f0; height: 100vh; width: 100vw; overflow: hidden; color
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .floating-controls { position: absolute; top: 20px; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 24px; pointer-events: none; }
 .floating-controls > * { pointer-events: auto; }
-
-/* User Menu & Chat Container */
-.user-menu-container { 
-    position: relative; 
-    order: 1; 
-    display: flex; 
-    gap: 10px; /* Space between User Icon and Chat Icon */
-}
-
+.user-menu-container { position: relative; order: 1; }
 .user-icon-btn {
 background: linear-gradient(135deg, rgba(156, 205, 50, 0.15), rgba(124, 179, 66, 0.25));
 backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
@@ -59,66 +51,37 @@ transform: rotate(45deg); animation: glassShine 4s infinite; pointer-events: non
 @keyframes glassShine { 0% { transform: translateX(-100%) rotate(45deg); } 20%, 100% { transform: translateX(100%) rotate(45deg); } }
 .user-icon-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 25px rgba(156, 205, 50, 0.4); background: linear-gradient(135deg, rgba(156, 205, 50, 0.25), rgba(124, 179, 66, 0.35)); border-color: var(--primary); }
 .user-icon-btn:active { transform: scale(0.95); }
-
-/* Chat List Button Style */
-.chat-list-btn {
-    position: relative;
-    width: 56px; height: 56px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #42A5F5, #1E88E5);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.8);
-    box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.6em;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    z-index: 1001;
-}
-.chat-list-btn:hover { transform: translateY(-2px) scale(1.05); }
-
-/* Vertical Column for other buttons under User Menu */
-.vertical-actions-col {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    position: absolute;
-    top: 68px; /* Below the user/chat icons */
-    left: 0;
-    z-index: 999;
-}
-
 .floating-locate-btn {
-width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 68px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #29B6F6, #0288D1);
 color: white; border: 2px solid rgba(255,255,255,0.9);
 box-shadow: 0 6px 20px rgba(2, 136, 209, 0.4);
 display: flex; align-items: center; justify-content: center;
-font-size: 1.4em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+font-size: 1.4em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
 }
 .floating-locate-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(2, 136, 209, 0.6); }
 .floating-locate-btn:active { transform: scale(0.95); }
 .special-request-btn {
-width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 124px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #AB47BC, #8E24AA); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(142, 36, 170, 0.4); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
 }
 .special-request-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(142, 36, 170, 0.6); }
 .special-request-btn:active { transform: scale(0.95); }
 .saved-special-btn {
-width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 180px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #26A69A, #00897B); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(0, 137, 123, 0.4); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
 }
 .saved-special-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(0, 137, 123, 0.6); }
 .saved-special-btn:active { transform: scale(0.95); }
 .report-btn {
-width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 236px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #FFD54F, #FFC107); color: #1B1B1B; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(255, 193, 7, 0.45); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
 animation: pulse-yellow-soft 3s infinite;
 }
 @keyframes pulse-yellow-soft {
@@ -127,11 +90,12 @@ animation: pulse-yellow-soft 3s infinite;
 }
 .report-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(255, 193, 7, 0.7); }
 .report-btn:active { transform: scale(0.95); }
+/* ✅ زر إنشاء رحلة جماعية للسائق */
 .create-trip-btn {
-width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 292px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #FF7043, #E64A19); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(230, 74, 25, 0.45); display: flex; align-items: center; justify-content: center;
-font-size: 1.5em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+font-size: 1.5em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
 font-weight: 900;
 animation: pulse-orange-soft 3s infinite;
 }
@@ -141,11 +105,12 @@ animation: pulse-orange-soft 3s infinite;
 }
 .create-trip-btn:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 8px 25px rgba(230, 74, 25, 0.7); }
 .create-trip-btn:active { transform: scale(0.95); }
+/* ✅ زر عرض رحلات السائق للراكب */
 .view-trips-btn {
-width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 292px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(57, 73, 171, 0.45); display: flex; align-items: center; justify-content: center;
-font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
 animation: pulse-indigo-soft 3s infinite;
 }
 @keyframes pulse-indigo-soft {
@@ -577,6 +542,7 @@ to { opacity: 0; transform: translateY(-30px) scale(0.9); }
 .toast.hiding {
 animation: toastSlideUp 0.3s ease forwards;
 }
+/* ✅ أنماط جديدة لنافذة إنشاء رحلة السائق */
 .create-trip-modal-content {
 max-width: 420px;
 text-align: right;
@@ -600,6 +566,7 @@ padding: 14px;
 font-size: 0.95em;
 }
 .create-trip-submit-btn:hover { background: linear-gradient(135deg, #E64A19, #D84315); }
+/* ✅ أنماط جديدة لنافذة عرض رحلات السائق للراكب */
 .view-trips-modal {
 position: fixed;
 top: 0;
@@ -734,6 +701,7 @@ align-items: center;
 gap: 5px;
 }
 .complete-trip-btn:hover { background: linear-gradient(135deg, #2E7D32, #1B5E20); }
+/* ✅ بطاقة راكب محجوز */
 .booked-passenger-card {
 background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
 border-radius: 12px;
@@ -778,70 +746,6 @@ align-items: center;
 gap: 5px;
 }
 .call-passenger-btn:hover { background: linear-gradient(135deg, #43A047, #2E7D32); }
-.cancel-booking-btn {
-background: linear-gradient(135deg, #EF5350, #C62828);
-color: white;
-border: none;
-padding: 8px 14px;
-border-radius: 10px;
-font-weight: 700;
-font-size: 0.85em;
-cursor: pointer;
-display: inline-flex;
-align-items: center;
-gap: 5px;
-margin-right: 5px;
-}
-.cancel-booking-btn:hover { background: linear-gradient(135deg, #C62828, #B71C1C); }
-.booking-record-card {
-background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
-border-right: 4px solid #5C6BC0 !important;
-}
-
-/* Chat List Modal Styles */
-.chat-list-modal {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
-    z-index: 5500; display: none; align-items: center; justify-content: center;
-}
-.chat-list-modal.active { display: flex; }
-.chat-list-box {
-    background: white; width: 90%; max-width: 400px; height: 80vh;
-    border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.2);
-    display: flex; flex-direction: column; overflow: hidden;
-    animation: slideUp 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-}
-.chat-list-header {
-    padding: 18px 20px; background: linear-gradient(135deg, #42A5F5, #1E88E5);
-    color: white; display: flex; justify-content: space-between; align-items: center;
-}
-.chat-list-body { flex: 1; overflow-y: auto; background: #f9f9f9; padding: 10px; }
-.chat-list-item {
-    background: white; padding: 14px; border-radius: 14px; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 12px; cursor: pointer;
-    border: 1px solid var(--border); transition: 0.2s; position: relative;
-}
-.chat-list-item:hover { background: #f0f8ff; transform: translateX(-4px); }
-.chat-list-item.unread { border-right: 4px solid #42A5F5; background: #E3F2FD; }
-.chat-avatar-circle {
-    width: 45px; height: 45px; border-radius: 50%; background: #eee;
-    display: flex; align-items: center; justify-content: center; font-size: 1.4em;
-}
-.chat-list-info { flex: 1; overflow: hidden; }
-.chat-list-name { font-weight: 700; font-size: 0.95em; color: #333; margin-bottom: 4px; }
-.chat-list-preview { font-size: 0.85em; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chat-list-meta { text-align: left; min-width: 50px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-.chat-list-time { font-size: 0.75em; color: #999; }
-.chat-unread-badge {
-    background: #EF5350; color: white; font-size: 0.7em; font-weight: 700;
-    padding: 2px 6px; border-radius: 10px; min-width: 18px; text-align: center;
-}
-.chat-delete-btn {
-    background: #FFEBEE; color: #C62828; border: none; width: 30px; height: 30px;
-    border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    font-size: 0.9em; transition: 0.2s; margin-right: 5px;
-}
-.chat-delete-btn:hover { background: #EF5350; color: white; }
 </style>
 </head>
 <body>
@@ -876,442 +780,419 @@ border-right: 4px solid #5C6BC0 !important;
 <div id="view-request" class="view">
 <div class="floating-controls">
 <div class="user-menu-container">
-    <!-- User Icon -->
-    <button class="user-icon-btn" id="userIconBtn" onclick="toggleUserMenu(event)">👤</button>
-    
-    <!-- Chat List Icon -->
-    <button class="chat-list-btn" id="chatListBtn" onclick="openChatListModal()" title="المحادثات">
-        💬
-        <span id="globalChatBadge" class="btn-notification-count" style="display:none;">0</span>
-    </button>
-    
-    <!-- Vertical Column for other buttons -->
-    <div class="vertical-actions-col">
-        <button class="floating-locate-btn" id="locateRouteBtn" onclick="drawDriverToPassengerRoute()" title="عرض مسار السائق للراكب">🛣️</button>
-        <button class="special-request-btn" id="passengerSpecialReqBtn" onclick="openSpecialRequestModal()" title="طلب خاص" style="display:none;">📂➕</button>
-        <button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
-        <button class="special-request-btn" id="driverSpecialReqBtn" onclick="openDriverSpecialRequestsModal()" title="استقبال الطلبات الخاصة" style="display:none;">📂📨</button>
-        <button class="saved-special-btn" id="driverSavedSpecialBtn" onclick="openDriverSavedSpecialModal()" title="الطلبات المحجوزة المؤكدة" style="display:none;">💼✅</button>
-        <button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">🚌</button>
-        <button class="view-trips-btn" id="passengerViewTripsBtn" onclick="openViewTripsModal()" title="رحلات السائقين المتاحة" style="display:none;">🚌</button>
-    </div>
-
-    <div class="dropdown-menu" id="userDropdownMenu">
-    <div class="dropdown-header">
-    <span style="font-weight:700;" id="menuUserName">المستخدم</span>
-    <span class="logout-link" onclick="logoutUser()">خروج 🚪</span>
-    </div>
-    <div id="passengerMyRequestsTop" style="display:none; padding: 12px 15px; border-bottom: 1px solid var(--border); background: #f0fdf4;">
-    <button class="auth-btn" onclick="loadUserHistory(); document.getElementById('userDropdownMenu').classList.remove('show');" style="width:100%; font-size:0.95em; padding: 12px; background: linear-gradient(135deg, #4FC3F7, #29B6F6); color: #1B1B1B; border-radius: 12px; box-shadow: 0 2px 8px rgba(79, 195, 247, 0.3);">📜 طلباتي</button>
-    </div>
-    <div id="driverReceiveRequestsTop" style="display:none; padding: 12px 15px; border-bottom: 1px solid var(--border); background: #f0fdf4;">
-    <button class="auth-btn" onclick="openDriverRequestsModal(); document.getElementById('userDropdownMenu').classList.remove('show');" style="width:100%; font-size:0.95em; padding: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; border-radius: 12px; box-shadow: 0 2px 8px rgba(156, 205, 50, 0.3);">🚙 استقبال الطلبات</button>
-    </div>
-    <div class="dropdown-tabs">
-    <button class="dropdown-tab active" onclick="switchMenuTab('history')">📜 سجل الطلبات</button>
-    <button class="dropdown-tab" id="settingsTabBtn" onclick="switchMenuTab('settings')" style="display:none;">⚙️ إعدادات المركبة</button>
-    </div>
-    <div id="menuHistoryContent" class="dropdown-content"><div class="empty-state" style="padding:20px;"><div class="icon">📂</div><p>لا توجد طلبات سابقة</p></div></div>
-    <div id="menuSettingsContent" class="dropdown-content" style="display:none; padding:15px;">
-    <div class="form-group"><label>نوع المركبة</label><select id="menuCarType" class="auth-input"><option value="دراجة نارية">🏍️ دراجة نارية</option><option value="مريحة" selected>🚙 مريحة</option><option value="شاحنة نقل صغيرة">🚚 شاحنة نقل صغيرة</option><option value="عائلية">🚐 عائلية</option></select></div>
-    <div class="form-group"><label>اسم/لوحة السيارة</label><input type="text" id="menuCarName" class="auth-input" placeholder="مثال: سيارة أحمد - 12345"></div>
-    <button class="auth-btn" id="saveDriverProfileBtn" onclick="saveDriverProfileFromMenu()" style="padding:10px; font-size:0.9em; margin-top:5px;">💾 حفظ التغيرات</button>
-    </div>
-    </div>
-    </div>
-    <div class="toggle-mode-container">
-    <button class="register-car-btn" id="switchModeHeaderBtn" onclick="toggleUserRole()" style="display:none;">🔄 تبديل الوضع</button>
-    </div>
-    <div class="availability-container">
-    <button id="driverAvailabilityBtn" class="availability-btn available" onclick="toggleDriverStatus()" style="display:none;"><span class="status-dot"></span><span id="availabilityBtnText">متاح</span></button>
-    </div>
-    </div>
-    <div id="map"></div>
-    <button id="mainRequestBtn" class="fab-request-btn" onclick="toggleBottomSheet()"><span>🚖</span> اطلب سيارة الآن</button>
-    <div class="bottom-sheet-container">
-    <div class="bottom-sheet" id="requestSheet">
-    <div class="sheet-handle" onclick="toggleBottomSheet()" title="تصغير / تكبير"></div>
-    <div class="location-box">
-    <div class="loc-row">
-    <div class="loc-header"><span class="loc-icon">📍</span><span class="loc-label">موقع الانطلاق</span></div>
-    <div class="autocomplete">
-    <div class="loc-input-group">
-    <input type="text" class="loc-input" id="pickupInput" placeholder="اكتب عنوان الانطلاق..." autocomplete="off">
-    <button class="loc-btn gps-btn" id="gpsBtn" onclick="useGPS()">🛰️ GPS</button>
-    </div>
-    <div class="autocomplete-results" id="pickupResults"></div>
-    </div>
-    <div class="loc-coords" id="pickupCoords"><span class="coords-badge">📍 جاري التحديد...</span></div>
-    </div>
-    <div class="loc-row">
-    <div class="loc-header"><span class="loc-icon">🏁</span><span class="loc-label">الوجهة المطلوبة</span></div>
-    <div class="autocomplete">
-    <div class="loc-input-group">
-    <input type="text" class="loc-input" id="destInput" placeholder="اكتب عنوان الوجهة..." autocomplete="off">
-    <button class="loc-btn" id="mapBtn" onclick="enableMapClick()">🗺️ خريطة</button>
-    </div>
-    <div class="autocomplete-results" id="destResults"></div>
-    </div>
-    <div class="loc-coords" id="destCoords">انتظر تحديد الوجهة</div>
-    </div>
-    </div>
-    <div class="route-info" id="routeInfo" style="opacity: 0.4; pointer-events: none;">
-    <div class="info-card"><div class="val" id="distVal">---</div><div class="label">📏 المسافة</div></div>
-    <div class="info-card"><div class="val" id="timeVal">---</div><div class="label">⏱️ الوقت</div></div>
-    <div class="info-card"><div class="val" id="statusVal">---</div><div class="label">🟢 الحالة</div></div>
-    </div>
-    <div class="price-display" id="priceBox">اختر الوجهة أولاً لحساب السعر</div>
-    <div class="car-selector">
-    <div class="car-opt selected" onclick="selectCar(this, 'دراجة نارية', 10)"><div class="ico">🏍️</div><div class="name">دراجة نارية</div><div class="rate">10 د.ج/كم</div></div>
-    <div class="car-opt" onclick="selectCar(this, 'مريحة', 25)"><div class="ico">🚙</div><div class="name">مريحة</div><div class="rate">25 د.ج/كم</div></div>
-    <div class="car-opt" onclick="selectCar(this, 'شاحنة نقل صغيرة', 60)"><div class="ico">🚚</div><div class="name">شاحنة نقل صغيرة</div><div class="rate">60 د.ج/كم</div></div>
-    <div class="car-opt" onclick="selectCar(this, 'عائلية', 40)"><div class="ico">🚐</div><div class="name">عائلية</div><div class="rate">40 د.ج/كم</div></div>
-    </div>
-    <button class="book-btn" id="bookBtn" onclick="bookRide()" disabled>📱 تأكيد الطلب</button>
-    <div class="driver-card" id="driverCard" style="display:none;">
-    <div class="d-header">
-    <div class="d-avatar">👨✈️</div>
-    <div style="flex:1"><div class="d-name" id="dName">---</div><div class="d-meta" id="dMeta">---</div><div class="d-stars">⭐⭐⭐⭐⭐ (4.9)</div></div>
-    </div>
-    <div class="d-eta" id="dEta">جاري التحميل...</div>
-    <button class="cancel-btn" onclick="cancelRide()">❌ إلغاء الرحلة</button>
-    </div>
-    </div>
-    </div>
-    </div>
-    </div>
-    <div id="specialRequestModal" class="modal-overlay">
-    <div class="modal-content special-modal-content">
-    <button class="close-modal" onclick="closeSpecialRequestModal()">×</button>
-    <h3 id="specialModalTitle">📂 إنشاء طلب خاص</h3>
-    <div class="special-form-grid">
-    <div class="form-group special-full-width">
-    <label>📍 موقع الانطلاق</label>
-    <div class="autocomplete">
-    <input type="text" id="spPickup" class="auth-input" placeholder="اكتب العنوان..." autocomplete="off">
-    <div class="autocomplete-results" id="spPickupResults"></div>
-    </div>
-    </div>
-    <div class="form-group special-full-width">
-    <label>🏁 الوجهة</label>
-    <div class="autocomplete">
-    <input type="text" id="spDest" class="auth-input" placeholder="اكتب العنوان..." autocomplete="off">
-    <div class="autocomplete-results" id="spDestResults"></div>
-    </div>
-    </div>
-    <div class="form-group"><label>🚗 نوع المركبة</label>
-    <select id="spCarType" class="auth-input">
-    <option value="دراجة نارية">🏍️ دراجة نارية</option>
-    <option value="مريحة" selected>🚙 مريحة</option>
-    <option value="شاحنة نقل صغيرة">🚚 شاحنة نقل صغيرة</option>
-    <option value="عائلية">🚐 عائلية</option>
-    </select>
-    </div>
-    <div class="form-group"><label>💰 السعر</label><input type="number" id="spPrice" class="auth-input" placeholder="السعر"></div>
-    <div class="form-group"><label>📅 التاريخ</label><input type="date" id="spDate" class="auth-input"></div>
-    <div class="form-group"><label>⏰ الساعة</label><input type="time" id="spTime" class="auth-input"></div>
-    <div class="form-group special-full-width"><label>📞 رقم الهاتف</label><input type="tel" id="spPhone" class="auth-input" placeholder="رقم للتواصل"></div>
-    <div class="form-group special-full-width"><label>📝 تفاصيل إضافية</label><textarea id="spDesc" class="special-textarea" placeholder="شرح تفصيلي للطلب..."></textarea></div>
-    </div>
-    <button class="auth-btn special-submit-btn" id="specialSubmitBtn" onclick="submitSpecialRequest()">✅ إرسال الطلب للسائقين</button>
-    </div>
-    </div>
-    <div id="createTripModal" class="modal-overlay">
-    <div class="modal-content create-trip-modal-content">
-    <button class="close-modal" onclick="closeCreateTripModal()">×</button>
-    <h3>🚌 إنشاء رحلة جماعية</h3>
-    <div class="special-form-grid">
-    <div class="form-group special-full-width">
-    <label>📍 موقع الانطلاق</label>
-    <div class="autocomplete">
-    <input type="text" id="ctPickup" class="auth-input" placeholder="اكتب عنوان الانطلاق..." autocomplete="off">
-    <div class="autocomplete-results" id="ctPickupResults"></div>
-    </div>
-    </div>
-    <div class="form-group special-full-width">
-    <label>🏁 الوجهة</label>
-    <div class="autocomplete">
-    <input type="text" id="ctDest" class="auth-input" placeholder="اكتب عنوان الوجهة..." autocomplete="off">
-    <div class="autocomplete-results" id="ctDestResults"></div>
-    </div>
-    </div>
-    <div class="form-group">
-    <label>📅 التاريخ</label>
-    <input type="date" id="ctDate" class="auth-input">
-    </div>
-    <div class="form-group">
-    <label>⏰ الساعة</label>
-    <input type="time" id="ctTime" class="auth-input">
-    </div>
-    <div class="form-group">
-    <label>💰 السعر (للراكب)</label>
-    <input type="number" id="ctPrice" class="auth-input" placeholder="السعر بالدينار">
-    </div>
-    <div class="form-group">
-    <label>💺 عدد المقاعد</label>
-    <input type="number" id="ctSeats" class="auth-input" placeholder="عدد الركاب" min="1" max="20" value="4">
-    </div>
-    <div class="form-group special-full-width">
-    <label>📞 رقم هاتفك</label>
-    <input type="tel" id="ctPhone" class="auth-input" placeholder="رقم هاتفك للتواصل">
-    </div>
-    </div>
-    <button class="auth-btn create-trip-submit-btn" onclick="submitCreateTrip()">✅ نشر الرحلة للركاب</button>
-    </div>
-    </div>
-    <div id="viewTripsModal" class="view-trips-modal">
-    <div class="view-trips-box">
-    <div class="popup-header" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;">
-    <div style="display:flex; align-items:center; gap:10px;">
-    <div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🚌</div>
-    <div>
-    <div style="font-weight:800; font-size:0.95em;">رحلات السائقين المتاحة</div>
-    <div style="font-size:0.75em; opacity:0.9;" id="viewTripsSubtitle">اختر رحلتك واحجز مقعدك</div>
-    </div>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center;">
-    <span id="viewTripsCount" style="background: white; color: #3949AB; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid rgba(57, 73, 171, 0.3);">0</span>
-    <button class="popup-close" onclick="closeViewTripsModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
-    </div>
-    </div>
-    <div class="popup-body">
-    <div class="requests-list" id="viewTripsList">
-    <div class="empty-state"><div class="icon">🔍</div><p>لا توجد رحلات متاحة حالياً</p><button class="refresh-btn" onclick="loadAvailableTripsForPassenger()">🔄 تحديث</button></div>
-    </div>
-    <div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
-    <button class="refresh-btn" onclick="loadAvailableTripsForPassenger()" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white; font-weight: 700;">🔄 تحديث الرحلات</button>
-    </div>
-    </div>
-    </div>
-    </div>
-    <div id="bookTripModal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 380px;">
-    <button class="close-modal" onclick="closeBookTripModal()">×</button>
-    <div style="font-size: 3em; margin-bottom: 10px;">🎫</div>
-    <h3 style="color: #3949AB; margin-bottom: 15px; font-weight: 800;">تأكيد الحجز</h3>
-    <p style="color: #555; margin-bottom: 20px; font-size: 0.92em; line-height: 1.5;">
-    أدخل بياناتك لإتمام الحجز
-    </p>
-    <div class="form-group">
-    <label>📞 رقم هاتفك</label>
-    <input type="tel" id="bookTripPhone" class="auth-input" placeholder="مثال: 0555123456">
-    </div>
-    <div class="form-group">
-    <label>💺 عدد المقاعد</label>
-    <input type="number" id="bookTripSeats" class="auth-input" placeholder="1" min="1" value="1">
-    </div>
-    <div id="bookTripSummary" style="background: #E8EAF6; padding: 12px; border-radius: 12px; margin-bottom: 15px; font-size: 0.88em; text-align: right;"></div>
-    <button class="auth-btn" id="confirmBookTripBtn" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;" onclick="confirmBookTrip()">✅ تأكيد الحجز</button>
-    </div>
-    </div>
-    <div id="reportModal" class="modal-overlay">
-    <div class="modal-content report-modal-content">
-    <button class="close-modal" onclick="closeReportModal()">×</button>
-    <h3>📢 إرسال تبليغ للإدارة</h3>
-    <div class="form-group">
-    <label>📌 نوع التبليغ</label>
-    <select id="reportType" class="auth-input">
-    <option value="مشكلة تقنية">⚠️ مشكلة تقنية</option>
-    <option value="شكوى">😤 شكوى على سائق/راكب</option>
-    <option value="اقتراح">💡 اقتراح تطوير</option>
-    <option value="استفسار">❓ استفسار</option>
-    <option value="أخرى">📝 أخرى</option>
-    </select>
-    </div>
-    <div class="form-group">
-    <label>📝 وصف التبليغ</label>
-    <textarea id="reportDesc" class="special-textarea" style="height: 120px;" placeholder="اشرح التبليغ بالتفصيل..."></textarea>
-    </div>
-    <div class="form-group">
-    <label>📧 بريدك للتواصل (اختياري)</label>
-    <input type="email" id="reportEmail" class="auth-input" placeholder="بريدك الإلكتروني">
-    </div>
-    <button class="auth-btn report-submit-btn" onclick="submitReport()">📤 إرسال التبليغ</button>
-    </div>
-    </div>
-    <div id="driverSpecialRequestsModal" class="driver-popup-overlay">
-    <div class="driver-popup-box">
-    <div class="popup-header" style="background: linear-gradient(135deg, #AB47BC, #8E24AA);">
-    <div style="display:flex; align-items:center; gap:10px;">
-    <div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">📂</div>
-    <div><div style="font-weight:800; font-size:0.95em;" id="popupSpecialTitle">الطلبات الخاصة</div><div style="font-size:0.75em; opacity:0.9;" id="popupSpecialSub">طلبات مخصصة</div></div>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center;">
-    <span id="popupSpecialCount" style="background: white; color: #8E24AA; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid rgba(171, 71, 188, 0.3); box-shadow: 0 2px 8px rgba(171, 71, 188, 0.3);">0</span>
-    <button class="popup-close" onclick="closeDriverSpecialRequestsModal()">×</button>
-    </div>
-    </div>
-    <div class="popup-body">
-    <div class="requests-list" id="popupSpecialList"><div class="empty-state"><div class="icon">🔍</div><p>لا توجد طلبات خاصة حالياً</p><button class="refresh-btn" onclick="loadSpecialRequestsForDriver()">🔄 تحديث القائمة</button></div></div>
-    <div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
-    <button class="refresh-btn" onclick="loadSpecialRequestsForDriver()" style="background: linear-gradient(135deg, #AB47BC, #8E24AA); color: white; font-weight: 700;">🔄 تحديث الطلبات الخاصة</button>
-    </div>
-    </div>
-    </div>
-    </div>
-    <div id="driverSavedSpecialModal" class="driver-popup-overlay">
-    <div class="driver-popup-box">
-    <div class="popup-header" style="background: linear-gradient(135deg, #26A69A, #00897B);">
-    <div style="display:flex; align-items:center; gap:10px;">
-    <div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">💼</div>
-    <div><div style="font-weight:800; font-size:0.95em;">الطلبات المحجوزة المؤكدة</div><div style="font-size:0.75em; opacity:0.9;">طلبات خاصة قمت بحجزها</div></div>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center;"><button class="popup-close" onclick="closeDriverSavedSpecialModal()">×</button></div>
-    </div>
-    <div class="popup-body">
-    <div style="padding: 10px; background: linear-gradient(135deg, #E0F2F1, #B2DFDB); font-size: 0.88em; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;">
-    <span style="font-weight: 600;">📋 الطلبات المحجوزة</span>
-    <span id="popupSavedCount" style="background: #26A69A; color: white; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">0</span>
-    </div>
-    <div class="requests-list" id="popupSavedSpecialList"><div class="empty-state"><div class="icon">💼</div><p>لا توجد طلبات محجوزة حالياً</p><button class="refresh-btn" onclick="loadDriverSavedSpecialRequests()">🔄 تحديث</button></div></div>
-    <div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
-    <button class="refresh-btn" onclick="loadDriverSavedSpecialRequests()" style="background: linear-gradient(135deg, #26A69A, #00897B); color: white; font-weight: 700;">🔄 تحديث الطلبات المحجوزة</button>
-    </div>
-    </div>
-    </div>
-    </div>
-    <div id="driverTripBookingsModal" class="driver-popup-overlay">
-    <div class="driver-popup-box">
-    <div class="popup-header" style="background: linear-gradient(135deg, #FF7043, #E64A19); color: white;">
-    <div style="display:flex; align-items:center; gap:10px;">
-    <div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🎫</div>
-    <div>
-    <div style="font-weight:800; font-size:0.95em;">حجوزات الرحلة</div>
-    <div style="font-size:0.75em; opacity:0.9;" id="driverTripBookingsSub">الركاب المحجوزون</div>
-    </div>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center;">
-    <span id="driverTripBookingsCount" style="background: white; color: #E64A19; padding: 4px 12px; border-radius: 16px; font-weight: 800;">0</span>
-    <button class="popup-close" onclick="closeDriverTripBookingsModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
-    </div>
-    </div>
-    <div class="popup-body">
-    <div id="driverTripDetails" style="background: linear-gradient(135deg, #FBE9E7, #FFCCBC); padding: 14px; border-radius: 12px; margin-bottom: 14px; border: 1px solid #FFAB91;"></div>
-    <div id="driverTripPassengersList">
-    <div class="empty-state"><div class="icon">👥</div><p>لا توجد حجوزات بعد</p></div>
-    </div>
-    <div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto; display: flex; gap: 10px;">
-    <button class="refresh-btn" onclick="loadDriverTripBookings(currentViewingTripId)" style="background: linear-gradient(135deg, #FF7043, #E64A19); color: white; font-weight: 700; flex: 1;">🔄 تحديث</button>
-    <button class="complete-trip-btn" onclick="completeDriverTrip(currentViewingTripId)" style="flex: 1; justify-content: center; padding: 12px;">✅ مكتمل</button>
-    </div>
-    </div>
-    </div>
-    </div>
-    <div id="driverSetupModal" class="modal-overlay">
-    <div class="modal-content">
-    <button class="close-modal" onclick="closeDriverSetupModal()">×</button>
-    <div style="font-size: 3.5em; margin-bottom: 14px;">🚕</div>
-    <h3 style="color: var(--primary-dark); margin-bottom: 18px; font-weight: 700;">أكمل بياناتك للبدء كسائق محترف</h3>
-    <div class="form-group" style="max-width: 320px; margin: 0 auto;"><label>🚗 نوع المركبة</label><select id="setupCarType" class="auth-input"><option value="دراجة نارية">🏍️ دراجة نارية</option><option value="مريحة" selected>🚙 مريحة</option><option value="شاحنة نقل صغيرة">🚚 شاحنة نقل صغيرة</option><option value="عائلية">🚐 عائلية</option></select></div>
-    <div class="form-group" style="max-width: 320px; margin: 0 auto;"><label>🪪 اسم/لوحة السيارة</label><input type="text" id="setupCarName" class="auth-input" placeholder="مثال: سيارة أحمد - 12345" required></div>
-    <button class="auth-btn" onclick="completeDriverSetup()" id="setupBtn" style="max-width: 320px; margin-top: 18px;">✅ تفعيل حساب السائق والبدء</button>
-    <button class="auth-btn alt" onclick="skipToPassenger()" style="max-width: 320px; margin-top: 12px;">👤 المتابعة كراكب</button>
-    </div>
-    </div>
-    <div id="driverRequestsModal" class="driver-popup-overlay">
-    <div class="driver-popup-box">
-    <div class="popup-header">
-    <div style="display:flex; align-items:center; gap:10px;">
-    <div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">👨✈️</div>
-    <div><div style="font-weight:800; font-size:0.95em;" id="popupDriverName">اسم السائق</div><div style="font-size:0.75em; opacity:0.9;" id="popupDriverArea">منطقة العمل</div></div>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center;"><button class="popup-close" onclick="closeDriverRequestsModal()">×</button></div>
-    </div>
-    <div class="popup-body">
-    <div style="padding: 10px; background: linear-gradient(135deg, #E8F5E9, #F1F8E9); font-size: 0.88em; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;">
-    <span style="font-weight: 600;">📋 سجل الطلبات</span>
-    <span id="popupRequestsCount" style="background: var(--primary); color: #1B1B1B; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">0</span>
-    </div>
-    <div class="requests-list" id="popupRequestsList"><div class="empty-state"><div class="icon">🔍</div><p>لا توجد طلبات حالياً</p><button class="refresh-btn" onclick="loadRequests()">🔄 تحديث القائمة</button></div></div>
-    <div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
-    <button class="refresh-btn" onclick="loadRequests()" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; font-weight: 700;">🔄 تحديث الطلبات</button>
-    <button class="refresh-btn" onclick="switchToPassengerMode()" style="margin-top: 10px; background: linear-gradient(135deg, var(--secondary), #FFB74D); color: #1B1B1B; font-weight: 700;">👤 العودة لوضع الراكب</button>
-    </div>
-    </div>
-    </div>
-    </div>
-    <div id="incomingRequestModal" class="incoming-request-overlay">
-    <div class="incoming-request-box">
-    <div class="incoming-header"><div class="incoming-title">🔔 طلب رحلة جديد!</div><div class="incoming-subtitle">راكب بانتظارك قريباً</div></div>
-    <div class="incoming-body">
-    <div class="incoming-price-tag" id="incPrice">--- د.ج</div>
-    <div class="incoming-route">
-    <div class="incoming-point"><div class="incoming-dot dot-pickup"></div><div class="incoming-text" id="incPickup">جاري التحميل...</div></div>
-    <div class="incoming-point"><div class="incoming-dot dot-dest"></div><div class="incoming-text" id="incDest">جاري التحميل...</div></div>
-    </div>
-    <div class="incoming-meta"><span id="incDist">📏 --- كم</span><span id="incTime">⏱️ --- دقيقة</span><span id="incType">🚗 ---</span></div>
-    </div>
-    <div class="incoming-actions">
-    <button class="btn-large btn-decline" onclick="handleIncomingDecline()">❌ رفض</button>
-    <button class="btn-large btn-accept" id="incAcceptBtn" onclick="handleIncomingAccept()">✅ قبول الطلب</button>
-    </div>
-    </div>
-    </div>
-    <div id="passengerRideModal" class="passenger-ride-overlay">
-    <div class="passenger-ride-box">
-    <div class="popup-header" style="background: linear-gradient(135deg, #66BB6A, #43A047); color: white;">
-    <div style="display:flex; align-items:center; gap:10px;">
-    <div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🚖</div>
-    <div><div style="font-weight:800; font-size:0.95em;">تفاصيل رحلتك</div><div style="font-size:0.75em; opacity:0.9;" id="passengerRideStatus">جاري البحث...</div></div>
-    </div>
-    <button class="popup-close" onclick="closePassengerRideModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
-    </div>
-    <div class="popup-body" style="padding:0;">
-    <div id="passengerDriverSection" style="display:none; padding: 20px; background: #fff; border-bottom: 1px solid var(--border);">
-    <div class="ride-driver-info" style="padding:0; background:transparent;">
-    <div class="ride-driver-avatar">👨✈️</div>
-    <div style="flex:1">
-    <div style="font-weight:800; font-size:1.1em; color:#1565C0;" id="pDriverName">---</div>
-    <div style="font-size:0.85em; color:#555;" id="pDriverCar">---</div>
-    <div style="color:#FFC107; font-size:0.9em; margin-top:4px;">⭐⭐⭐⭐⭐ (4.9)</div>
-    </div>
-    <button class="loc-btn" onclick="openChatFromModal()" style="background:var(--primary); color:#1B1B1B;">💬 محادثة</button>
-    </div>
-    <div style="text-align:center; margin-top:15px; background:#E3F2FD; padding:10px; border-radius:12px; font-weight:700; color:#1565C0;" id="pDriverEta">🚗 في الطريق إليك...</div>
-    </div>
-    <div style="padding: 20px;">
-    <div class="ride-details-grid">
-    <div class="ride-detail-item"><div class="ride-detail-val" id="pDistVal">---</div><div class="ride-detail-label">📏 المسافة</div></div>
-    <div class="ride-detail-item"><div class="ride-detail-val" id="pPriceVal">---</div><div class="ride-detail-label">💰 السعر</div></div>
-    </div>
-    <div style="margin-top:15px; background:#f9f9f9; padding:15px; border-radius:12px; border:1px solid var(--border);">
-    <div style="display:flex; gap:10px; margin-bottom:10px; align-items:center;"><span style="font-size:1.2em;">📍</span><div><div style="font-size:0.8em; color:#666;">من:</div><div style="font-weight:600;" id="pPickupName">---</div></div></div>
-    <div style="display:flex; gap:10px; align-items:center;"><span style="font-size:1.2em;">🏁</span><div><div style="font-size:0.8em; color:#666;">إلى:</div><div style="font-weight:600;" id="pDestName">---</div></div></div>
-    </div>
-    </div>
-    </div>
-    <div class="ride-actions-footer"><button id="pCancelBtn" class="cancel-btn" onclick="cancelRide()" style="margin:0;">❌ إلغاء الرحلة</button></div>
-    </div>
-    </div>
-    </div>
-    <div id="searchModal" class="search-modal">
-    <div class="search-content">
-    <div id="searchMap" class="search-map-container"></div>
-    <div class="search-info">
-    <div class="search-spinner"></div>
-    <div class="search-text" id="searchStatusText">جاري البحث عن سائقين...</div>
-    <div class="search-sub" id="searchSubText">يرجى الانتظار، نقوم بإشعار أقرب السائقين بدقة</div>
-    <button class="cancel-search-btn" onclick="cancelRide()">❌ إلغاء الطلب</button>
-    </div>
-    </div>
-    </div>
-    
-    <!-- Chat List Modal -->
-    <div id="chatListModal" class="chat-list-modal">
-        <div class="chat-list-box">
-            <div class="chat-list-header">
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <div style="font-size:1.5em;">💬</div>
-                    <div style="font-weight:800; font-size:1.1em;">المحادثات</div>
-                </div>
-                <button class="popup-close" onclick="closeChatListModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
-            </div>
-            <div class="chat-list-body" id="chatListContainer">
-                <div class="empty-state"><div class="icon">💬</div><p>لا توجد محادثات حالياً</p></div>
-            </div>
-        </div>
-    </div>
-
+<button class="user-icon-btn" id="userIconBtn" onclick="toggleUserMenu(event)">👤</button>
+<button class="floating-locate-btn" id="locateRouteBtn" onclick="drawDriverToPassengerRoute()" title="عرض مسار السائق للراكب">🛣️</button>
+<button class="special-request-btn" id="passengerSpecialReqBtn" onclick="openSpecialRequestModal()" title="طلب خاص" style="display:none;">📂➕</button>
+<button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
+<button class="special-request-btn" id="driverSpecialReqBtn" onclick="openDriverSpecialRequestsModal()" title="استقبال الطلبات الخاصة" style="display:none;">📂📨</button>
+<button class="saved-special-btn" id="driverSavedSpecialBtn" onclick="openDriverSavedSpecialModal()" title="الطلبات المحجوزة المؤكدة" style="display:none;">💼✅</button>
+<!-- ✅ زر إنشاء رحلة جماعية للسائق -->
+<button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">➕</button>
+<!-- ✅ زر عرض رحلات السائق للراكب -->
+<button class="view-trips-btn" id="passengerViewTripsBtn" onclick="openViewTripsModal()" title="رحلات السائقين المتاحة" style="display:none;">🚌</button>
+<div class="dropdown-menu" id="userDropdownMenu">
+<div class="dropdown-header">
+<span style="font-weight:700;" id="menuUserName">المستخدم</span>
+<span class="logout-link" onclick="logoutUser()">خروج 🚪</span>
+</div>
+<div id="passengerMyRequestsTop" style="display:none; padding: 12px 15px; border-bottom: 1px solid var(--border); background: #f0fdf4;">
+<button class="auth-btn" onclick="loadUserHistory(); document.getElementById('userDropdownMenu').classList.remove('show');" style="width:100%; font-size:0.95em; padding: 12px; background: linear-gradient(135deg, #4FC3F7, #29B6F6); color: #1B1B1B; border-radius: 12px; box-shadow: 0 2px 8px rgba(79, 195, 247, 0.3);">📜 طلباتي</button>
+</div>
+<div id="driverReceiveRequestsTop" style="display:none; padding: 12px 15px; border-bottom: 1px solid var(--border); background: #f0fdf4;">
+<button class="auth-btn" onclick="openDriverRequestsModal(); document.getElementById('userDropdownMenu').classList.remove('show');" style="width:100%; font-size:0.95em; padding: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; border-radius: 12px; box-shadow: 0 2px 8px rgba(156, 205, 50, 0.3);">🚙 استقبال الطلبات</button>
+</div>
+<div class="dropdown-tabs">
+<button class="dropdown-tab active" onclick="switchMenuTab('history')">📜 سجل الطلبات</button>
+<button class="dropdown-tab" id="settingsTabBtn" onclick="switchMenuTab('settings')" style="display:none;">⚙️ إعدادات المركبة</button>
+</div>
+<div id="menuHistoryContent" class="dropdown-content"><div class="empty-state" style="padding:20px;"><div class="icon">📂</div><p>لا توجد طلبات سابقة</p></div></div>
+<div id="menuSettingsContent" class="dropdown-content" style="display:none; padding:15px;">
+<div class="form-group"><label>نوع المركبة</label><select id="menuCarType" class="auth-input"><option value="دراجة نارية">🏍️ دراجة نارية</option><option value="مريحة" selected>🚙 مريحة</option><option value="شاحنة نقل صغيرة">🚚 شاحنة نقل صغيرة</option><option value="عائلية">🚐 عائلية</option></select></div>
+<div class="form-group"><label>اسم/لوحة السيارة</label><input type="text" id="menuCarName" class="auth-input" placeholder="مثال: سيارة أحمد - 12345"></div>
+<button class="auth-btn" id="saveDriverProfileBtn" onclick="saveDriverProfileFromMenu()" style="padding:10px; font-size:0.9em; margin-top:5px;">💾 حفظ التغيرات</button>
+</div>
+</div>
+</div>
+<div class="toggle-mode-container">
+<button class="register-car-btn" id="switchModeHeaderBtn" onclick="toggleUserRole()" style="display:none;">🔄 تبديل الوضع</button>
+</div>
+<div class="availability-container">
+<button id="driverAvailabilityBtn" class="availability-btn available" onclick="toggleDriverStatus()" style="display:none;"><span class="status-dot"></span><span id="availabilityBtnText">متاح</span></button>
+</div>
+</div>
+<div id="map"></div>
+<button id="mainRequestBtn" class="fab-request-btn" onclick="toggleBottomSheet()"><span>🚖</span> اطلب سيارة الآن</button>
+<div class="bottom-sheet-container">
+<div class="bottom-sheet" id="requestSheet">
+<div class="sheet-handle" onclick="toggleBottomSheet()" title="تصغير / تكبير"></div>
+<div class="location-box">
+<div class="loc-row">
+<div class="loc-header"><span class="loc-icon">📍</span><span class="loc-label">موقع الانطلاق</span></div>
+<div class="autocomplete">
+<div class="loc-input-group">
+<input type="text" class="loc-input" id="pickupInput" placeholder="اكتب عنوان الانطلاق..." autocomplete="off">
+<button class="loc-btn gps-btn" id="gpsBtn" onclick="useGPS()">🛰️ GPS</button>
+</div>
+<div class="autocomplete-results" id="pickupResults"></div>
+</div>
+<div class="loc-coords" id="pickupCoords"><span class="coords-badge">📍 جاري التحديد...</span></div>
+</div>
+<div class="loc-row">
+<div class="loc-header"><span class="loc-icon">🏁</span><span class="loc-label">الوجهة المطلوبة</span></div>
+<div class="autocomplete">
+<div class="loc-input-group">
+<input type="text" class="loc-input" id="destInput" placeholder="اكتب عنوان الوجهة..." autocomplete="off">
+<button class="loc-btn" id="mapBtn" onclick="enableMapClick()">🗺️ خريطة</button>
+</div>
+<div class="autocomplete-results" id="destResults"></div>
+</div>
+<div class="loc-coords" id="destCoords">انتظر تحديد الوجهة</div>
+</div>
+</div>
+<div class="route-info" id="routeInfo" style="opacity: 0.4; pointer-events: none;">
+<div class="info-card"><div class="val" id="distVal">---</div><div class="label">📏 المسافة</div></div>
+<div class="info-card"><div class="val" id="timeVal">---</div><div class="label">⏱️ الوقت</div></div>
+<div class="info-card"><div class="val" id="statusVal">---</div><div class="label">🟢 الحالة</div></div>
+</div>
+<div class="price-display" id="priceBox">اختر الوجهة أولاً لحساب السعر</div>
+<div class="car-selector">
+<div class="car-opt selected" onclick="selectCar(this, 'دراجة نارية', 10)"><div class="ico">🏍️</div><div class="name">دراجة نارية</div><div class="rate">10 د.ج/كم</div></div>
+<div class="car-opt" onclick="selectCar(this, 'مريحة', 25)"><div class="ico">🚙</div><div class="name">مريحة</div><div class="rate">25 د.ج/كم</div></div>
+<div class="car-opt" onclick="selectCar(this, 'شاحنة نقل صغيرة', 60)"><div class="ico">🚚</div><div class="name">شاحنة نقل صغيرة</div><div class="rate">60 د.ج/كم</div></div>
+<div class="car-opt" onclick="selectCar(this, 'عائلية', 40)"><div class="ico">🚐</div><div class="name">عائلية</div><div class="rate">40 د.ج/كم</div></div>
+</div>
+<button class="book-btn" id="bookBtn" onclick="bookRide()" disabled>📱 تأكيد الطلب</button>
+<div class="driver-card" id="driverCard" style="display:none;">
+<div class="d-header">
+<div class="d-avatar">👨✈️</div>
+<div style="flex:1"><div class="d-name" id="dName">---</div><div class="d-meta" id="dMeta">---</div><div class="d-stars">⭐⭐⭐⭐⭐ (4.9)</div></div>
+</div>
+<div class="d-eta" id="dEta">جاري التحميل...</div>
+<button class="cancel-btn" onclick="cancelRide()">❌ إلغاء الرحلة</button>
+</div>
+</div>
+</div>
+</div>
+<div id="specialRequestModal" class="modal-overlay">
+<div class="modal-content special-modal-content">
+<button class="close-modal" onclick="closeSpecialRequestModal()">×</button>
+<h3 id="specialModalTitle">📂 إنشاء طلب خاص</h3>
+<div class="special-form-grid">
+<div class="form-group special-full-width">
+<label>📍 موقع الانطلاق</label>
+<div class="autocomplete">
+<input type="text" id="spPickup" class="auth-input" placeholder="اكتب العنوان..." autocomplete="off">
+<div class="autocomplete-results" id="spPickupResults"></div>
+</div>
+</div>
+<div class="form-group special-full-width">
+<label>🏁 الوجهة</label>
+<div class="autocomplete">
+<input type="text" id="spDest" class="auth-input" placeholder="اكتب العنوان..." autocomplete="off">
+<div class="autocomplete-results" id="spDestResults"></div>
+</div>
+</div>
+<div class="form-group"><label>🚗 نوع المركبة</label>
+<select id="spCarType" class="auth-input">
+<option value="دراجة نارية">🏍️ دراجة نارية</option>
+<option value="مريحة" selected>🚙 مريحة</option>
+<option value="شاحنة نقل صغيرة">🚚 شاحنة نقل صغيرة</option>
+<option value="عائلية">🚐 عائلية</option>
+</select>
+</div>
+<div class="form-group"><label>💰 السعر</label><input type="number" id="spPrice" class="auth-input" placeholder="السعر"></div>
+<div class="form-group"><label>📅 التاريخ</label><input type="date" id="spDate" class="auth-input"></div>
+<div class="form-group"><label>⏰ الساعة</label><input type="time" id="spTime" class="auth-input"></div>
+<div class="form-group special-full-width"><label>📞 رقم الهاتف</label><input type="tel" id="spPhone" class="auth-input" placeholder="رقم للتواصل"></div>
+<div class="form-group special-full-width"><label>📝 تفاصيل إضافية</label><textarea id="spDesc" class="special-textarea" placeholder="شرح تفصيلي للطلب..."></textarea></div>
+</div>
+<button class="auth-btn special-submit-btn" id="specialSubmitBtn" onclick="submitSpecialRequest()">✅ إرسال الطلب للسائقين</button>
+</div>
+</div>
+<!-- ✅ نافذة إنشاء رحلة جماعية للسائق -->
+<div id="createTripModal" class="modal-overlay">
+<div class="modal-content create-trip-modal-content">
+<button class="close-modal" onclick="closeCreateTripModal()">×</button>
+<h3>🚌 إنشاء رحلة جماعية</h3>
+<div class="special-form-grid">
+<div class="form-group special-full-width">
+<label>📍 موقع الانطلاق</label>
+<div class="autocomplete">
+<input type="text" id="ctPickup" class="auth-input" placeholder="اكتب عنوان الانطلاق..." autocomplete="off">
+<div class="autocomplete-results" id="ctPickupResults"></div>
+</div>
+</div>
+<div class="form-group special-full-width">
+<label>🏁 الوجهة</label>
+<div class="autocomplete">
+<input type="text" id="ctDest" class="auth-input" placeholder="اكتب عنوان الوجهة..." autocomplete="off">
+<div class="autocomplete-results" id="ctDestResults"></div>
+</div>
+</div>
+<div class="form-group">
+<label>📅 التاريخ</label>
+<input type="date" id="ctDate" class="auth-input">
+</div>
+<div class="form-group">
+<label>⏰ الساعة</label>
+<input type="time" id="ctTime" class="auth-input">
+</div>
+<div class="form-group">
+<label>💰 السعر (للراكب)</label>
+<input type="number" id="ctPrice" class="auth-input" placeholder="السعر بالدينار">
+</div>
+<div class="form-group">
+<label>💺 عدد المقاعد</label>
+<input type="number" id="ctSeats" class="auth-input" placeholder="عدد الركاب" min="1" max="20" value="4">
+</div>
+<div class="form-group special-full-width">
+<label>📞 رقم هاتفك</label>
+<input type="tel" id="ctPhone" class="auth-input" placeholder="رقم هاتفك للتواصل">
+</div>
+</div>
+<button class="auth-btn create-trip-submit-btn" onclick="submitCreateTrip()">✅ نشر الرحلة للركاب</button>
+</div>
+</div>
+<!-- ✅ نافذة عرض رحلات السائق للراكب -->
+<div id="viewTripsModal" class="view-trips-modal">
+<div class="view-trips-box">
+<div class="popup-header" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;">
+<div style="display:flex; align-items:center; gap:10px;">
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🚌</div>
+<div>
+<div style="font-weight:800; font-size:0.95em;">رحلات السائقين المتاحة</div>
+<div style="font-size:0.75em; opacity:0.9;" id="viewTripsSubtitle">اختر رحلتك واحجز مقعدك</div>
+</div>
+</div>
+<div style="display:flex; gap:10px; align-items:center;">
+<span id="viewTripsCount" style="background: white; color: #3949AB; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid rgba(57, 73, 171, 0.3);">0</span>
+<button class="popup-close" onclick="closeViewTripsModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
+</div>
+</div>
+<div class="popup-body">
+<div class="requests-list" id="viewTripsList">
+<div class="empty-state"><div class="icon">🔍</div><p>لا توجد رحلات متاحة حالياً</p><button class="refresh-btn" onclick="loadAvailableTripsForPassenger()">🔄 تحديث</button></div>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
+<button class="refresh-btn" onclick="loadAvailableTripsForPassenger()" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white; font-weight: 700;">🔄 تحديث الرحلات</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ✅ نافذة تأكيد الحجز (إدخال رقم الهاتف + عدد المقاعد) -->
+<div id="bookTripModal" class="modal-overlay">
+<div class="modal-content" style="max-width: 380px;">
+<button class="close-modal" onclick="closeBookTripModal()">×</button>
+<div style="font-size: 3em; margin-bottom: 10px;">🎫</div>
+<h3 style="color: #3949AB; margin-bottom: 15px; font-weight: 800;">تأكيد الحجز</h3>
+<p style="color: #555; margin-bottom: 20px; font-size: 0.92em; line-height: 1.5;">
+أدخل بياناتك لإتمام الحجز
+</p>
+<div class="form-group">
+<label>📞 رقم هاتفك</label>
+<input type="tel" id="bookTripPhone" class="auth-input" placeholder="مثال: 0555123456">
+</div>
+<!-- ✅ إضافة حقل عدد المقاعد -->
+<div class="form-group">
+<label>💺 عدد المقاعد</label>
+<input type="number" id="bookTripSeats" class="auth-input" placeholder="1" min="1" value="1">
+</div>
+<div id="bookTripSummary" style="background: #E8EAF6; padding: 12px; border-radius: 12px; margin-bottom: 15px; font-size: 0.88em; text-align: right;"></div>
+<button class="auth-btn" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;" onclick="confirmBookTrip()">✅ تأكيد الحجز</button>
+</div>
+</div>
+<div id="reportModal" class="modal-overlay">
+<div class="modal-content report-modal-content">
+<button class="close-modal" onclick="closeReportModal()">×</button>
+<h3>📢 إرسال تبليغ للإدارة</h3>
+<div class="form-group">
+<label>📌 نوع التبليغ</label>
+<select id="reportType" class="auth-input">
+<option value="مشكلة تقنية">⚠️ مشكلة تقنية</option>
+<option value="شكوى">😤 شكوى على سائق/راكب</option>
+<option value="اقتراح">💡 اقتراح تطوير</option>
+<option value="استفسار">❓ استفسار</option>
+<option value="أخرى">📝 أخرى</option>
+</select>
+</div>
+<div class="form-group">
+<label>📝 وصف التبليغ</label>
+<textarea id="reportDesc" class="special-textarea" style="height: 120px;" placeholder="اشرح التبليغ بالتفصيل..."></textarea>
+</div>
+<div class="form-group">
+<label>📧 بريدك للتواصل (اختياري)</label>
+<input type="email" id="reportEmail" class="auth-input" placeholder="بريدك الإلكتروني">
+</div>
+<button class="auth-btn report-submit-btn" onclick="submitReport()">📤 إرسال التبليغ</button>
+</div>
+</div>
+<div id="driverSpecialRequestsModal" class="driver-popup-overlay">
+<div class="driver-popup-box">
+<div class="popup-header" style="background: linear-gradient(135deg, #AB47BC, #8E24AA);">
+<div style="display:flex; align-items:center; gap:10px;">
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">📂</div>
+<div><div style="font-weight:800; font-size:0.95em;" id="popupSpecialTitle">الطلبات الخاصة</div><div style="font-size:0.75em; opacity:0.9;" id="popupSpecialSub">طلبات مخصصة</div></div>
+</div>
+<div style="display:flex; gap:10px; align-items:center;">
+<span id="popupSpecialCount" style="background: white; color: #8E24AA; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid rgba(171, 71, 188, 0.3); box-shadow: 0 2px 8px rgba(171, 71, 188, 0.3);">0</span>
+<button class="popup-close" onclick="closeDriverSpecialRequestsModal()">×</button>
+</div>
+</div>
+<div class="popup-body">
+<div class="requests-list" id="popupSpecialList"><div class="empty-state"><div class="icon">🔍</div><p>لا توجد طلبات خاصة حالياً</p><button class="refresh-btn" onclick="loadSpecialRequestsForDriver()">🔄 تحديث القائمة</button></div></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
+<button class="refresh-btn" onclick="loadSpecialRequestsForDriver()" style="background: linear-gradient(135deg, #AB47BC, #8E24AA); color: white; font-weight: 700;">🔄 تحديث الطلبات الخاصة</button>
+</div>
+</div>
+</div>
+</div>
+<div id="driverSavedSpecialModal" class="driver-popup-overlay">
+<div class="driver-popup-box">
+<div class="popup-header" style="background: linear-gradient(135deg, #26A69A, #00897B);">
+<div style="display:flex; align-items:center; gap:10px;">
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">💼</div>
+<div><div style="font-weight:800; font-size:0.95em;">الطلبات المحجوزة المؤكدة</div><div style="font-size:0.75em; opacity:0.9;">طلبات خاصة قمت بحجزها</div></div>
+</div>
+<div style="display:flex; gap:10px; align-items:center;"><button class="popup-close" onclick="closeDriverSavedSpecialModal()">×</button></div>
+</div>
+<div class="popup-body">
+<div style="padding: 10px; background: linear-gradient(135deg, #E0F2F1, #B2DFDB); font-size: 0.88em; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;">
+<span style="font-weight: 600;">📋 الطلبات المحجوزة</span>
+<span id="popupSavedCount" style="background: #26A69A; color: white; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">0</span>
+</div>
+<div class="requests-list" id="popupSavedSpecialList"><div class="empty-state"><div class="icon">💼</div><p>لا توجد طلبات محجوزة حالياً</p><button class="refresh-btn" onclick="loadDriverSavedSpecialRequests()">🔄 تحديث</button></div></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
+<button class="refresh-btn" onclick="loadDriverSavedSpecialRequests()" style="background: linear-gradient(135deg, #26A69A, #00897B); color: white; font-weight: 700;">🔄 تحديث الطلبات المحجوزة</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ✅ نافذة عرض حجوزات رحلة السائق (مع الركاب المحجوزين وزر مكتمل) -->
+<div id="driverTripBookingsModal" class="driver-popup-overlay">
+<div class="driver-popup-box">
+<div class="popup-header" style="background: linear-gradient(135deg, #FF7043, #E64A19); color: white;">
+<div style="display:flex; align-items:center; gap:10px;">
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🎫</div>
+<div>
+<div style="font-weight:800; font-size:0.95em;">حجوزات الرحلة</div>
+<div style="font-size:0.75em; opacity:0.9;" id="driverTripBookingsSub">الركاب المحجوزون</div>
+</div>
+</div>
+<div style="display:flex; gap:10px; align-items:center;">
+<span id="driverTripBookingsCount" style="background: white; color: #E64A19; padding: 4px 12px; border-radius: 16px; font-weight: 800;">0</span>
+<button class="popup-close" onclick="closeDriverTripBookingsModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
+</div>
+</div>
+<div class="popup-body">
+<div id="driverTripDetails" style="background: linear-gradient(135deg, #FBE9E7, #FFCCBC); padding: 14px; border-radius: 12px; margin-bottom: 14px; border: 1px solid #FFAB91;"></div>
+<div id="driverTripPassengersList">
+<div class="empty-state"><div class="icon">👥</div><p>لا توجد حجوزات بعد</p></div>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto; display: flex; gap: 10px;">
+<button class="refresh-btn" onclick="loadDriverTripBookings(currentViewingTripId)" style="background: linear-gradient(135deg, #FF7043, #E64A19); color: white; font-weight: 700; flex: 1;">🔄 تحديث</button>
+<button class="complete-trip-btn" onclick="completeDriverTrip(currentViewingTripId)" style="flex: 1; justify-content: center; padding: 12px;">✅ مكتمل</button>
+</div>
+</div>
+</div>
+</div>
+<div id="driverSetupModal" class="modal-overlay">
+<div class="modal-content">
+<button class="close-modal" onclick="closeDriverSetupModal()">×</button>
+<div style="font-size: 3.5em; margin-bottom: 14px;">🚕</div>
+<h3 style="color: var(--primary-dark); margin-bottom: 18px; font-weight: 700;">أكمل بياناتك للبدء كسائق محترف</h3>
+<div class="form-group" style="max-width: 320px; margin: 0 auto;"><label>🚗 نوع المركبة</label><select id="setupCarType" class="auth-input"><option value="دراجة نارية">🏍️ دراجة نارية</option><option value="مريحة" selected>🚙 مريحة</option><option value="شاحنة نقل صغيرة">🚚 شاحنة نقل صغيرة</option><option value="عائلية">🚐 عائلية</option></select></div>
+<div class="form-group" style="max-width: 320px; margin: 0 auto;"><label>🪪 اسم/لوحة السيارة</label><input type="text" id="setupCarName" class="auth-input" placeholder="مثال: سيارة أحمد - 12345" required></div>
+<button class="auth-btn" onclick="completeDriverSetup()" id="setupBtn" style="max-width: 320px; margin-top: 18px;">✅ تفعيل حساب السائق والبدء</button>
+<button class="auth-btn alt" onclick="skipToPassenger()" style="max-width: 320px; margin-top: 12px;">👤 المتابعة كراكب</button>
+</div>
+</div>
+<div id="driverRequestsModal" class="driver-popup-overlay">
+<div class="driver-popup-box">
+<div class="popup-header">
+<div style="display:flex; align-items:center; gap:10px;">
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">👨✈️</div>
+<div><div style="font-weight:800; font-size:0.95em;" id="popupDriverName">اسم السائق</div><div style="font-size:0.75em; opacity:0.9;" id="popupDriverArea">منطقة العمل</div></div>
+</div>
+<div style="display:flex; gap:10px; align-items:center;"><button class="popup-close" onclick="closeDriverRequestsModal()">×</button></div>
+</div>
+<div class="popup-body">
+<div style="padding: 10px; background: linear-gradient(135deg, #E8F5E9, #F1F8E9); font-size: 0.88em; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;">
+<span style="font-weight: 600;">📋 سجل الطلبات</span>
+<span id="popupRequestsCount" style="background: var(--primary); color: #1B1B1B; padding: 4px 12px; border-radius: 16px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">0</span>
+</div>
+<div class="requests-list" id="popupRequestsList"><div class="empty-state"><div class="icon">🔍</div><p>لا توجد طلبات حالياً</p><button class="refresh-btn" onclick="loadRequests()">🔄 تحديث القائمة</button></div></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--border); background: transparent; margin-top:auto;">
+<button class="refresh-btn" onclick="loadRequests()" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; font-weight: 700;">🔄 تحديث الطلبات</button>
+<button class="refresh-btn" onclick="switchToPassengerMode()" style="margin-top: 10px; background: linear-gradient(135deg, var(--secondary), #FFB74D); color: #1B1B1B; font-weight: 700;">👤 العودة لوضع الراكب</button>
+</div>
+</div>
+</div>
+</div>
+<div id="incomingRequestModal" class="incoming-request-overlay">
+<div class="incoming-request-box">
+<div class="incoming-header"><div class="incoming-title">🔔 طلب رحلة جديد!</div><div class="incoming-subtitle">راكب بانتظارك قريباً</div></div>
+<div class="incoming-body">
+<div class="incoming-price-tag" id="incPrice">--- د.ج</div>
+<div class="incoming-route">
+<div class="incoming-point"><div class="incoming-dot dot-pickup"></div><div class="incoming-text" id="incPickup">جاري التحميل...</div></div>
+<div class="incoming-point"><div class="incoming-dot dot-dest"></div><div class="incoming-text" id="incDest">جاري التحميل...</div></div>
+</div>
+<div class="incoming-meta"><span id="incDist">📏 --- كم</span><span id="incTime">⏱️ --- دقيقة</span><span id="incType">🚗 ---</span></div>
+</div>
+<div class="incoming-actions">
+<button class="btn-large btn-decline" onclick="handleIncomingDecline()">❌ رفض</button>
+<button class="btn-large btn-accept" id="incAcceptBtn" onclick="handleIncomingAccept()">✅ قبول الطلب</button>
+</div>
+</div>
+</div>
+<div id="passengerRideModal" class="passenger-ride-overlay">
+<div class="passenger-ride-box">
+<div class="popup-header" style="background: linear-gradient(135deg, #66BB6A, #43A047); color: white;">
+<div style="display:flex; align-items:center; gap:10px;">
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🚖</div>
+<div><div style="font-weight:800; font-size:0.95em;">تفاصيل رحلتك</div><div style="font-size:0.75em; opacity:0.9;" id="passengerRideStatus">جاري البحث...</div></div>
+</div>
+<button class="popup-close" onclick="closePassengerRideModal()" style="color:white; background:rgba(255,255,255,0.2);">×</button>
+</div>
+<div class="popup-body" style="padding:0;">
+<div id="passengerDriverSection" style="display:none; padding: 20px; background: #fff; border-bottom: 1px solid var(--border);">
+<div class="ride-driver-info" style="padding:0; background:transparent;">
+<div class="ride-driver-avatar">👨✈️</div>
+<div style="flex:1">
+<div style="font-weight:800; font-size:1.1em; color:#1565C0;" id="pDriverName">---</div>
+<div style="font-size:0.85em; color:#555;" id="pDriverCar">---</div>
+<div style="color:#FFC107; font-size:0.9em; margin-top:4px;">⭐⭐⭐⭐⭐ (4.9)</div>
+</div>
+<button class="loc-btn" onclick="openChatFromModal()" style="background:var(--primary); color:#1B1B1B;">💬 محادثة</button>
+</div>
+<div style="text-align:center; margin-top:15px; background:#E3F2FD; padding:10px; border-radius:12px; font-weight:700; color:#1565C0;" id="pDriverEta">🚗 في الطريق إليك...</div>
+</div>
+<div style="padding: 20px;">
+<div class="ride-details-grid">
+<div class="ride-detail-item"><div class="ride-detail-val" id="pDistVal">---</div><div class="ride-detail-label">📏 المسافة</div></div>
+<div class="ride-detail-item"><div class="ride-detail-val" id="pPriceVal">---</div><div class="ride-detail-label">💰 السعر</div></div>
+</div>
+<div style="margin-top:15px; background:#f9f9f9; padding:15px; border-radius:12px; border:1px solid var(--border);">
+<div style="display:flex; gap:10px; margin-bottom:10px; align-items:center;"><span style="font-size:1.2em;">📍</span><div><div style="font-size:0.8em; color:#666;">من:</div><div style="font-weight:600;" id="pPickupName">---</div></div></div>
+<div style="display:flex; gap:10px; align-items:center;"><span style="font-size:1.2em;">🏁</span><div><div style="font-size:0.8em; color:#666;">إلى:</div><div style="font-weight:600;" id="pDestName">---</div></div></div>
+</div>
+</div>
+</div>
+<div class="ride-actions-footer"><button id="pCancelBtn" class="cancel-btn" onclick="cancelRide()" style="margin:0;">❌ إلغاء الرحلة</button></div>
+</div>
+</div>
+</div>
+<div id="searchModal" class="search-modal">
+<div class="search-content">
+<div id="searchMap" class="search-map-container"></div>
+<div class="search-info">
+<div class="search-spinner"></div>
+<div class="search-text" id="searchStatusText">جاري البحث عن سائقين...</div>
+<div class="search-sub" id="searchSubText">يرجى الانتظار، نقوم بإشعار أقرب السائقين بدقة</div>
+<button class="cancel-search-btn" onclick="cancelRide()">❌ إلغاء الطلب</button>
+</div>
+</div>
+</div>
 <audio id="requestSound" preload="auto"><source src="https://bigsoundbank.com/UPLOAD/ogg/2365.ogg" type="audio/ogg"><source src="https://bigsoundbank.com/UPLOAD/mp3/2365.mp3" type="audio/mpeg"></audio>
 <audio id="chatMessageSound" preload="auto"><source src="https://bigsoundbank.com/UPLOAD/mp3/2947.mp3" type="audio/mpeg"></audio>
 <audio id="searchingSound" loop preload="auto"><source src="https://bigsoundbank.com/UPLOAD/ogg/0396.ogg.ogg" type="audio/ogg"></audio>
@@ -1337,14 +1218,13 @@ let specialFirstLoad = true;
 let savedFirstLoad = true;
 let passengerSpecialListener = null;
 let lastSeenCancelledSpecials = new Set();
+// ✅ متغيرات جديدة لنظام الرحلات الجماعية
 let driverTripsListener = null;
 let lastDriverTripsIds = new Set();
 let driverTripsFirstLoad = true;
 let currentBookingTripId = null;
 let currentViewingTripId = null;
 let driverTripBookingsListener = null;
-// Chat List Variables
-let chatListUnsubscribe = null;
 const FIXED_LOCATIONS = [
 { id: '01', name: 'وسط المدينة', lat: 35.633438, lng: 3.222985 },
 { id: 'مستشفى 60 سرير', name: 'مستشفى 60 سرير', lat: 35.620169, lng: 3.213308 },
@@ -1487,6 +1367,7 @@ countEl.textContent = count;
 if (countEl) countEl.remove();
 }
 }
+// ✅ دالة جديدة: تحديث عداد الرحلات الجماعية للراكب
 function updateDriverTripsCount(count) {
 const btn = document.getElementById('passengerViewTripsBtn');
 if (!btn) return;
@@ -1503,6 +1384,7 @@ countEl.textContent = count;
 if (countEl) countEl.remove();
 }
 }
+// ✅ دالة جديدة: تحديث عداد حجوزات الرحلة للسائق
 function updateTripBookingsCount(count, totalSeats) {
 const countEl = document.getElementById('driverTripBookingsCount');
 if (countEl) {
@@ -1592,6 +1474,7 @@ if (countEl1) countEl1.remove();
 const countEl2 = document.getElementById('specialReqCount');
 if (countEl2) countEl2.remove();
 }
+// ✅ دالة جديدة: بدء الاستماع للرحلات الجماعية (للسائق والراكب)
 function startDriverTripsListener() {
 if (!currentUser?.uid) return;
 if (driverTripsListener) { driverTripsListener(); driverTripsListener = null; }
@@ -1605,17 +1488,8 @@ let activeCount = 0;
 snapshot.forEach(doc => {
 currentIds.add(doc.id);
 activeCount++;
-// إشعار السائق إذا اكتملت المقاعد في رحلته
-const data = doc.data();
-if (data.driverId === currentDriver?.uid) {
-if (data.bookedSeats >= data.totalSeats && !lastNotifiedFullTrips.has(doc.id)) {
-lastNotifiedFullTrips.add(doc.id);
-Utils.playSound('requestSound');
-showToast(`🎉 اكتملت مقاعد رحلتك! (${data.bookedSeats}/${data.totalSeats})`, 'success', 4000);
-showNotificationArrow('driverSavedSpecialBtn', 'tripFullArrow', 'green', '🔻');
-}
-}
 });
+// ✅ للراكب: تحديث العداد وتنبيه صوتي عند ظهور رحلة جديدة
 if (!currentDriver) {
 updateDriverTripsCount(activeCount);
 if (driverTripsFirstLoad) {
@@ -1632,17 +1506,20 @@ if (hasNew && activeCount > 0) {
 showNotificationArrow('passengerViewTripsBtn', 'newTripArrow', 'indigo', '🔻');
 Utils.playSound('newTripSound');
 showToast('🚌 رحلة جديدة متاحة! اضغط لعرضها', 'info', 3000);
+// ✅ تحديث القائمة إذا كانت مفتوحة
 if (document.getElementById('viewTripsModal').classList.contains('active')) {
 loadAvailableTripsForPassenger();
 }
 }
 }
+// ✅ للسائق: تحديث قائمة حجوزاته إذا ظهرت رحلة جديدة خاصة به
 else {
 if (driverTripsFirstLoad) {
 lastDriverTripsIds = currentIds;
 driverTripsFirstLoad = false;
 return;
 }
+// التحقق من وجود رحلة جديدة خاصة بالسائق الحالي
 let hasNewMyTrip = false;
 snapshot.forEach(doc => {
 const data = doc.data();
@@ -1661,7 +1538,6 @@ function stopDriverTripsListener() {
 if (driverTripsListener) { driverTripsListener(); driverTripsListener = null; }
 if (driverTripBookingsListener) { driverTripBookingsListener(); driverTripBookingsListener = null; }
 clearNotificationArrow('newTripArrow');
-clearNotificationArrow('tripFullArrow');
 const countEl = document.getElementById('driverTripsCount');
 if (countEl) countEl.remove();
 }
@@ -1692,11 +1568,17 @@ loadUserHistory();
 function stopPassengerSpecialRequestsListener() {
 if (passengerSpecialListener) { passengerSpecialListener(); passengerSpecialListener = null; }
 }
+// ✅ دوال جديدة لنظام الرحلات الجماعية
 function openCreateTripModal() {
 document.getElementById('createTripModal').classList.add('active');
+// ✅ تم إزالة setupSpecialAutocomplete لمنع ظهور المقترحات
+// setupSpecialAutocomplete('ctPickup', 'ctPickupResults');
+// setupSpecialAutocomplete('ctDest', 'ctDestResults');
+// ✅ تعبئة رقم الهاتف تلقائياً إذا كان محفوظاً
 if (currentDriver?.phone) {
 document.getElementById('ctPhone').value = currentDriver.phone;
 }
+// ✅ تعيين التاريخ اليوم كقيمة افتراضية
 const today = new Date().toISOString().split('T')[0];
 document.getElementById('ctDate').value = today;
 }
@@ -1791,9 +1673,6 @@ html += `
 <div class="trip-info-item">💰 السعر<strong>${t.price} د.ج</strong></div>
 <div class="trip-info-item">👨‍✈️ السائق<strong style="font-size:0.85em;">${t.driverName || 'السائق'}</strong></div>
 </div>
-<div style="font-size: 0.85em; color: #555; margin-top: 5px; text-align: center;">
-📞 <strong>هاتف السائق:</strong> ${t.driverPhone || 'غير متوفر'}
-</div>
 <div class="trip-actions">
 ${isBooked
 ? `<button class="book-trip-btn" disabled style="background: linear-gradient(135deg, #66BB6A, #43A047);">✅ تم الحجز</button>`
@@ -1814,7 +1693,7 @@ function openBookTripModal(tripId, pickup, dest, price, date, time) {
 currentBookingTripId = tripId;
 document.getElementById('bookTripModal').classList.add('active');
 document.getElementById('bookTripPhone').value = '';
-document.getElementById('bookTripSeats').value = '1';
+document.getElementById('bookTripSeats').value = '1'; // إعادة تعيين عدد المقاعد
 document.getElementById('bookTripSummary').innerHTML = `
 <div style="display:flex; flex-direction:column; gap:6px;">
 <div>📍 <strong>من:</strong> ${pickup}</div>
@@ -1828,9 +1707,11 @@ function closeBookTripModal() {
 document.getElementById('bookTripModal').classList.remove('active');
 currentBookingTripId = null;
 }
+// ✅ دالة تأكيد الحجز المحسّنة باستخدام Transaction
 async function confirmBookTrip() {
 const phone = document.getElementById('bookTripPhone').value.trim();
 const seatsRequested = parseInt(document.getElementById('bookTripSeats').value) || 1;
+
 if (!phone) {
 showToast('⚠️ يرجى إدخال رقم هاتفك', 'warning');
 return;
@@ -1844,26 +1725,30 @@ showToast('⚠️ عدد المقاعد يجب أن يكون 1 على الأقل
 return;
 }
 if (!currentBookingTripId) return;
-const btn = document.getElementById('confirmBookTripBtn');
+const btn = event?.target;
 if (btn) {
 btn.disabled = true;
 btn.textContent = '🔄 جاري الحجز...';
 }
 try {
 const tripRef = db.collection('driverTrips').doc(currentBookingTripId);
+// ✅ استخدام transaction لضمان الذرية والتعامل مع الحقول غير الموجودة
 await db.runTransaction(async (transaction) => {
 const tripDoc = await transaction.get(tripRef);
 if (!tripDoc.exists) {
 throw new Error('الرحلة لم تعد متاحة');
 }
 const tripData = tripDoc.data();
+// ✅ التحقق من عدم الحجز المسبق
 if (tripData.passengers && tripData.passengers.some(p => p.passengerId === currentUser.uid)) {
 throw new Error('لقد قمت بحجز هذه الرحلة مسبقاً');
 }
+// ✅ التحقق من وجود مقاعد كافية
 const currentBooked = tripData.bookedSeats || 0;
 if ((currentBooked + seatsRequested) > tripData.totalSeats) {
 throw new Error('لا توجد مقاعد كافية للحجز');
 }
+// ✅ إنشاء الحجز مع استخدام Date بدلاً من serverTimestamp
 const passengerEntry = {
 passengerId: currentUser.uid,
 passengerPhone: phone,
@@ -1871,8 +1756,10 @@ passengerEmail: currentUser.email || '',
 bookedAt: new Date(),
 seats: seatsRequested
 };
+// ✅ إضافة الحجز للمصفوفة
 const currentPassengers = tripData.passengers || [];
 currentPassengers.push(passengerEntry);
+// ✅ تحديث المستند
 transaction.update(tripRef, {
 passengers: currentPassengers,
 bookedSeats: currentBooked + seatsRequested,
@@ -1882,9 +1769,11 @@ lastBookingAt: firebase.firestore.FieldValue.serverTimestamp()
 showToast(`✅ تم حجز ${seatsRequested} مقعد بنجاح! سيتواصل معك السائق قريباً`, 'success', 4000);
 closeBookTripModal();
 loadAvailableTripsForPassenger();
+// ✅ تشغيل صوت للحجز
 Utils.playSound('requestSound');
 } catch (e) {
 console.error('خطأ في الحجز:', e);
+// ✅ إظهار رسالة الخطأ الفعلية للمستخدم
 showToast('❌ ' + (e.message || 'حدث خطأ أثناء الحجز'), 'error', 4000);
 } finally {
 if (btn) {
@@ -1893,6 +1782,7 @@ btn.textContent = '✅ تأكيد الحجز';
 }
 }
 }
+// ✅ عرض حجوزات الرحلة للسائق
 async function openDriverTripBookingsModal(tripId) {
 currentViewingTripId = tripId;
 document.getElementById('driverTripBookingsModal').classList.add('active');
@@ -1928,6 +1818,7 @@ detailsEl.innerHTML = `
 </div>
 `;
 updateTripBookingsCount(t.bookedSeats, t.totalSeats);
+// ✅ الاستماع المباشر للحجوزات الجديدة
 if (driverTripBookingsListener) driverTripBookingsListener();
 driverTripBookingsListener = db.collection('driverTrips').doc(tripId).onSnapshot(doc => {
 if (!doc.exists) return;
@@ -1946,16 +1837,14 @@ html += `
 <div class="passenger-phone">📞 ${p.passengerPhone}</div>
 ${bookedTime ? `<div class="passenger-time">🕐 ${bookedTime}</div>` : ''}
 </div>
-<div style="display:flex; gap:5px;">
 <button class="call-passenger-btn" onclick="window.location.href='tel:${p.passengerPhone}'">📞 اتصال</button>
-<button class="cancel-booking-btn" onclick="cancelPassengerBooking('${tripId}', '${p.passengerId}', '${p.passengerPhone}')">❌ إلغاء</button>
-</div>
 </div>
 `;
 });
 listEl.innerHTML = html;
 }
 updateTripBookingsCount(data.bookedSeats, data.totalSeats);
+// ✅ تحديث التفاصيل
 detailsEl.innerHTML = `
 <div style="display:flex; flex-direction:column; gap:6px; font-size:0.9em;">
 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1974,33 +1863,10 @@ console.error(e);
 showToast('❌ خطأ في التحميل', 'error');
 }
 }
-async function cancelPassengerBooking(tripId, passengerId, passengerPhone) {
-if (!confirm('هل أنت متأكد من إلغاء حجز هذا الراكب؟')) return;
-try {
-const tripRef = db.collection('driverTrips').doc(tripId);
-await db.runTransaction(async (transaction) => {
-const tripDoc = await transaction.get(tripRef);
-if (!tripDoc.exists) throw new Error('الرحلة غير موجودة');
-const data = tripDoc.data();
-const passengers = data.passengers || [];
-const newPassengers = passengers.filter(p => p.passengerId !== passengerId);
-const removedPassenger = passengers.find(p => p.passengerId === passengerId);
-const seatsToRemove = removedPassenger ? (removedPassenger.seats || 1) : 1;
-transaction.update(tripRef, {
-passengers: newPassengers,
-bookedSeats: firebase.firestore.FieldValue.increment(-seatsToRemove)
-});
-});
-showToast('✅ تم إلغاء حجز الراكب', 'success');
-console.log(`Notify passenger ${passengerId} that booking was cancelled`);
-} catch (e) {
-console.error(e);
-showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
-}
-}
+// ✅ دالة إكمال الرحلة (تختفي من الركاب وتظهر فقط لمن حجزوا)
 async function completeDriverTrip(tripId) {
 if (!tripId) return;
-if (!confirm('هل تريد تأكيد إكمال الرحلة؟\n• ستختفي الرحلة من قائمة الركاب الجدد\n• ستبقى ظاهرة فقط للركاب الذين حجزوا\n• لا يمكن التراجع عن هذا الإجراء')) return;
+if (!confirm('⚠️ هل تريد تأكيد إكمال الرحلة؟\n• ستختفي الرحلة من قائمة الركاب الجدد\n• ستبقى ظاهرة فقط للركاب الذين حجزوا\n• لا يمكن التراجع عن هذا الإجراء')) return;
 try {
 await db.collection('driverTrips').doc(tripId).update({
 status: 'completed',
@@ -2365,8 +2231,6 @@ html += `
 </div>
 <div class="req-actions">
 <button class="req-btn accept-btn" style="background:linear-gradient(135deg, #42A5F5, #1E88E5)" onclick="negotiateSpecialRequest('${r.id}', '${r.passengerPhone}')">📞 اتصال للتفاوض</button>
-<button class="req-btn accept-btn" onclick="confirmSpecialRequest('${r.id}')">✅ تأكيد الحجز</button>
-<button class="req-btn decline-btn" onclick="rejectSpecialRequest('${r.id}')">❌ رفض</button>
 </div>
 </div>`;
 });
@@ -2389,7 +2253,6 @@ html += `
 <span>💰 ${r.price} د.ج</span>
 </div>
 <div class="req-actions">
-<button class="req-btn accept-btn" style="background:linear-gradient(135deg, #42A5F5, #1E88E5)" onclick="negotiateSpecialRequest('${r.id}', '${r.passengerPhone}')">📞 اتصال مجدداً</button>
 <button class="req-btn accept-btn" onclick="confirmSpecialRequest('${r.id}')">✅ تأكيد الحجز</button>
 <button class="req-btn decline-btn" onclick="cancelNegotiation('${r.id}')">❌ إلغاء التفاوض</button>
 </div>
@@ -2399,8 +2262,16 @@ list.innerHTML = html;
 } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center;color:red">خطأ في التحميل</div>'; }
 }
 window.negotiateSpecialRequest = async function(reqId, phone) {
-// تم التعديل: فتح الهاتف فقط دون تغيير الحالة في قاعدة البيانات ليبقى الطلب ظاهراً
+if(confirm(`هل تريد الاتصال بالعميل للتفاوض؟\nرقم الهاتف: ${phone}\nسيتم حجز الطلب لك مؤقتاً.`)) {
+try {
+await db.collection('specialRequests').doc(reqId).update({
+status: 'negotiating',
+negotiatingWith: currentDriver.uid
+});
 window.location.href = `tel:${phone}`;
+loadSpecialRequestsForDriver();
+} catch(e) { console.error(e); }
+}
 };
 window.confirmSpecialRequest = async function(reqId) {
 if(confirm('هل أنت متأكد من تأكيد هذا الطلب؟ سيتم تحويله إلى رحلة مقبولة وإنشاء محادثة.')) {
@@ -2463,12 +2334,6 @@ loadRequests();
 } catch(e) {
 console.error(e);
 }
-}
-};
-window.rejectSpecialRequest = async function(reqId) {
-if(confirm('هل تريد رفض هذا الطلب؟ سيعود للظهور للعامة.')) {
-// لا نفعل شيئاً لأن الطلب أصلاً عام (pending)، فقط نخفيه محلياً أو نتركه
-loadSpecialRequestsForDriver(); // إعادة تحميل لتحديث العرض إذا لزم الأمر
 }
 };
 window.cancelNegotiation = async function(reqId) {
@@ -2623,6 +2488,7 @@ document.getElementById('driverSpecialReqBtn').style.display = 'flex';
 document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
 document.getElementById('passengerSpecialReqBtn').style.display = 'none';
 document.getElementById('reportBtn').style.display = 'flex';
+// ✅ إظهار زر إنشاء رحلة جماعية وإخفاء زر عرض الرحلات
 document.getElementById('driverCreateTripBtn').style.display = 'flex';
 document.getElementById('passengerViewTripsBtn').style.display = 'none';
 startLocationUpdates(currentUser.uid); startDriverRequestListener();
@@ -2688,6 +2554,7 @@ document.getElementById('driverSpecialReqBtn').style.display = 'flex';
 document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
 document.getElementById('passengerSpecialReqBtn').style.display = 'none';
 document.getElementById('reportBtn').style.display = 'flex';
+// ✅ إظهار زر إنشاء رحلة جماعية وإخفاء زر عرض الرحلات
 document.getElementById('driverCreateTripBtn').style.display = 'flex';
 document.getElementById('passengerViewTripsBtn').style.display = 'none';
 startLocationUpdates(user.uid); startDriverRequestListener();
@@ -2708,6 +2575,7 @@ document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
 document.getElementById('reportBtn').style.display = 'flex';
 document.getElementById('driverSpecialReqBtn').style.display = 'none';
 document.getElementById('driverSavedSpecialBtn').style.display = 'none';
+// ✅ إخفاء زر إنشاء رحلة جماعية وإظهار زر عرض الرحلات
 document.getElementById('driverCreateTripBtn').style.display = 'none';
 document.getElementById('passengerViewTripsBtn').style.display = 'flex';
 stopSpecialRequestsNotificationListener();
@@ -3345,6 +3213,7 @@ let allRecords = [];
 let querySnapshot;
 if (currentDriver) {
 querySnapshot = await db.collection('rideRequests').where('acceptedBy', '==', currentUser.uid).limit(50).get();
+// ✅ إضافة رحلات السائق الجماعية للسجل
 const tripsSnapshot = await db.collection('driverTrips').where('driverId', '==', currentUser.uid).limit(50).get();
 tripsSnapshot.forEach(doc => {
 allRecords.push({ id: doc.id, type: 'driverTrip', ...doc.data() });
@@ -3362,36 +3231,23 @@ const specialSnapshot = await db.collection('specialRequests')
 specialSnapshot.forEach(doc => {
 allRecords.push({ id: doc.id, type: 'special', ...doc.data() });
 });
-// Load Bookings for Passenger
-const bookingsSnapshot = await db.collection('driverTrips').limit(100).get();
-bookingsSnapshot.forEach(doc => {
-const data = doc.data();
-if (data.passengers && data.passengers.some(p => p.passengerId === currentUser.uid)) {
-const myBooking = data.passengers.find(p => p.passengerId === currentUser.uid);
-allRecords.push({
-id: doc.id,
-type: 'booking',
-...data,
-myBooking: myBooking
-});
-}
-});
 }
 if (allRecords.length === 0) {
 container.innerHTML = '<div class="empty-state" style="padding:20px;"><div class="icon">📂</div><p>لا توجد طلبات سابقة</p></div>';
 return;
 }
 allRecords.sort((a, b) => {
-const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : (a.myBooking?.bookedAt ? new Date(a.myBooking.bookedAt).getTime() : 0);
-const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : (b.myBooking?.bookedAt ? new Date(b.myBooking.bookedAt).getTime() : 0);
+const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
 return timeB - timeA;
 });
 let html = '';
 allRecords.forEach(r => {
-const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('ar-DZ') : (r.myBooking?.bookedAt ? new Date(r.myBooking.bookedAt).toLocaleDateString('ar-DZ') : '');
+const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('ar-DZ') : '';
 if (r.type === 'driverTrip') {
 const statusColor = r.status === 'active' ? '#FF7043' : '#43A047';
 const statusText = r.status === 'active' ? '🟢 نشطة' : '✅ مكتملة';
+// ✅ إضافة زر الحذف هنا
 html += `<div class="record-card" style="margin-bottom:10px; border-right: 4px solid ${statusColor}; background: linear-gradient(135deg, #FBE9E7, #FFCCBC); position: relative;">
 <button onclick="deleteRideRecord('${r.id}', this)" style="position: absolute; top: 8px; left: 8px; background: #EF5350; color: white; border: none; border-radius: 6px; padding: 4px 8px; font-size: 0.75em; cursor: pointer; z-index: 10;">🗑️ حذف</button>
 <div style="display:flex; justify-content:space-between; margin-bottom:8px; padding-left: 50px;">
@@ -3406,28 +3262,6 @@ html += `<div class="record-card" style="margin-bottom:10px; border-right: 4px s
 </div>
 <div class="record-actions" style="padding-left: 50px;">
 <button class="record-action-btn edit" style="background: linear-gradient(135deg, #FF7043, #E64A19);" onclick="openDriverTripBookingsModal('${r.id}')">👥 عرض الحجوزات</button>
-</div>
-</div>`;
-} else if (r.type === 'booking') {
-const statusColor = r.status === 'active' ? '#5C6BC0' : '#43A047';
-const statusText = r.status === 'active' ? '🎫 محجوز' : '✅ مكتملة';
-const seatsBooked = r.myBooking?.seats || 1;
-html += `<div class="record-card booking-record-card" style="margin-bottom:10px; position: relative;">
-<div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-<span style="font-weight:700; font-size:0.9em;">🎫 حجز رحلة • ${date}</span>
-<span style="background:${statusColor}; color:white; padding:2px 8px; border-radius:10px; font-size:0.75em;">${statusText}</span>
-</div>
-<div style="font-size:0.85em; color:#555; margin-bottom:5px;">📍 من: ${r.pickup}</div>
-<div style="font-size:0.85em; color:#555; margin-bottom:5px;">🏁 إلى: ${r.destination}</div>
-<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #ddd; padding-top:8px;">
-<span style="font-weight:700; color:#5C6BC0;">💰 ${r.price} د.ج</span>
-<span style="font-size:0.8em;">💺 ${seatsBooked} مقعد</span>
-</div>
-<div style="font-size:0.8em; color:#666; margin-top:5px;">📅 ${r.date} | ⏰ ${r.time}</div>
-<div style="font-size:0.8em; color:#666; margin-top:3px;">👨‍✈️ ${r.driverName || 'السائق'} | 📞 ${r.driverPhone || 'غير متوفر'}</div>
-<div class="record-actions">
-<button class="record-action-btn edit" onclick="window.location.href='tel:${r.driverPhone}'">📞 اتصال</button>
-<button class="record-action-btn delete" onclick="cancelMyBooking('${r.id}')">❌ إلغاء الحجز</button>
 </div>
 </div>`;
 } else if (r.type === 'special') {
@@ -3493,34 +3327,19 @@ console.error(e);
 container.innerHTML = `<div style="text-align:center;color:red; padding:20px;">حدث خطأ في تحميل السجل</div>`;
 }
 }
-window.cancelMyBooking = async function(tripId) {
-if (!confirm('هل أنت متأكد من إلغاء حجزك لهذه الرحلة؟')) return;
-try {
-const tripRef = db.collection('driverTrips').doc(tripId);
-await db.runTransaction(async (transaction) => {
-const tripDoc = await transaction.get(tripRef);
-if (!tripDoc.exists) throw new Error('الرحلة غير موجودة');
-const data = tripDoc.data();
-const passengers = data.passengers || [];
-const newPassengers = passengers.filter(p => p.passengerId !== currentUser.uid);
-const removedPassenger = passengers.find(p => p.passengerId === currentUser.uid);
-const seatsToRemove = removedPassenger ? (removedPassenger.seats || 1) : 1;
-transaction.update(tripRef, {
-passengers: newPassengers,
-bookedSeats: firebase.firestore.FieldValue.increment(-seatsToRemove)
-});
-});
-showToast('✅ تم إلغاء الحجز بنجاح', 'success');
-loadUserHistory();
-} catch (e) {
-console.error(e);
-showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
-}
-};
 window.deleteRideRecord = async function(rideId, btnElement) {
 try {
+// تحديد المجموعة بناءً على نوع السجل (يمكن تحسينه لاحقاً)
+// نفترض أنه رحلة عادية أو رحلة جماعية
+// بما أن ID فريد، نحاول حذفه من rideRequests أولاً ثم driverTrips إذا فشل (أو العكس حسب المنطق)
+// لكن الأفضل هو معرفة النوع. هنا سنحاول حذفه من الجدولين لتجنب الخطأ أو نعرف النوع من الـ DOM لو أردنا دقة أعلى.
+// للتبسيط، سنحذف من rideRequests وإذا لم يوجد، قد يحتاج لمنطق آخر، لكن Firebase لا يرمي خطأ إذا لم يوجد المستند عند الحذف.
+// ومع ذلك، الرحلات الجماعية في driverTrips.
+// لذا سنحاول حذفه من كلا المجموعتين لضمان الحذف (أو نعرف النوع من الـ DOM لو أردنا دقة أعلى).
+// الحل الأبسط والأكثر أماناً:
 await db.collection('rideRequests').doc(rideId).delete();
-await db.collection('driverTrips').doc(rideId).delete();
+await db.collection('driverTrips').doc(rideId).delete(); // محاولة حذف من جدول الرحلات الجماعية أيضاً
+
 const key = currentDriver ? 'yasserDriverLogs' : 'yasserPassengerLogs';
 let logs = JSON.parse(localStorage.getItem(key) || '[]');
 logs = logs.filter(l => l.id !== rideId);
@@ -3554,8 +3373,6 @@ const dType = MapUtils.getDriverIconType(newType);
 window.driverMarker = MapUtils.createMarker([currentDriver.location.lat, currentDriver.location.lng], dType, `<b>${newName}</b><br>${newType}`).addTo(map);
 }
 startDriverRequestListener();
-stopSpecialRequestsNotificationListener();
-startSpecialRequestsNotificationListener();
 document.getElementById('popupDriverName').textContent = `${newName} | ${newType}`;
 btn.textContent = '✅ تم الحفظ';
 btn.style.background = 'linear-gradient(135deg, #66BB6A, #43A047)';
@@ -3594,6 +3411,7 @@ document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
 document.getElementById('reportBtn').style.display = 'flex';
 document.getElementById('driverSpecialReqBtn').style.display = 'none';
 document.getElementById('driverSavedSpecialBtn').style.display = 'none';
+// ✅ تبديل الأزرار
 document.getElementById('driverCreateTripBtn').style.display = 'none';
 document.getElementById('passengerViewTripsBtn').style.display = 'flex';
 startPassengerLocationTracking();
@@ -3614,6 +3432,7 @@ document.getElementById('driverSpecialReqBtn').style.display = 'flex';
 document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
 document.getElementById('passengerSpecialReqBtn').style.display = 'none';
 document.getElementById('reportBtn').style.display = 'flex';
+// ✅ تبديل الأزرار
 document.getElementById('driverCreateTripBtn').style.display = 'flex';
 document.getElementById('passengerViewTripsBtn').style.display = 'none';
 stopPassengerSpecialRequestsListener();
@@ -3627,153 +3446,6 @@ document.addEventListener('click', function(e) {
 const menu = document.getElementById('userDropdownMenu'); const btn = document.getElementById('userIconBtn');
 if (menu.classList.contains('show') && !menu.contains(e.target) && !btn.contains(e.target)) { menu.classList.remove('show'); }
 }, {passive: true});
-
-// --- NEW CHAT LIST FUNCTIONS ---
-function openChatListModal() {
-    document.getElementById('chatListModal').classList.add('active');
-    loadChatList();
-}
-function closeChatListModal() {
-    document.getElementById('chatListModal').classList.remove('active');
-}
-async function loadChatList() {
-    if (!currentUser) return;
-    const container = document.getElementById('chatListContainer');
-    container.innerHTML = '<div style="text-align:center;padding:20px"><span class="spinner"></span> جاري التحميل...</div>';
-    
-    if (chatListUnsubscribe) chatListUnsubscribe();
-
-    // Query chats where I am either driver or passenger
-    chatListUnsubscribe = db.collection('chats')
-        .where(firebase.firestore.Filter.or(
-            firebase.firestore.Filter('driverId', '==', currentUser.uid),
-            firebase.firestore.Filter('passengerId', '==', currentUser.uid)
-        ))
-        .orderBy('lastUpdate', 'desc')
-        .onSnapshot(snapshot => {
-            if (snapshot.empty) {
-                container.innerHTML = '<div class="empty-state"><div class="icon">💬</div><p>لا توجد محادثات حالياً</p></div>';
-                updateGlobalChatBadge(0);
-                return;
-            }
-            
-            let html = '';
-            let totalUnread = 0;
-            
-            snapshot.forEach(doc => {
-                const data = doc.data();
-                const isDriver = data.driverId === currentUser.uid;
-                const otherId = isDriver ? data.passengerId : data.driverId;
-                const rideId = data.rideId;
-                
-                // Get Name logic
-                let name = "جاري التحميل...";
-                let avatar = "👤";
-                
-                // Fetch name asynchronously (simplified for UI speed, ideally cached)
-                db.collection(isDriver ? 'users' : 'drivers').doc(otherId).get().then(uDoc => {
-                    if(uDoc.exists) {
-                        const uData = uDoc.data();
-                        const n = uData.carName || uData.email?.split('@')[0] || (isDriver ? 'الراكب' : 'السائق');
-                        const el = document.getElementById(`chat-name-${doc.id}`);
-                        if(el) el.textContent = n;
-                        const av = document.getElementById(`chat-av-${doc.id}`);
-                        if(av) av.textContent = isDriver ? '👤' : '🚕';
-                    }
-                });
-
-                // Unread Count
-                const unreadCount = data.unreadCount?.[currentUser.uid] || 0;
-                totalUnread += unreadCount;
-
-                const lastMsg = data.lastMessage || "لا توجد رسائل";
-                const timeStr = data.lastUpdate ? new Date(data.lastUpdate.seconds * 1000).toLocaleTimeString('ar-DZ', {hour:'2-digit', minute:'2-digit'}) : '';
-
-                html += `
-                <div class="chat-list-item ${unreadCount > 0 ? 'unread' : ''}" onclick="openChatFromList('${rideId}', '${otherId}', '${isDriver ? 'passenger' : 'driver'}')">
-                    <div class="chat-avatar-circle" id="chat-av-${doc.id}">${isDriver ? '🚕' : '👤'}</div>
-                    <div class="chat-list-info">
-                        <div class="chat-list-name" id="chat-name-${doc.id}">...</div>
-                        <div class="chat-list-preview">${lastMsg}</div>
-                    </div>
-                    <div class="chat-list-meta">
-                        <span class="chat-list-time">${timeStr}</span>
-                        ${unreadCount > 0 ? `<span class="chat-unread-badge">${unreadCount}</span>` : ''}
-                    </div>
-                    <button class="chat-delete-btn" onclick="event.stopPropagation(); deleteChat('${doc.id}', '${rideId}')">🗑️</button>
-                </div>`;
-            });
-            
-            container.innerHTML = html;
-            updateGlobalChatBadge(totalUnread);
-        }, err => {
-            console.error(err);
-            container.innerHTML = '<div style="text-align:center;color:red">خطأ في تحميل المحادثات</div>';
-        });
-}
-
-async function deleteChat(chatId, rideId) {
-    if(!confirm('هل تريد حذف هذه المحادثة؟')) return;
-    try {
-        // Delete messages subcollection first (optional, but cleaner)
-        const msgs = await db.collection('chats').doc(chatId).collection('messages').get();
-        const batch = db.batch();
-        msgs.forEach(doc => batch.delete(doc.ref));
-        await batch.commit();
-        
-        // Delete chat doc
-        await db.collection('chats').doc(chatId).delete();
-        showToast('تم حذف المحادثة', 'success');
-    } catch(e) {
-        console.error(e);
-        showToast('حدث خطأ', 'error');
-    }
-}
-
-function updateGlobalChatBadge(count) {
-    const badge = document.getElementById('globalChatBadge');
-    if (count > 0) {
-        badge.style.display = 'flex';
-        badge.textContent = count > 9 ? '9+' : count;
-    } else {
-        badge.style.display = 'none';
-    }
-}
-
-async function openChatFromList(rideId, otherId, role) {
-    closeChatListModal();
-    
-    // Mark as read locally before opening
-    const cid = `chat_${rideId}`;
-    await db.collection('chats').doc(cid).update({
-        [`unreadCount.${currentUser.uid}`]: 0
-    });
-
-    // Fetch ride data to pass to showChatInterface
-    const rideDoc = await db.collection('rideRequests').doc(rideId).get();
-    let rideData = null;
-    if (rideDoc.exists) {
-        rideData = rideDoc.data();
-    } else {
-        // Fallback if ride deleted but chat exists
-        rideData = { id: rideId, pickup: {}, destination: {} };
-    }
-
-    // Determine name
-    let name = "...";
-    if (role === 'driver') {
-        // I am driver, other is passenger
-        const u = await db.collection('users').doc(otherId).get();
-        if(u.exists) name = u.data().email?.split('@')[0] || 'الراكب';
-    } else {
-        // I am passenger, other is driver
-        const d = await db.collection('drivers').doc(otherId).get();
-        if(d.exists) name = d.data().carName || d.data().email?.split('@')[0] || 'السائق';
-    }
-
-    showChatInterface(rideId, currentUser.uid, otherId, role, name, rideData);
-}
-
 window.onload=initFirebase;
 </script>
 </body>
