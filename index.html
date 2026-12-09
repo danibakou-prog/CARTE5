@@ -2537,63 +2537,80 @@ setInterval(() => { if(currentDriver?.uid && lastOnlineState !== navigator.onLin
 } catch(e) { console.error(e); setTimeout(()=>{ document.getElementById('loadingOverlay').classList.add('hidden'); document.getElementById('mainApp').style.display='block'; }, 1500); }
 }
 async function routeUserAfterAuth(user) {
-const ud = await db.collection('users').doc(user.uid).get(); if(!ud.exists) return switchView('view-auth');
-const d = ud.data(), switchModeBtn = document.getElementById('switchModeHeaderBtn');
-if(d.role === 'driver') {
-const dd = await db.collection('drivers').doc(user.uid).get();
-if(dd.exists) {
-currentDriver = dd.data(); driverAvailable = currentDriver.available !== false; updateAvailabilityButton();
-document.getElementById('userIconBtn').textContent = '🚕'; document.getElementById('menuUserName').textContent = currentDriver.carName || 'سائق';
-document.getElementById('settingsTabBtn').style.display = 'block'; document.getElementById('driverAvailabilityBtn').style.display = 'flex';
-switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '👤 التبديل لراكب'; switchModeBtn.className = 'register-car-btn mode-to-passenger'; switchModeBtn.onclick = toggleUserRole;
-document.getElementById('driverReceiveRequestsTop').style.display = 'block'; document.getElementById('passengerMyRequestsTop').style.display = 'none';
-document.getElementById('mainRequestBtn').style.display = 'none';
-document.getElementById('popupDriverName').textContent = `${currentDriver.carName || 'سائق'} | ${currentDriver.carType}`; document.getElementById('popupDriverArea').textContent = `🚗 ${currentDriver.carType}`;
-document.getElementById('menuCarType').value = currentDriver.carType; document.getElementById('menuCarName').value = currentDriver.carName;
-document.getElementById('driverSpecialReqBtn').style.display = 'flex';
-document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
-document.getElementById('passengerSpecialReqBtn').style.display = 'none';
-document.getElementById('reportBtn').style.display = 'flex';
-// ✅ إظهار زر إنشاء رحلة جماعية وإخفاء زر عرض الرحلات
-document.getElementById('driverCreateTripBtn').style.display = 'flex';
-document.getElementById('passengerViewTripsBtn').style.display = 'none';
-startLocationUpdates(user.uid); startDriverRequestListener();
-startSpecialRequestsNotificationListener();
-startDriverTripsListener();
-stopPassengerSpecialRequestsListener();
-switchView('view-request');
-} else { openDriverSetupModal(); }
-} else {
-document.getElementById('userIconBtn').textContent = '👤'; document.getElementById('menuUserName').textContent = 'راكب';
-document.getElementById('settingsTabBtn').style.display = 'none'; document.getElementById('driverAvailabilityBtn').style.display = 'none';
-const ddCheck = await db.collection('drivers').doc(user.uid).get();
-if (ddCheck.exists) { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 التبديل لسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = toggleUserRole; }
-else { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 سجل كسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = openDriverSetupModal; }
-document.getElementById('passengerMyRequestsTop').style.display = 'block'; document.getElementById('driverReceiveRequestsTop').style.display = 'none';
-document.getElementById('mainRequestBtn').style.display = 'flex';
-document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
-document.getElementById('reportBtn').style.display = 'flex';
-document.getElementById('driverSpecialReqBtn').style.display = 'none';
-document.getElementById('driverSavedSpecialBtn').style.display = 'none';
-// ✅ إخفاء زر إنشاء رحلة جماعية وإظهار زر عرض الرحلات
-document.getElementById('driverCreateTripBtn').style.display = 'none';
-document.getElementById('passengerViewTripsBtn').style.display = 'flex';
-stopSpecialRequestsNotificationListener();
-startPassengerSpecialRequestsListener();
-startDriverTripsListener();
-switchView('view-request'); startPassengerLocationTracking();
-}
-const menuCarType = document.getElementById('menuCarType');
-const menuCarName = document.getElementById('menuCarName');
-const saveBtn = document.getElementById('saveDriverProfileBtn');
-if(menuCarType && menuCarName && saveBtn) {
-const resetSaveBtn = () => {
-saveBtn.textContent = '💾 حفظ التغيرات';
-saveBtn.style.background = '';
-};
-menuCarType.addEventListener('change', resetSaveBtn);
-menuCarName.addEventListener('input', resetSaveBtn);
-}
+    const ud = await db.collection('users').doc(user.uid).get(); if(!ud.exists) return switchView('view-auth');
+    const d = ud.data(), switchModeBtn = document.getElementById('switchModeHeaderBtn');
+    if(d.role === 'driver') {
+        const dd = await db.collection('drivers').doc(user.uid).get();
+        if(dd.exists) {
+            currentDriver = dd.data(); driverAvailable = currentDriver.available !== false; updateAvailabilityButton();
+            document.getElementById('userIconBtn').textContent = '🚕'; document.getElementById('menuUserName').textContent = currentDriver.carName || 'سائق';
+            document.getElementById('settingsTabBtn').style.display = 'block'; document.getElementById('driverAvailabilityBtn').style.display = 'flex';
+            switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '👤 التبديل لراكب'; switchModeBtn.className = 'register-car-btn mode-to-passenger'; switchModeBtn.onclick = toggleUserRole;
+            document.getElementById('driverReceiveRequestsTop').style.display = 'block'; document.getElementById('passengerMyRequestsTop').style.display = 'none';
+            document.getElementById('mainRequestBtn').style.display = 'none';
+            document.getElementById('popupDriverName').textContent = `${currentDriver.carName || 'سائق'} | ${currentDriver.carType}`; document.getElementById('popupDriverArea').textContent = `🚗 ${currentDriver.carType}`;
+            document.getElementById('menuCarType').value = currentDriver.carType; document.getElementById('menuCarName').value = currentDriver.carName;
+            document.getElementById('driverSpecialReqBtn').style.display = 'flex';
+            document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
+            document.getElementById('passengerSpecialReqBtn').style.display = 'none';
+            document.getElementById('reportBtn').style.display = 'flex';
+            // ✅ إظهار زر إنشاء رحلة جماعية وإخفاء زر عرض الرحلات
+            document.getElementById('driverCreateTripBtn').style.display = 'flex';
+            document.getElementById('passengerViewTripsBtn').style.display = 'none';
+            startLocationUpdates(user.uid); startDriverRequestListener();
+            startSpecialRequestsNotificationListener();
+            startDriverTripsListener();
+            stopPassengerSpecialRequestsListener();
+            switchView('view-request');
+        } else { openDriverSetupModal(); }
+    } else {
+        document.getElementById('userIconBtn').textContent = '👤'; document.getElementById('menuUserName').textContent = 'راكب';
+        document.getElementById('settingsTabBtn').style.display = 'none'; document.getElementById('driverAvailabilityBtn').style.display = 'none';
+        const ddCheck = await db.collection('drivers').doc(user.uid).get();
+        if (ddCheck.exists) { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 التبديل لسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = toggleUserRole; }
+        else { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 سجل كسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = openDriverSetupModal; }
+        document.getElementById('passengerMyRequestsTop').style.display = 'block'; document.getElementById('driverReceiveRequestsTop').style.display = 'none';
+        document.getElementById('mainRequestBtn').style.display = 'flex';
+        document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
+        
+        // ✅ التعديل هنا: إخفاء زر التبليغ مؤقتاً لإظهاره بعد زر الرحلات ليأخذ الترتيب الصحيح في DOM إذا لزم الأمر، 
+        // ولكن بما أن الأزرار مطلقة (Absolute)، سنقوم بضبط الـ display فقط.
+        // لضمان ظهور "رحلات السائقين" فوق "التبليغ"، يجب أن يكون زر الرحلات موجوداً في الكود قبل زر التبليغ، 
+        // أو نستخدم CSS z-index/top. في الكود الحالي HTML، زر التبليغ (top: 236px) وزر الرحلات (top: 292px).
+        // لتغيير المكان برمجياً دون تغيير CSS، سنقوم بتعديل خاصية top مباشرة عند العرض.
+        
+        document.getElementById('reportBtn').style.display = 'flex';
+        document.getElementById('driverSpecialReqBtn').style.display = 'none';
+        document.getElementById('driverSavedSpecialBtn').style.display = 'none';
+        
+        // ✅ إظهار زر عرض رحلات السائق للراكب وتعديل مكانه ليكون فوق التبليغ
+        const viewTripsBtn = document.getElementById('passengerViewTripsBtn');
+        viewTripsBtn.style.display = 'flex';
+        viewTripsBtn.style.top = '180px'; // نقله لمكان زر "الطلبات المحجوزة" السابق أو أعلى التبليغ
+        viewTripsBtn.style.zIndex = '1001'; // التأكد من ظهوره
+        
+        // تعديل مكان زر التبليغ لينزل للأسفل قليلاً إذا لزم الأمر، أو تركه كما هو إذا كان الزر الجديد يأخذ مساحة فارغة
+        // بما أن زر "الطلبات المحجوزة" (top: 180px) مخفي للسائق، يمكننا وضع زر الرحلات مكانه.
+        // وزر التبليغ يبقى في مكانه (236px) أي أسفل زر الرحلات الجديد.
+        
+        document.getElementById('driverCreateTripBtn').style.display = 'none';
+        
+        stopSpecialRequestsNotificationListener();
+        startPassengerSpecialRequestsListener();
+        startDriverTripsListener();
+        switchView('view-request'); startPassengerLocationTracking();
+    }
+    const menuCarType = document.getElementById('menuCarType');
+    const menuCarName = document.getElementById('menuCarName');
+    const saveBtn = document.getElementById('saveDriverProfileBtn');
+    if(menuCarType && menuCarName && saveBtn) {
+        const resetSaveBtn = () => {
+            saveBtn.textContent = '💾 حفظ التغيرات';
+            saveBtn.style.background = '';
+        };
+        menuCarType.addEventListener('change', resetSaveBtn);
+        menuCarName.addEventListener('input', resetSaveBtn);
+    }
 }
 function startLocationUpdates(uid) {
 clearInterval(driverLocationInterval); clearInterval(heartbeatInterval);
