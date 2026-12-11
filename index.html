@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Yasser Ride Pro 🚖</title>
+<title>Birine.Line 🚖</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -90,7 +91,6 @@ animation: pulse-yellow-soft 3s infinite;
 }
 .report-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(255, 193, 7, 0.7); }
 .report-btn:active { transform: scale(0.95); }
-/* ✅ زر إنشاء رحلة جماعية للسائق */
 .create-trip-btn {
 position: absolute; top: 292px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #FF7043, #E64A19); color: white; border: 2px solid rgba(255,255,255,0.8);
@@ -105,9 +105,8 @@ animation: pulse-orange-soft 3s infinite;
 }
 .create-trip-btn:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 8px 25px rgba(230, 74, 25, 0.7); }
 .create-trip-btn:active { transform: scale(0.95); }
-/* ✅ زر عرض رحلات السائق للراكب */
 .view-trips-btn {
-position: absolute; top: 292px; left: 0; width: 46px; height: 46px; border-radius: 16px;
+position: absolute; top: 348px; left: 0; width: 46px; height: 46px; border-radius: 16px;
 background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white; border: 2px solid rgba(255,255,255,0.8);
 box-shadow: 0 6px 20px rgba(57, 73, 171, 0.45); display: flex; align-items: center; justify-content: center;
 font-size: 1.3em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
@@ -542,7 +541,6 @@ to { opacity: 0; transform: translateY(-30px) scale(0.9); }
 .toast.hiding {
 animation: toastSlideUp 0.3s ease forwards;
 }
-/* ✅ أنماط جديدة لنافذة إنشاء رحلة السائق */
 .create-trip-modal-content {
 max-width: 420px;
 text-align: right;
@@ -566,7 +564,6 @@ padding: 14px;
 font-size: 0.95em;
 }
 .create-trip-submit-btn:hover { background: linear-gradient(135deg, #E64A19, #D84315); }
-/* ✅ أنماط جديدة لنافذة عرض رحلات السائق للراكب */
 .view-trips-modal {
 position: fixed;
 top: 0;
@@ -701,7 +698,6 @@ align-items: center;
 gap: 5px;
 }
 .complete-trip-btn:hover { background: linear-gradient(135deg, #2E7D32, #1B5E20); }
-/* ✅ بطاقة راكب محجوز */
 .booked-passenger-card {
 background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
 border-radius: 12px;
@@ -746,12 +742,329 @@ align-items: center;
 gap: 5px;
 }
 .call-passenger-btn:hover { background: linear-gradient(135deg, #43A047, #2E7D32); }
+.cancel-booking-btn {
+background: linear-gradient(135deg, #EF5350, #C62828);
+color: white;
+border: none;
+padding: 8px 14px;
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.85em;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+margin-right: 5px;
+}
+.cancel-booking-btn:hover { background: linear-gradient(135deg, #C62828, #B71C1C); }
+.booking-record-card {
+background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
+border-right: 4px solid #5C6BC0 !important;
+}
+
+/* QR Code Modal Styles */
+.qr-instruction-icon {
+font-size: 4em;
+margin-bottom: 15px;
+animation: qrPulse 2s infinite;
+}
+@keyframes qrPulse {
+0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 12px rgba(156, 205, 50, 0.3)); }
+50% { transform: scale(1.1); filter: drop-shadow(0 8px 20px rgba(156, 205, 50, 0.5)); }
+}
+.qr-instruction-title {
+color: var(--primary-dark);
+font-size: 1.4em;
+font-weight: 800;
+margin-bottom: 15px;
+}
+.qr-instruction-text {
+color: #555;
+font-size: 1em;
+line-height: 1.7;
+margin-bottom: 20px;
+text-align: center;
+}
+.qr-instruction-steps {
+background: linear-gradient(135deg, #F1F8E9, #E8F5E9);
+border-radius: 16px;
+padding: 16px;
+margin-bottom: 20px;
+text-align: right;
+border: 1px solid var(--primary-light);
+}
+.qr-step {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 12px;
+font-size: 0.95em;
+color: #333;
+}
+.qr-step:last-child { margin-bottom: 0; }
+.qr-step-num {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: #1B1B1B;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 0.9em;
+flex-shrink: 0;
+}
+.qr-btn-understand {
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: #1B1B1B;
+border: none;
+padding: 14px 32px;
+border-radius: 14px;
+font-size: 1.05em;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.25s;
+box-shadow: 0 4px 16px rgba(124, 179, 66, 0.3);
+width: 100%;
+}
+.qr-btn-understand:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.qr-btn-understand:active { transform: scale(0.98); }
+.qr-scanner-container {
+width: 100%;
+max-width: 380px;
+border-radius: 20px;
+overflow: hidden;
+background: #000;
+box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+#qr-reader {
+width: 100%;
+min-height: 300px;
+}
+#qr-reader video {
+width: 100% !important;
+border-radius: 20px;
+}
+#qr-reader__scan_region {
+border-radius: 20px;
+overflow: hidden;
+}
+#qr-reader__dashboard {
+padding: 15px !important;
+background: #fff !important;
+border-radius: 0 0 20px 20px;
+}
+#qr-reader__dashboard button {
+background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+color: #1B1B1B !important;
+border: none !important;
+padding: 10px 20px !important;
+border-radius: 10px !important;
+font-weight: 700 !important;
+cursor: pointer !important;
+}
+#qr-reader__dashboard select {
+border-radius: 10px !important;
+padding: 8px !important;
+border: 2px solid var(--border) !important;
+}
+.qr-scanner-header {
+padding: 16px 20px;
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: #1B1B1B;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-radius: 20px 20px 0 0;
+}
+.qr-scanner-title {
+font-weight: 800;
+font-size: 1.1em;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.qr-close-btn {
+background: rgba(255,255,255,0.3);
+border: none;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+cursor: pointer;
+color: #1B1B1B;
+font-weight: bold;
+font-size: 1.2em;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s;
+}
+.qr-close-btn:hover { background: rgba(255,255,255,0.5); }
+.qr-manual-input {
+margin-top: 15px;
+padding: 15px;
+background: #f9f9f9;
+border-radius: 14px;
+border: 1px solid var(--border);
+}
+.qr-manual-label {
+font-size: 0.9em;
+color: #666;
+margin-bottom: 10px;
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.qr-manual-input input {
+width: 100%;
+padding: 12px 14px;
+border: 2px solid var(--border);
+border-radius: 12px;
+font-size: 1em;
+font-family: monospace;
+text-align: center;
+letter-spacing: 1px;
+outline: none;
+transition: 0.25s;
+background: #fff;
+}
+.qr-manual-input input:focus {
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(156, 205, 50, 0.15);
+}
+.qr-manual-submit {
+width: 100%;
+padding: 12px;
+background: linear-gradient(135deg, #42A5F5, #1E88E5);
+color: white;
+border: none;
+border-radius: 12px;
+font-weight: 700;
+font-size: 0.95em;
+cursor: pointer;
+margin-top: 10px;
+transition: 0.25s;
+}
+.qr-manual-submit:hover { background: linear-gradient(135deg, #1E88E5, #1565C0); }
+.qr-error-message {
+background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+border: 1px solid #EF9A9A;
+border-radius: 12px;
+padding: 12px;
+margin-top: 15px;
+color: #C62828;
+font-size: 0.9em;
+font-weight: 600;
+text-align: center;
+display: none;
+}
+.qr-error-message.show { display: block; animation: fadeIn 0.3s; }
+.qr-success-message {
+background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+border: 1px solid #A5D6A7;
+border-radius: 12px;
+padding: 12px;
+margin-top: 15px;
+color: #2E7D32;
+font-size: 0.9em;
+font-weight: 600;
+text-align: center;
+display: none;
+}
+.qr-success-message.show { display: block; animation: fadeIn 0.3s; }
+
+/* Driver QR Info Card */
+.driver-qr-info-card {
+background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+border-radius: 16px;
+padding: 16px;
+margin-bottom: 14px;
+border-right: 4px solid #43A047;
+border: 1px solid #A5D6A7;
+box-shadow: 0 4px 16px rgba(67, 160, 71, 0.15);
+}
+.qr-info-header {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 12px;
+}
+.qr-info-icon {
+font-size: 1.8em;
+}
+.qr-info-title {
+font-weight: 800;
+color: #2E7D32;
+font-size: 1.05em;
+}
+.qr-info-subtitle {
+font-size: 0.8em;
+color: #558B2F;
+margin-top: 2px;
+}
+.qr-info-details {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
+.qr-info-item {
+background: #fff;
+padding: 10px;
+border-radius: 10px;
+text-align: center;
+border: 1px solid #C8E6C9;
+}
+.qr-info-item-label {
+font-size: 0.75em;
+color: #666;
+margin-bottom: 4px;
+}
+.qr-info-item-value {
+font-weight: 800;
+color: #2E7D32;
+font-size: 0.95em;
+}
+.qr-days-remaining {
+background: linear-gradient(135deg, #43A047, #2E7D32);
+color: white;
+padding: 8px 16px;
+border-radius: 20px;
+font-weight: 800;
+font-size: 0.9em;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 10px;
+box-shadow: 0 3px 12px rgba(67, 160, 71, 0.3);
+}
+.qr-days-remaining.warning {
+background: linear-gradient(135deg, #FFA726, #F57C00);
+box-shadow: 0 3px 12px rgba(255, 167, 38, 0.3);
+}
+.qr-days-remaining.danger {
+background: linear-gradient(135deg, #EF5350, #C62828);
+box-shadow: 0 3px 12px rgba(239, 83, 80, 0.3);
+}
+.qr-code-display {
+font-family: monospace;
+background: #fff;
+padding: 8px 12px;
+border-radius: 8px;
+font-size: 0.85em;
+color: #555;
+border: 1px dashed #A5D6A7;
+margin-top: 8px;
+text-align: center;
+letter-spacing: 1px;
+}
 </style>
 </head>
 <body>
 <div id="loadingOverlay">
 <div style="font-size: 3.5em; margin-bottom: 18px;">🚖</div>
-<h2 style="color: var(--primary-dark); margin-bottom: 12px; font-weight: 800; letter-spacing: -0.5px;">Yasser Ride Pro</h2>
+<h2 style="color: var(--primary-dark); margin-bottom: 12px; font-weight: 800; letter-spacing: -0.5px;">Birine.Line</h2>
 <div class="spinner" style="width: 28px; height: 28px; border-width: 4px; margin-top: 12px;"></div>
 <p style="color: #555; margin-top: 18px; font-size: 0.95em; font-weight: 500;">جاري التحقق من الجلسة...</p>
 </div>
@@ -759,7 +1072,7 @@ gap: 5px;
 <div id="view-auth" class="view active">
 <div class="auth-view">
 <div class="main-logo">✨</div>
-<h2 class="main-title">مرحباً بك في ياسر رايد</h2>
+<h2 class="main-title">مرحباً بك في Birine.Line</h2>
 <p class="main-subtitle">أسرع وأذكى طريقة للتنقل في مدينتك مع سائقين محترفين</p>
 <div class="auth-tabs">
 <button class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
@@ -786,9 +1099,7 @@ gap: 5px;
 <button class="report-btn" id="reportBtn" onclick="openReportModal()" title="إرسال تبليغ" style="display:none;">📢</button>
 <button class="special-request-btn" id="driverSpecialReqBtn" onclick="openDriverSpecialRequestsModal()" title="استقبال الطلبات الخاصة" style="display:none;">📂📨</button>
 <button class="saved-special-btn" id="driverSavedSpecialBtn" onclick="openDriverSavedSpecialModal()" title="الطلبات المحجوزة المؤكدة" style="display:none;">💼✅</button>
-<!-- ✅ زر إنشاء رحلة جماعية للسائق -->
-<button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">➕</button>
-<!-- ✅ زر عرض رحلات السائق للراكب -->
+<button class="create-trip-btn" id="driverCreateTripBtn" onclick="openCreateTripModal()" title="إنشاء رحلة جماعية" style="display:none;">🚌</button>
 <button class="view-trips-btn" id="passengerViewTripsBtn" onclick="openViewTripsModal()" title="رحلات السائقين المتاحة" style="display:none;">🚌</button>
 <div class="dropdown-menu" id="userDropdownMenu">
 <div class="dropdown-header">
@@ -873,6 +1184,7 @@ gap: 5px;
 </div>
 </div>
 </div>
+</div>
 <div id="specialRequestModal" class="modal-overlay">
 <div class="modal-content special-modal-content">
 <button class="close-modal" onclick="closeSpecialRequestModal()">×</button>
@@ -909,7 +1221,6 @@ gap: 5px;
 <button class="auth-btn special-submit-btn" id="specialSubmitBtn" onclick="submitSpecialRequest()">✅ إرسال الطلب للسائقين</button>
 </div>
 </div>
-<!-- ✅ نافذة إنشاء رحلة جماعية للسائق -->
 <div id="createTripModal" class="modal-overlay">
 <div class="modal-content create-trip-modal-content">
 <button class="close-modal" onclick="closeCreateTripModal()">×</button>
@@ -953,7 +1264,6 @@ gap: 5px;
 <button class="auth-btn create-trip-submit-btn" onclick="submitCreateTrip()">✅ نشر الرحلة للركاب</button>
 </div>
 </div>
-<!-- ✅ نافذة عرض رحلات السائق للراكب -->
 <div id="viewTripsModal" class="view-trips-modal">
 <div class="view-trips-box">
 <div class="popup-header" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;">
@@ -979,7 +1289,6 @@ gap: 5px;
 </div>
 </div>
 </div>
-<!-- ✅ نافذة تأكيد الحجز (إدخال رقم الهاتف + عدد المقاعد) -->
 <div id="bookTripModal" class="modal-overlay">
 <div class="modal-content" style="max-width: 380px;">
 <button class="close-modal" onclick="closeBookTripModal()">×</button>
@@ -992,13 +1301,12 @@ gap: 5px;
 <label>📞 رقم هاتفك</label>
 <input type="tel" id="bookTripPhone" class="auth-input" placeholder="مثال: 0555123456">
 </div>
-<!-- ✅ إضافة حقل عدد المقاعد -->
 <div class="form-group">
 <label>💺 عدد المقاعد</label>
 <input type="number" id="bookTripSeats" class="auth-input" placeholder="1" min="1" value="1">
 </div>
 <div id="bookTripSummary" style="background: #E8EAF6; padding: 12px; border-radius: 12px; margin-bottom: 15px; font-size: 0.88em; text-align: right;"></div>
-<button class="auth-btn" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;" onclick="confirmBookTrip()">✅ تأكيد الحجز</button>
+<button class="auth-btn" id="confirmBookTripBtn" style="background: linear-gradient(135deg, #5C6BC0, #3949AB); color: white;" onclick="confirmBookTrip()">✅ تأكيد الحجز</button>
 </div>
 </div>
 <div id="reportModal" class="modal-overlay">
@@ -1067,12 +1375,11 @@ gap: 5px;
 </div>
 </div>
 </div>
-<!-- ✅ نافذة عرض حجوزات رحلة السائق (مع الركاب المحجوزين وزر مكتمل) -->
 <div id="driverTripBookingsModal" class="driver-popup-overlay">
 <div class="driver-popup-box">
 <div class="popup-header" style="background: linear-gradient(135deg, #FF7043, #E64A19); color: white;">
 <div style="display:flex; align-items:center; gap:10px;">
-<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🎫</div>
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center;justify-content:center;">🎫</div>
 <div>
 <div style="font-weight:800; font-size:0.95em;">حجوزات الرحلة</div>
 <div style="font-size:0.75em; opacity:0.9;" id="driverTripBookingsSub">الركاب المحجوزون</div>
@@ -1193,6 +1500,62 @@ gap: 5px;
 </div>
 </div>
 </div>
+
+<!-- QR Instruction Modal -->
+<div id="qrInstructionModal" class="modal-overlay">
+<div class="modal-content" style="max-width: 420px;">
+<button class="close-modal" onclick="closeQrInstructionModal()">×</button>
+<div class="qr-instruction-icon">📱</div>
+<h3 class="qr-instruction-title">تسجيل السائق عبر QR Code</h3>
+<p class="qr-instruction-text">
+مرحباً بك! لتصبح سائقاً معتمداً في Birine.Line، يجب عليك مسح كود QR الخاص بك.
+</p>
+<div class="qr-instruction-steps">
+<div class="qr-step">
+<div class="qr-step-num">1</div>
+<div>اضغط على "فهمت" لفتح الكاميرا</div>
+</div>
+<div class="qr-step">
+<div class="qr-step-num">2</div>
+<div>وجّه الكاميرا نحو كود QR الخاص بك</div>
+</div>
+<div class="qr-step">
+<div class="qr-step-num">3</div>
+<div>سيتم التحقق تلقائياً وفتح نافذة التسجيل</div>
+</div>
+</div>
+<button class="qr-btn-understand" onclick="openQrScanner()">✅ فهمت، افتح الكاميرا</button>
+</div>
+</div>
+
+<!-- QR Scanner Modal -->
+<div id="qrScannerModal" class="modal-overlay">
+<div class="modal-content" style="max-width: 420px; padding: 0; overflow: hidden;">
+<div class="qr-scanner-header">
+<div class="qr-scanner-title">
+<span>📷</span>
+<span>مسح كود QR</span>
+</div>
+<button class="qr-close-btn" onclick="closeQrScanner()">×</button>
+</div>
+<div class="qr-scanner-container">
+<div id="qr-reader"></div>
+</div>
+<div style="padding: 15px; background: #fff;">
+<div class="qr-manual-input">
+<div class="qr-manual-label">
+<span>⌨️</span>
+<span>أو أدخل الكود يدوياً:</span>
+</div>
+<input type="text" id="qrManualCode" placeholder="أدخل كود QR هنا..." maxlength="20" style="text-transform: uppercase;">
+<button class="qr-manual-submit" onclick="validateManualQr()">🔍 تحقق من الكود</button>
+</div>
+<div class="qr-error-message" id="qrErrorMessage"></div>
+<div class="qr-success-message" id="qrSuccessMessage"></div>
+</div>
+</div>
+</div>
+
 <audio id="requestSound" preload="auto"><source src="https://bigsoundbank.com/UPLOAD/ogg/2365.ogg" type="audio/ogg"><source src="https://bigsoundbank.com/UPLOAD/mp3/2365.mp3" type="audio/mpeg"></audio>
 <audio id="chatMessageSound" preload="auto"><source src="https://bigsoundbank.com/UPLOAD/mp3/2947.mp3" type="audio/mpeg"></audio>
 <audio id="searchingSound" loop preload="auto"><source src="https://bigsoundbank.com/UPLOAD/ogg/0396.ogg.ogg" type="audio/ogg"></audio>
@@ -1218,13 +1581,31 @@ let specialFirstLoad = true;
 let savedFirstLoad = true;
 let passengerSpecialListener = null;
 let lastSeenCancelledSpecials = new Set();
-// ✅ متغيرات جديدة لنظام الرحلات الجماعية
 let driverTripsListener = null;
 let lastDriverTripsIds = new Set();
 let driverTripsFirstLoad = true;
 let currentBookingTripId = null;
 let currentViewingTripId = null;
 let driverTripBookingsListener = null;
+
+// QR Scanner variables
+let html5QrCode = null;
+let qrScannerActive = false;
+
+// Valid QR Codes (Batch 1/20 - Codes 1 to 10) - FIXED AND VERIFIED
+const VALID_QR_CODES = [
+'ANbrnTP3fAbn',
+'AFbmOHnKYaXR',
+'Avj7uff0LYTH',
+'A8xlZM1JRcor',
+'AeogrNwwmq6O',
+'ALkTkx9NIQ0W',
+'Aobtqn62tOy4',
+'ACqplqK3yn9F',
+'AfcgMXAdx9G8',
+'A1aSQHqNgAC7'
+];
+
 const FIXED_LOCATIONS = [
 { id: '01', name: 'وسط المدينة', lat: 35.633438, lng: 3.222985 },
 { id: 'مستشفى 60 سرير', name: 'مستشفى 60 سرير', lat: 35.620169, lng: 3.213308 },
@@ -1367,7 +1748,6 @@ countEl.textContent = count;
 if (countEl) countEl.remove();
 }
 }
-// ✅ دالة جديدة: تحديث عداد الرحلات الجماعية للراكب
 function updateDriverTripsCount(count) {
 const btn = document.getElementById('passengerViewTripsBtn');
 if (!btn) return;
@@ -1384,7 +1764,6 @@ countEl.textContent = count;
 if (countEl) countEl.remove();
 }
 }
-// ✅ دالة جديدة: تحديث عداد حجوزات الرحلة للسائق
 function updateTripBookingsCount(count, totalSeats) {
 const countEl = document.getElementById('driverTripBookingsCount');
 if (countEl) {
@@ -1474,7 +1853,6 @@ if (countEl1) countEl1.remove();
 const countEl2 = document.getElementById('specialReqCount');
 if (countEl2) countEl2.remove();
 }
-// ✅ دالة جديدة: بدء الاستماع للرحلات الجماعية (للسائق والراكب)
 function startDriverTripsListener() {
 if (!currentUser?.uid) return;
 if (driverTripsListener) { driverTripsListener(); driverTripsListener = null; }
@@ -1488,8 +1866,16 @@ let activeCount = 0;
 snapshot.forEach(doc => {
 currentIds.add(doc.id);
 activeCount++;
+const data = doc.data();
+if (data.driverId === currentDriver?.uid) {
+if (data.bookedSeats >= data.totalSeats && !lastNotifiedFullTrips.has(doc.id)) {
+lastNotifiedFullTrips.add(doc.id);
+Utils.playSound('requestSound');
+showToast(`🎉 اكتملت مقاعد رحلتك! (${data.bookedSeats}/${data.totalSeats})`, 'success', 4000);
+showNotificationArrow('driverSavedSpecialBtn', 'tripFullArrow', 'green', '🔻');
+}
+}
 });
-// ✅ للراكب: تحديث العداد وتنبيه صوتي عند ظهور رحلة جديدة
 if (!currentDriver) {
 updateDriverTripsCount(activeCount);
 if (driverTripsFirstLoad) {
@@ -1506,20 +1892,17 @@ if (hasNew && activeCount > 0) {
 showNotificationArrow('passengerViewTripsBtn', 'newTripArrow', 'indigo', '🔻');
 Utils.playSound('newTripSound');
 showToast('🚌 رحلة جديدة متاحة! اضغط لعرضها', 'info', 3000);
-// ✅ تحديث القائمة إذا كانت مفتوحة
 if (document.getElementById('viewTripsModal').classList.contains('active')) {
 loadAvailableTripsForPassenger();
 }
 }
 }
-// ✅ للسائق: تحديث قائمة حجوزاته إذا ظهرت رحلة جديدة خاصة به
 else {
 if (driverTripsFirstLoad) {
 lastDriverTripsIds = currentIds;
 driverTripsFirstLoad = false;
 return;
 }
-// التحقق من وجود رحلة جديدة خاصة بالسائق الحالي
 let hasNewMyTrip = false;
 snapshot.forEach(doc => {
 const data = doc.data();
@@ -1538,6 +1921,7 @@ function stopDriverTripsListener() {
 if (driverTripsListener) { driverTripsListener(); driverTripsListener = null; }
 if (driverTripBookingsListener) { driverTripBookingsListener(); driverTripBookingsListener = null; }
 clearNotificationArrow('newTripArrow');
+clearNotificationArrow('tripFullArrow');
 const countEl = document.getElementById('driverTripsCount');
 if (countEl) countEl.remove();
 }
@@ -1568,17 +1952,11 @@ loadUserHistory();
 function stopPassengerSpecialRequestsListener() {
 if (passengerSpecialListener) { passengerSpecialListener(); passengerSpecialListener = null; }
 }
-// ✅ دوال جديدة لنظام الرحلات الجماعية
 function openCreateTripModal() {
 document.getElementById('createTripModal').classList.add('active');
-// ✅ تم إزالة setupSpecialAutocomplete لمنع ظهور المقترحات
-// setupSpecialAutocomplete('ctPickup', 'ctPickupResults');
-// setupSpecialAutocomplete('ctDest', 'ctDestResults');
-// ✅ تعبئة رقم الهاتف تلقائياً إذا كان محفوظاً
 if (currentDriver?.phone) {
 document.getElementById('ctPhone').value = currentDriver.phone;
 }
-// ✅ تعيين التاريخ اليوم كقيمة افتراضية
 const today = new Date().toISOString().split('T')[0];
 document.getElementById('ctDate').value = today;
 }
@@ -1673,6 +2051,9 @@ html += `
 <div class="trip-info-item">💰 السعر<strong>${t.price} د.ج</strong></div>
 <div class="trip-info-item">👨‍✈️ السائق<strong style="font-size:0.85em;">${t.driverName || 'السائق'}</strong></div>
 </div>
+<div style="font-size: 0.85em; color: #555; margin-top: 5px; text-align: center;">
+📞 <strong>هاتف السائق:</strong> ${t.driverPhone || 'غير متوفر'}
+</div>
 <div class="trip-actions">
 ${isBooked
 ? `<button class="book-trip-btn" disabled style="background: linear-gradient(135deg, #66BB6A, #43A047);">✅ تم الحجز</button>`
@@ -1693,7 +2074,7 @@ function openBookTripModal(tripId, pickup, dest, price, date, time) {
 currentBookingTripId = tripId;
 document.getElementById('bookTripModal').classList.add('active');
 document.getElementById('bookTripPhone').value = '';
-document.getElementById('bookTripSeats').value = '1'; // إعادة تعيين عدد المقاعد
+document.getElementById('bookTripSeats').value = '1';
 document.getElementById('bookTripSummary').innerHTML = `
 <div style="display:flex; flex-direction:column; gap:6px;">
 <div>📍 <strong>من:</strong> ${pickup}</div>
@@ -1707,11 +2088,9 @@ function closeBookTripModal() {
 document.getElementById('bookTripModal').classList.remove('active');
 currentBookingTripId = null;
 }
-// ✅ دالة تأكيد الحجز المحسّنة باستخدام Transaction
 async function confirmBookTrip() {
 const phone = document.getElementById('bookTripPhone').value.trim();
 const seatsRequested = parseInt(document.getElementById('bookTripSeats').value) || 1;
-
 if (!phone) {
 showToast('⚠️ يرجى إدخال رقم هاتفك', 'warning');
 return;
@@ -1725,30 +2104,26 @@ showToast('⚠️ عدد المقاعد يجب أن يكون 1 على الأقل
 return;
 }
 if (!currentBookingTripId) return;
-const btn = event?.target;
+const btn = document.getElementById('confirmBookTripBtn');
 if (btn) {
 btn.disabled = true;
 btn.textContent = '🔄 جاري الحجز...';
 }
 try {
 const tripRef = db.collection('driverTrips').doc(currentBookingTripId);
-// ✅ استخدام transaction لضمان الذرية والتعامل مع الحقول غير الموجودة
 await db.runTransaction(async (transaction) => {
 const tripDoc = await transaction.get(tripRef);
 if (!tripDoc.exists) {
 throw new Error('الرحلة لم تعد متاحة');
 }
 const tripData = tripDoc.data();
-// ✅ التحقق من عدم الحجز المسبق
 if (tripData.passengers && tripData.passengers.some(p => p.passengerId === currentUser.uid)) {
 throw new Error('لقد قمت بحجز هذه الرحلة مسبقاً');
 }
-// ✅ التحقق من وجود مقاعد كافية
 const currentBooked = tripData.bookedSeats || 0;
 if ((currentBooked + seatsRequested) > tripData.totalSeats) {
 throw new Error('لا توجد مقاعد كافية للحجز');
 }
-// ✅ إنشاء الحجز مع استخدام Date بدلاً من serverTimestamp
 const passengerEntry = {
 passengerId: currentUser.uid,
 passengerPhone: phone,
@@ -1756,10 +2131,8 @@ passengerEmail: currentUser.email || '',
 bookedAt: new Date(),
 seats: seatsRequested
 };
-// ✅ إضافة الحجز للمصفوفة
 const currentPassengers = tripData.passengers || [];
 currentPassengers.push(passengerEntry);
-// ✅ تحديث المستند
 transaction.update(tripRef, {
 passengers: currentPassengers,
 bookedSeats: currentBooked + seatsRequested,
@@ -1769,11 +2142,9 @@ lastBookingAt: firebase.firestore.FieldValue.serverTimestamp()
 showToast(`✅ تم حجز ${seatsRequested} مقعد بنجاح! سيتواصل معك السائق قريباً`, 'success', 4000);
 closeBookTripModal();
 loadAvailableTripsForPassenger();
-// ✅ تشغيل صوت للحجز
 Utils.playSound('requestSound');
 } catch (e) {
 console.error('خطأ في الحجز:', e);
-// ✅ إظهار رسالة الخطأ الفعلية للمستخدم
 showToast('❌ ' + (e.message || 'حدث خطأ أثناء الحجز'), 'error', 4000);
 } finally {
 if (btn) {
@@ -1782,7 +2153,6 @@ btn.textContent = '✅ تأكيد الحجز';
 }
 }
 }
-// ✅ عرض حجوزات الرحلة للسائق
 async function openDriverTripBookingsModal(tripId) {
 currentViewingTripId = tripId;
 document.getElementById('driverTripBookingsModal').classList.add('active');
@@ -1818,7 +2188,6 @@ detailsEl.innerHTML = `
 </div>
 `;
 updateTripBookingsCount(t.bookedSeats, t.totalSeats);
-// ✅ الاستماع المباشر للحجوزات الجديدة
 if (driverTripBookingsListener) driverTripBookingsListener();
 driverTripBookingsListener = db.collection('driverTrips').doc(tripId).onSnapshot(doc => {
 if (!doc.exists) return;
@@ -1837,14 +2206,16 @@ html += `
 <div class="passenger-phone">📞 ${p.passengerPhone}</div>
 ${bookedTime ? `<div class="passenger-time">🕐 ${bookedTime}</div>` : ''}
 </div>
+<div style="display:flex; gap:5px;">
 <button class="call-passenger-btn" onclick="window.location.href='tel:${p.passengerPhone}'">📞 اتصال</button>
+<button class="cancel-booking-btn" onclick="cancelPassengerBooking('${tripId}', '${p.passengerId}', '${p.passengerPhone}')">❌ إلغاء</button>
+</div>
 </div>
 `;
 });
 listEl.innerHTML = html;
 }
 updateTripBookingsCount(data.bookedSeats, data.totalSeats);
-// ✅ تحديث التفاصيل
 detailsEl.innerHTML = `
 <div style="display:flex; flex-direction:column; gap:6px; font-size:0.9em;">
 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1863,7 +2234,29 @@ console.error(e);
 showToast('❌ خطأ في التحميل', 'error');
 }
 }
-// ✅ دالة إكمال الرحلة (تختفي من الركاب وتظهر فقط لمن حجزوا)
+async function cancelPassengerBooking(tripId, passengerId, passengerPhone) {
+if (!confirm('هل أنت متأكد من إلغاء حجز هذا الراكب؟')) return;
+try {
+const tripRef = db.collection('driverTrips').doc(tripId);
+await db.runTransaction(async (transaction) => {
+const tripDoc = await transaction.get(tripRef);
+if (!tripDoc.exists) throw new Error('الرحلة غير موجودة');
+const data = tripDoc.data();
+const passengers = data.passengers || [];
+const newPassengers = passengers.filter(p => p.passengerId !== passengerId);
+const removedPassenger = passengers.find(p => p.passengerId === passengerId);
+const seatsToRemove = removedPassenger ? (removedPassenger.seats || 1) : 1;
+transaction.update(tripRef, {
+passengers: newPassengers,
+bookedSeats: firebase.firestore.FieldValue.increment(-seatsToRemove)
+});
+});
+showToast('✅ تم إلغاء حجز الراكب', 'success');
+} catch (e) {
+console.error(e);
+showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
+}
+}
 async function completeDriverTrip(tripId) {
 if (!tripId) return;
 if (!confirm('⚠️ هل تريد تأكيد إكمال الرحلة؟\n• ستختفي الرحلة من قائمة الركاب الجدد\n• ستبقى ظاهرة فقط للركاب الذين حجزوا\n• لا يمكن التراجع عن هذا الإجراء')) return;
@@ -2466,6 +2859,158 @@ showToast('❌ ' + (e.message || 'خطأ في المصادقة'), 'error');
 }
 finally { btn.disabled=false; btn.textContent=type==='login'?'🔐 دخول':'✅ إنشاء حساب'; }
 }
+
+// QR Code Validation Functions
+async function validateQrCode(code) {
+const errorMsg = document.getElementById('qrErrorMessage');
+const successMsg = document.getElementById('qrSuccessMessage');
+errorMsg.classList.remove('show');
+successMsg.classList.remove('show');
+
+// Check if code is valid locally first
+if (!VALID_QR_CODES.includes(code)) {
+errorMsg.textContent = '❌ هذا الكود غير موجود في النظام';
+errorMsg.classList.add('show');
+return false;
+}
+
+// Check Firestore for usage status
+const qrDoc = await db.collection('qrCodes').doc(code).get();
+if (qrDoc.exists) {
+const qrData = qrDoc.data();
+if (qrData.status === 'used') {
+errorMsg.textContent = '❌ هذا الكود تم استخدامه مسبقاً من مستخدم آخر';
+errorMsg.classList.add('show');
+return false;
+}
+if (qrData.status === 'expired') {
+errorMsg.textContent = '❌ انتهت صلاحية هذا الكود';
+errorMsg.classList.add('show');
+return false;
+}
+}
+
+// Mark code as used in Firestore
+await db.collection('qrCodes').doc(code).set({
+code: code,
+status: 'used',
+usedBy: currentUser.uid,
+scannedAt: firebase.firestore.FieldValue.serverTimestamp(),
+expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
+batch: '1/20'
+});
+
+successMsg.textContent = '✅ تم التحقق من الكود بنجاح! جاري فتح نافذة التسجيل...';
+successMsg.classList.add('show');
+return true;
+}
+
+function openQrInstructionModal() {
+document.getElementById('qrInstructionModal').classList.add('active');
+}
+
+function closeQrInstructionModal() {
+document.getElementById('qrInstructionModal').classList.remove('active');
+}
+
+async function openQrScanner() {
+closeQrInstructionModal();
+document.getElementById('qrScannerModal').classList.add('active');
+document.getElementById('qrErrorMessage').classList.remove('show');
+document.getElementById('qrSuccessMessage').classList.remove('show');
+document.getElementById('qrManualCode').value = '';
+
+// Initialize QR Scanner
+if (!html5QrCode) {
+html5QrCode = new Html5Qrcode("qr-reader");
+}
+
+try {
+await html5QrCode.start(
+{ facingMode: "environment" },
+{
+fps: 10,
+qrbox: { width: 250, height: 250 }
+},
+async (decodedText) => {
+// Stop scanner after successful scan
+if (qrScannerActive) {
+qrScannerActive = false;
+await html5QrCode.stop();
+}
+
+// Validate the scanned code
+const isValid = await validateQrCode(decodedText);
+if (isValid) {
+setTimeout(() => {
+closeQrScanner();
+openDriverSetupModal();
+}, 1500);
+}
+},
+(error) => {
+// Ignore scan errors (continuous scanning)
+}
+);
+qrScannerActive = true;
+} catch (err) {
+console.error('QR Scanner Error:', err);
+showToast('⚠️ تعذر فتح الكاميرا. يمكنك إدخال الكود يدوياً.', 'warning');
+}
+}
+
+function closeQrScanner() {
+document.getElementById('qrScannerModal').classList.remove('active');
+if (html5QrCode && qrScannerActive) {
+html5QrCode.stop().catch(e => console.log('QR stop error:', e));
+qrScannerActive = false;
+}
+}
+
+async function validateManualQr() {
+const code = document.getElementById('qrManualCode').value.trim().toUpperCase();
+if (!code) {
+showToast('⚠️ يرجى إدخال كود QR', 'warning');
+return;
+}
+
+const isValid = await validateQrCode(code);
+if (isValid) {
+setTimeout(() => {
+closeQrScanner();
+openDriverSetupModal();
+}, 1500);
+}
+}
+
+// Get days remaining for QR code
+async function getQrDaysRemaining() {
+if (!currentDriver?.uid) return null;
+try {
+const qrSnapshot = await db.collection('qrCodes')
+.where('usedBy', '==', currentDriver.uid)
+.where('status', '==', 'used')
+.limit(1)
+.get();
+
+if (qrSnapshot.empty) return null;
+
+const qrData = qrSnapshot.docs[0].data();
+const expiresAt = qrData.expiresAt?.toDate ? qrData.expiresAt.toDate() : new Date(qrData.expiresAt);
+const now = new Date();
+const daysRemaining = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24));
+
+return {
+daysRemaining: daysRemaining,
+expiresAt: expiresAt,
+code: qrData.code
+};
+} catch (e) {
+console.error('Error getting QR days:', e);
+return null;
+}
+}
+
 async function completeDriverSetup() {
 const btn = document.getElementById('setupBtn'); btn.disabled = true; btn.textContent = '🔄 حفظ...';
 const carType = document.getElementById('setupCarType').value, carName = document.getElementById('setupCarName').value.trim() || 'سيارتي';
@@ -2488,7 +3033,6 @@ document.getElementById('driverSpecialReqBtn').style.display = 'flex';
 document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
 document.getElementById('passengerSpecialReqBtn').style.display = 'none';
 document.getElementById('reportBtn').style.display = 'flex';
-// ✅ إظهار زر إنشاء رحلة جماعية وإخفاء زر عرض الرحلات
 document.getElementById('driverCreateTripBtn').style.display = 'flex';
 document.getElementById('passengerViewTripsBtn').style.display = 'none';
 startLocationUpdates(currentUser.uid); startDriverRequestListener();
@@ -2537,80 +3081,61 @@ setInterval(() => { if(currentDriver?.uid && lastOnlineState !== navigator.onLin
 } catch(e) { console.error(e); setTimeout(()=>{ document.getElementById('loadingOverlay').classList.add('hidden'); document.getElementById('mainApp').style.display='block'; }, 1500); }
 }
 async function routeUserAfterAuth(user) {
-    const ud = await db.collection('users').doc(user.uid).get(); if(!ud.exists) return switchView('view-auth');
-    const d = ud.data(), switchModeBtn = document.getElementById('switchModeHeaderBtn');
-    if(d.role === 'driver') {
-        const dd = await db.collection('drivers').doc(user.uid).get();
-        if(dd.exists) {
-            currentDriver = dd.data(); driverAvailable = currentDriver.available !== false; updateAvailabilityButton();
-            document.getElementById('userIconBtn').textContent = '🚕'; document.getElementById('menuUserName').textContent = currentDriver.carName || 'سائق';
-            document.getElementById('settingsTabBtn').style.display = 'block'; document.getElementById('driverAvailabilityBtn').style.display = 'flex';
-            switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '👤 التبديل لراكب'; switchModeBtn.className = 'register-car-btn mode-to-passenger'; switchModeBtn.onclick = toggleUserRole;
-            document.getElementById('driverReceiveRequestsTop').style.display = 'block'; document.getElementById('passengerMyRequestsTop').style.display = 'none';
-            document.getElementById('mainRequestBtn').style.display = 'none';
-            document.getElementById('popupDriverName').textContent = `${currentDriver.carName || 'سائق'} | ${currentDriver.carType}`; document.getElementById('popupDriverArea').textContent = `🚗 ${currentDriver.carType}`;
-            document.getElementById('menuCarType').value = currentDriver.carType; document.getElementById('menuCarName').value = currentDriver.carName;
-            document.getElementById('driverSpecialReqBtn').style.display = 'flex';
-            document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
-            document.getElementById('passengerSpecialReqBtn').style.display = 'none';
-            document.getElementById('reportBtn').style.display = 'flex';
-            // ✅ إظهار زر إنشاء رحلة جماعية وإخفاء زر عرض الرحلات
-            document.getElementById('driverCreateTripBtn').style.display = 'flex';
-            document.getElementById('passengerViewTripsBtn').style.display = 'none';
-            startLocationUpdates(user.uid); startDriverRequestListener();
-            startSpecialRequestsNotificationListener();
-            startDriverTripsListener();
-            stopPassengerSpecialRequestsListener();
-            switchView('view-request');
-        } else { openDriverSetupModal(); }
-    } else {
-        document.getElementById('userIconBtn').textContent = '👤'; document.getElementById('menuUserName').textContent = 'راكب';
-        document.getElementById('settingsTabBtn').style.display = 'none'; document.getElementById('driverAvailabilityBtn').style.display = 'none';
-        const ddCheck = await db.collection('drivers').doc(user.uid).get();
-        if (ddCheck.exists) { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 التبديل لسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = toggleUserRole; }
-        else { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 سجل كسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = openDriverSetupModal; }
-        document.getElementById('passengerMyRequestsTop').style.display = 'block'; document.getElementById('driverReceiveRequestsTop').style.display = 'none';
-        document.getElementById('mainRequestBtn').style.display = 'flex';
-        document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
-        
-        // ✅ التعديل هنا: إخفاء زر التبليغ مؤقتاً لإظهاره بعد زر الرحلات ليأخذ الترتيب الصحيح في DOM إذا لزم الأمر، 
-        // ولكن بما أن الأزرار مطلقة (Absolute)، سنقوم بضبط الـ display فقط.
-        // لضمان ظهور "رحلات السائقين" فوق "التبليغ"، يجب أن يكون زر الرحلات موجوداً في الكود قبل زر التبليغ، 
-        // أو نستخدم CSS z-index/top. في الكود الحالي HTML، زر التبليغ (top: 236px) وزر الرحلات (top: 292px).
-        // لتغيير المكان برمجياً دون تغيير CSS، سنقوم بتعديل خاصية top مباشرة عند العرض.
-        
-        document.getElementById('reportBtn').style.display = 'flex';
-        document.getElementById('driverSpecialReqBtn').style.display = 'none';
-        document.getElementById('driverSavedSpecialBtn').style.display = 'none';
-        
-        // ✅ إظهار زر عرض رحلات السائق للراكب وتعديل مكانه ليكون فوق التبليغ
-        const viewTripsBtn = document.getElementById('passengerViewTripsBtn');
-        viewTripsBtn.style.display = 'flex';
-        viewTripsBtn.style.top = '180px'; // نقله لمكان زر "الطلبات المحجوزة" السابق أو أعلى التبليغ
-        viewTripsBtn.style.zIndex = '1001'; // التأكد من ظهوره
-        
-        // تعديل مكان زر التبليغ لينزل للأسفل قليلاً إذا لزم الأمر، أو تركه كما هو إذا كان الزر الجديد يأخذ مساحة فارغة
-        // بما أن زر "الطلبات المحجوزة" (top: 180px) مخفي للسائق، يمكننا وضع زر الرحلات مكانه.
-        // وزر التبليغ يبقى في مكانه (236px) أي أسفل زر الرحلات الجديد.
-        
-        document.getElementById('driverCreateTripBtn').style.display = 'none';
-        
-        stopSpecialRequestsNotificationListener();
-        startPassengerSpecialRequestsListener();
-        startDriverTripsListener();
-        switchView('view-request'); startPassengerLocationTracking();
-    }
-    const menuCarType = document.getElementById('menuCarType');
-    const menuCarName = document.getElementById('menuCarName');
-    const saveBtn = document.getElementById('saveDriverProfileBtn');
-    if(menuCarType && menuCarName && saveBtn) {
-        const resetSaveBtn = () => {
-            saveBtn.textContent = '💾 حفظ التغيرات';
-            saveBtn.style.background = '';
-        };
-        menuCarType.addEventListener('change', resetSaveBtn);
-        menuCarName.addEventListener('input', resetSaveBtn);
-    }
+const ud = await db.collection('users').doc(user.uid).get(); if(!ud.exists) return switchView('view-auth');
+const d = ud.data(), switchModeBtn = document.getElementById('switchModeHeaderBtn');
+if(d.role === 'driver') {
+const dd = await db.collection('drivers').doc(user.uid).get();
+if(dd.exists) {
+currentDriver = dd.data(); driverAvailable = currentDriver.available !== false; updateAvailabilityButton();
+document.getElementById('userIconBtn').textContent = '🚕'; document.getElementById('menuUserName').textContent = currentDriver.carName || 'سائق';
+document.getElementById('settingsTabBtn').style.display = 'block'; document.getElementById('driverAvailabilityBtn').style.display = 'flex';
+switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '👤 التبديل لراكب'; switchModeBtn.className = 'register-car-btn mode-to-passenger'; switchModeBtn.onclick = toggleUserRole;
+document.getElementById('driverReceiveRequestsTop').style.display = 'block'; document.getElementById('passengerMyRequestsTop').style.display = 'none';
+document.getElementById('mainRequestBtn').style.display = 'none';
+document.getElementById('popupDriverName').textContent = `${currentDriver.carName || 'سائق'} | ${currentDriver.carType}`; document.getElementById('popupDriverArea').textContent = `🚗 ${currentDriver.carType}`;
+document.getElementById('menuCarType').value = currentDriver.carType; document.getElementById('menuCarName').value = currentDriver.carName;
+document.getElementById('driverSpecialReqBtn').style.display = 'flex';
+document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
+document.getElementById('passengerSpecialReqBtn').style.display = 'none';
+document.getElementById('reportBtn').style.display = 'flex';
+document.getElementById('driverCreateTripBtn').style.display = 'flex';
+document.getElementById('passengerViewTripsBtn').style.display = 'none';
+startLocationUpdates(user.uid); startDriverRequestListener();
+startSpecialRequestsNotificationListener();
+startDriverTripsListener();
+stopPassengerSpecialRequestsListener();
+switchView('view-request');
+} else { openDriverSetupModal(); }
+} else {
+document.getElementById('userIconBtn').textContent = '👤'; document.getElementById('menuUserName').textContent = 'راكب';
+document.getElementById('settingsTabBtn').style.display = 'none'; document.getElementById('driverAvailabilityBtn').style.display = 'none';
+const ddCheck = await db.collection('drivers').doc(user.uid).get();
+if (ddCheck.exists) { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 التبديل لسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = toggleUserRole; }
+else { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 سجل كسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = openQrInstructionModal; }
+document.getElementById('passengerMyRequestsTop').style.display = 'block'; document.getElementById('driverReceiveRequestsTop').style.display = 'none';
+document.getElementById('mainRequestBtn').style.display = 'flex';
+document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
+document.getElementById('reportBtn').style.display = 'flex';
+document.getElementById('driverSpecialReqBtn').style.display = 'none';
+document.getElementById('driverSavedSpecialBtn').style.display = 'none';
+document.getElementById('driverCreateTripBtn').style.display = 'none';
+document.getElementById('passengerViewTripsBtn').style.display = 'flex';
+stopSpecialRequestsNotificationListener();
+startPassengerSpecialRequestsListener();
+startDriverTripsListener();
+switchView('view-request'); startPassengerLocationTracking();
+}
+const menuCarType = document.getElementById('menuCarType');
+const menuCarName = document.getElementById('menuCarName');
+const saveBtn = document.getElementById('saveDriverProfileBtn');
+if(menuCarType && menuCarName && saveBtn) {
+const resetSaveBtn = () => {
+saveBtn.textContent = '💾 حفظ التغيرات';
+saveBtn.style.background = '';
+};
+menuCarType.addEventListener('change', resetSaveBtn);
+menuCarName.addEventListener('input', resetSaveBtn);
+}
 }
 function startLocationUpdates(uid) {
 clearInterval(driverLocationInterval); clearInterval(heartbeatInterval);
@@ -2726,7 +3251,7 @@ if(dist<=15&&d.id!==my&&!sk.includes(d.id))nb.push({id:d.id,...x,distance:dist})
 nb.sort((a,b)=>a.distance-b.distance);
 if(nb.length>0){ const nx=nb[0]; await ref.update({status:'pending', assignedDriverId:nx.id, assignedAt:firebase.firestore.FieldValue.serverTimestamp(), skippedBy:sk, dispatchStage:firebase.firestore.FieldValue.increment(1)}); }
 else { await ref.update({status:'expired',skippedBy:sk}); }
-saveToLocalLog({id:rideId, status:'declined', pickup:rd.pickup, destination:rd.destination, price:rd.price, createdAt:rd.createdAt?.toDate?.()||new Date().toISOString()});
+saveToLocalLog({id:rideId, status:'declined', pickup:rd.pickup, destination:rd.destination, price:rd.price, createdAt:rd.createdAt?.toDate?.() || new Date().toISOString()});
 }catch(e){console.error(e);}
 finally{if(b){b.disabled=false;b.textContent='❌ رفض';}loadRequests();}
 };
@@ -3230,11 +3755,20 @@ let allRecords = [];
 let querySnapshot;
 if (currentDriver) {
 querySnapshot = await db.collection('rideRequests').where('acceptedBy', '==', currentUser.uid).limit(50).get();
-// ✅ إضافة رحلات السائق الجماعية للسجل
 const tripsSnapshot = await db.collection('driverTrips').where('driverId', '==', currentUser.uid).limit(50).get();
 tripsSnapshot.forEach(doc => {
 allRecords.push({ id: doc.id, type: 'driverTrip', ...doc.data() });
 });
+
+// Add QR Code Info Card for Driver
+const qrInfo = await getQrDaysRemaining();
+if (qrInfo) {
+allRecords.push({
+id: 'qr_info',
+type: 'qr_info',
+qrData: qrInfo
+});
+}
 } else {
 querySnapshot = await db.collection('rideRequests').where('passengerId', '==', currentUser.uid).limit(50).get();
 }
@@ -3248,23 +3782,81 @@ const specialSnapshot = await db.collection('specialRequests')
 specialSnapshot.forEach(doc => {
 allRecords.push({ id: doc.id, type: 'special', ...doc.data() });
 });
+const bookingsSnapshot = await db.collection('driverTrips').limit(100).get();
+bookingsSnapshot.forEach(doc => {
+const data = doc.data();
+if (data.passengers && data.passengers.some(p => p.passengerId === currentUser.uid)) {
+const myBooking = data.passengers.find(p => p.passengerId === currentUser.uid);
+allRecords.push({
+id: doc.id,
+type: 'booking',
+...data,
+myBooking: myBooking
+});
+}
+});
 }
 if (allRecords.length === 0) {
 container.innerHTML = '<div class="empty-state" style="padding:20px;"><div class="icon">📂</div><p>لا توجد طلبات سابقة</p></div>';
 return;
 }
 allRecords.sort((a, b) => {
-const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
-const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : (a.myBooking?.bookedAt ? new Date(a.myBooking.bookedAt).getTime() : 0);
+const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : (b.myBooking?.bookedAt ? new Date(b.myBooking.bookedAt).getTime() : 0);
 return timeB - timeA;
 });
 let html = '';
 allRecords.forEach(r => {
-const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('ar-DZ') : '';
+const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('ar-DZ') : (r.myBooking?.bookedAt ? new Date(r.myBooking.bookedAt).toLocaleDateString('ar-DZ') : '');
+
+// QR Info Card
+if (r.type === 'qr_info') {
+const qr = r.qrData;
+let daysClass = '';
+let daysIcon = '🟢';
+if (qr.daysRemaining <= 7) {
+daysClass = 'danger';
+daysIcon = '🔴';
+} else if (qr.daysRemaining <= 15) {
+daysClass = 'warning';
+daysIcon = '🟡';
+}
+const expiresDate = qr.expiresAt.toLocaleDateString('ar-DZ');
+html += `
+<div class="driver-qr-info-card">
+<div class="qr-info-header">
+<div class="qr-info-icon">🎫</div>
+<div style="flex:1">
+<div class="qr-info-title">معلومات ترخيص السائق</div>
+<div class="qr-info-subtitle">صلاحية الكود الخاص بك</div>
+</div>
+</div>
+<div class="qr-info-details">
+<div class="qr-info-item">
+<div class="qr-info-item-label">📅 تاريخ الانتهاء</div>
+<div class="qr-info-item-value">${expiresDate}</div>
+</div>
+<div class="qr-info-item">
+<div class="qr-info-item-label">⏳ الأيام المتبقية</div>
+<div class="qr-info-item-value">${daysIcon} ${qr.daysRemaining} يوم</div>
+</div>
+</div>
+<div class="qr-code-display">
+الكود: ${qr.code}
+</div>
+<div style="text-align:center; margin-top:10px;">
+<span class="qr-days-remaining ${daysClass}">
+${daysIcon} متبقي ${qr.daysRemaining} يوم من الصلاحية
+</span>
+</div>
+</div>
+`;
+return;
+}
+
 if (r.type === 'driverTrip') {
 const statusColor = r.status === 'active' ? '#FF7043' : '#43A047';
 const statusText = r.status === 'active' ? '🟢 نشطة' : '✅ مكتملة';
-// ✅ إضافة زر الحذف هنا
 html += `<div class="record-card" style="margin-bottom:10px; border-right: 4px solid ${statusColor}; background: linear-gradient(135deg, #FBE9E7, #FFCCBC); position: relative;">
 <button onclick="deleteRideRecord('${r.id}', this)" style="position: absolute; top: 8px; left: 8px; background: #EF5350; color: white; border: none; border-radius: 6px; padding: 4px 8px; font-size: 0.75em; cursor: pointer; z-index: 10;">🗑️ حذف</button>
 <div style="display:flex; justify-content:space-between; margin-bottom:8px; padding-left: 50px;">
@@ -3279,6 +3871,28 @@ html += `<div class="record-card" style="margin-bottom:10px; border-right: 4px s
 </div>
 <div class="record-actions" style="padding-left: 50px;">
 <button class="record-action-btn edit" style="background: linear-gradient(135deg, #FF7043, #E64A19);" onclick="openDriverTripBookingsModal('${r.id}')">👥 عرض الحجوزات</button>
+</div>
+</div>`;
+} else if (r.type === 'booking') {
+const statusColor = r.status === 'active' ? '#5C6BC0' : '#43A047';
+const statusText = r.status === 'active' ? '🎫 محجوز' : '✅ مكتملة';
+const seatsBooked = r.myBooking?.seats || 1;
+html += `<div class="record-card booking-record-card" style="margin-bottom:10px; position: relative;">
+<div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+<span style="font-weight:700; font-size:0.9em;">🎫 حجز رحلة • ${date}</span>
+<span style="background:${statusColor}; color:white; padding:2px 8px; border-radius:10px; font-size:0.75em;">${statusText}</span>
+</div>
+<div style="font-size:0.85em; color:#555; margin-bottom:5px;">📍 من: ${r.pickup}</div>
+<div style="font-size:0.85em; color:#555; margin-bottom:5px;">🏁 إلى: ${r.destination}</div>
+<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #ddd; padding-top:8px;">
+<span style="font-weight:700; color:#5C6BC0;">💰 ${r.price} د.ج</span>
+<span style="font-size:0.8em;">💺 ${seatsBooked} مقعد</span>
+</div>
+<div style="font-size:0.8em; color:#666; margin-top:5px;">📅 ${r.date} | ⏰ ${r.time}</div>
+<div style="font-size:0.8em; color:#666; margin-top:3px;">👨‍✈️ ${r.driverName || 'السائق'} | 📞 ${r.driverPhone || 'غير متوفر'}</div>
+<div class="record-actions">
+<button class="record-action-btn edit" onclick="window.location.href='tel:${r.driverPhone}'">📞 اتصال</button>
+<button class="record-action-btn delete" onclick="cancelMyBooking('${r.id}')">❌ إلغاء الحجز</button>
 </div>
 </div>`;
 } else if (r.type === 'special') {
@@ -3344,19 +3958,34 @@ console.error(e);
 container.innerHTML = `<div style="text-align:center;color:red; padding:20px;">حدث خطأ في تحميل السجل</div>`;
 }
 }
+window.cancelMyBooking = async function(tripId) {
+if (!confirm('هل أنت متأكد من إلغاء حجزك لهذه الرحلة؟')) return;
+try {
+const tripRef = db.collection('driverTrips').doc(tripId);
+await db.runTransaction(async (transaction) => {
+const tripDoc = await transaction.get(tripRef);
+if (!tripDoc.exists) throw new Error('الرحلة غير موجودة');
+const data = tripDoc.data();
+const passengers = data.passengers || [];
+const newPassengers = passengers.filter(p => p.passengerId !== currentUser.uid);
+const removedPassenger = passengers.find(p => p.passengerId === currentUser.uid);
+const seatsToRemove = removedPassenger ? (removedPassenger.seats || 1) : 1;
+transaction.update(tripRef, {
+passengers: newPassengers,
+bookedSeats: firebase.firestore.FieldValue.increment(-seatsToRemove)
+});
+});
+showToast('✅ تم إلغاء الحجز بنجاح', 'success');
+loadUserHistory();
+} catch (e) {
+console.error(e);
+showToast('❌ حدث خطأ أثناء الإلغاء', 'error');
+}
+};
 window.deleteRideRecord = async function(rideId, btnElement) {
 try {
-// تحديد المجموعة بناءً على نوع السجل (يمكن تحسينه لاحقاً)
-// نفترض أنه رحلة عادية أو رحلة جماعية
-// بما أن ID فريد، نحاول حذفه من rideRequests أولاً ثم driverTrips إذا فشل (أو العكس حسب المنطق)
-// لكن الأفضل هو معرفة النوع. هنا سنحاول حذفه من الجدولين لتجنب الخطأ أو نعرف النوع من الـ DOM لو أردنا دقة أعلى.
-// للتبسيط، سنحذف من rideRequests وإذا لم يوجد، قد يحتاج لمنطق آخر، لكن Firebase لا يرمي خطأ إذا لم يوجد المستند عند الحذف.
-// ومع ذلك، الرحلات الجماعية في driverTrips.
-// لذا سنحاول حذفه من كلا المجموعتين لضمان الحذف (أو نعرف النوع من الـ DOM لو أردنا دقة أعلى).
-// الحل الأبسط والأكثر أماناً:
 await db.collection('rideRequests').doc(rideId).delete();
-await db.collection('driverTrips').doc(rideId).delete(); // محاولة حذف من جدول الرحلات الجماعية أيضاً
-
+await db.collection('driverTrips').doc(rideId).delete();
 const key = currentDriver ? 'yasserDriverLogs' : 'yasserPassengerLogs';
 let logs = JSON.parse(localStorage.getItem(key) || '[]');
 logs = logs.filter(l => l.id !== rideId);
@@ -3390,6 +4019,8 @@ const dType = MapUtils.getDriverIconType(newType);
 window.driverMarker = MapUtils.createMarker([currentDriver.location.lat, currentDriver.location.lng], dType, `<b>${newName}</b><br>${newType}`).addTo(map);
 }
 startDriverRequestListener();
+stopSpecialRequestsNotificationListener();
+startSpecialRequestsNotificationListener();
 document.getElementById('popupDriverName').textContent = `${newName} | ${newType}`;
 btn.textContent = '✅ تم الحفظ';
 btn.style.background = 'linear-gradient(135deg, #66BB6A, #43A047)';
@@ -3421,14 +4052,13 @@ document.getElementById('userIconBtn').textContent = '👤'; document.getElement
 document.getElementById('settingsTabBtn').style.display = 'none'; document.getElementById('driverAvailabilityBtn').style.display = 'none';
 const dd = await db.collection('drivers').doc(currentUser.uid).get();
 if (dd.exists) { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 التبديل لسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = toggleUserRole; }
-else { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 سجل كسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = openDriverSetupModal; }
+else { switchModeBtn.style.display = 'block'; switchModeBtn.innerHTML = '🚕 سجل كسائق'; switchModeBtn.className = 'register-car-btn mode-to-driver'; switchModeBtn.onclick = openQrInstructionModal; }
 document.getElementById('passengerMyRequestsTop').style.display = 'block'; document.getElementById('driverReceiveRequestsTop').style.display = 'none';
 document.getElementById('mainRequestBtn').style.display = 'flex';
 document.getElementById('passengerSpecialReqBtn').style.display = 'flex';
 document.getElementById('reportBtn').style.display = 'flex';
 document.getElementById('driverSpecialReqBtn').style.display = 'none';
 document.getElementById('driverSavedSpecialBtn').style.display = 'none';
-// ✅ تبديل الأزرار
 document.getElementById('driverCreateTripBtn').style.display = 'none';
 document.getElementById('passengerViewTripsBtn').style.display = 'flex';
 startPassengerLocationTracking();
@@ -3449,14 +4079,13 @@ document.getElementById('driverSpecialReqBtn').style.display = 'flex';
 document.getElementById('driverSavedSpecialBtn').style.display = 'flex';
 document.getElementById('passengerSpecialReqBtn').style.display = 'none';
 document.getElementById('reportBtn').style.display = 'flex';
-// ✅ تبديل الأزرار
 document.getElementById('driverCreateTripBtn').style.display = 'flex';
 document.getElementById('passengerViewTripsBtn').style.display = 'none';
 stopPassengerSpecialRequestsListener();
 startLocationUpdates(currentUser.uid); startDriverRequestListener();
 startSpecialRequestsNotificationListener();
 showToast('تم التبديل إلى وضع السائق', 'info');
-} else { openDriverSetupModal(); }
+} else { openQrInstructionModal(); }
 }
 }
 document.addEventListener('click', function(e) {
