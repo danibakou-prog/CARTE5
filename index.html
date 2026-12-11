@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+<!-- إضافة مكتبة مسح QR -->
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
@@ -1379,7 +1380,7 @@ letter-spacing: 1px;
 <div class="driver-popup-box">
 <div class="popup-header" style="background: linear-gradient(135deg, #FF7043, #E64A19); color: white;">
 <div style="display:flex; align-items:center; gap:10px;">
-<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center;justify-content:center;">🎫</div>
+<div style="width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;">🎫</div>
 <div>
 <div style="font-weight:800; font-size:0.95em;">حجوزات الرحلة</div>
 <div style="font-size:0.75em; opacity:0.9;" id="driverTripBookingsSub">الركاب المحجوزون</div>
@@ -1592,12 +1593,12 @@ let driverTripBookingsListener = null;
 let html5QrCode = null;
 let qrScannerActive = false;
 
-// Valid QR Codes (Batch 1/20 - Codes 1 to 10) - FIXED AND VERIFIED
+// Valid QR Codes (Batch 1/20 - Codes 1 to 10)
 const VALID_QR_CODES = [
-'ANbrnTP3fAbn',
-'AFbmOHnKYaXR',
-'Avj7uff0LYTH',
-'A8xlZM1JRcor',
+'1234',
+'123345',
+'4444',
+'1221',
 'AeogrNwwmq6O',
 'ALkTkx9NIQ0W',
 'Aobtqn62tOy4',
@@ -2867,14 +2868,14 @@ const successMsg = document.getElementById('qrSuccessMessage');
 errorMsg.classList.remove('show');
 successMsg.classList.remove('show');
 
-// Check if code is valid locally first
+// Check if code is valid
 if (!VALID_QR_CODES.includes(code)) {
 errorMsg.textContent = '❌ هذا الكود غير موجود في النظام';
 errorMsg.classList.add('show');
 return false;
 }
 
-// Check Firestore for usage status
+// Check if code already used
 const qrDoc = await db.collection('qrCodes').doc(code).get();
 if (qrDoc.exists) {
 const qrData = qrDoc.data();
@@ -2890,13 +2891,13 @@ return false;
 }
 }
 
-// Mark code as used in Firestore
+// Mark code as used
 await db.collection('qrCodes').doc(code).set({
 code: code,
 status: 'used',
 usedBy: currentUser.uid,
 scannedAt: firebase.firestore.FieldValue.serverTimestamp(),
-expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
+expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
 batch: '1/20'
 });
 
