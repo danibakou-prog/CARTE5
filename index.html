@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
-<!-- إضافة مكتبة مسح QR -->
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
@@ -763,303 +762,53 @@ background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
 border-right: 4px solid #5C6BC0 !important;
 }
 
-/* QR Code Modal Styles */
-.qr-instruction-icon {
-font-size: 4em;
-margin-bottom: 15px;
-animation: qrPulse 2s infinite;
-}
-@keyframes qrPulse {
-0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 12px rgba(156, 205, 50, 0.3)); }
-50% { transform: scale(1.1); filter: drop-shadow(0 8px 20px rgba(156, 205, 50, 0.5)); }
-}
-.qr-instruction-title {
-color: var(--primary-dark);
-font-size: 1.4em;
-font-weight: 800;
-margin-bottom: 15px;
-}
-.qr-instruction-text {
-color: #555;
-font-size: 1em;
-line-height: 1.7;
-margin-bottom: 20px;
-text-align: center;
-}
-.qr-instruction-steps {
-background: linear-gradient(135deg, #F1F8E9, #E8F5E9);
-border-radius: 16px;
-padding: 16px;
-margin-bottom: 20px;
-text-align: right;
-border: 1px solid var(--primary-light);
-}
-.qr-step {
-display: flex;
-align-items: center;
-gap: 12px;
-margin-bottom: 12px;
-font-size: 0.95em;
-color: #333;
-}
+/* QR Code Styles */
+.qr-instruction-icon { font-size: 4em; margin-bottom: 15px; animation: qrPulse 2s infinite; }
+@keyframes qrPulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 12px rgba(156, 205, 50, 0.3)); } 50% { transform: scale(1.1); filter: drop-shadow(0 8px 20px rgba(156, 205, 50, 0.5)); } }
+.qr-instruction-title { color: var(--primary-dark); font-size: 1.4em; font-weight: 800; margin-bottom: 15px; }
+.qr-instruction-text { color: #555; font-size: 1em; line-height: 1.7; margin-bottom: 20px; text-align: center; }
+.qr-instruction-steps { background: linear-gradient(135deg, #F1F8E9, #E8F5E9); border-radius: 16px; padding: 16px; margin-bottom: 20px; text-align: right; border: 1px solid var(--primary-light); }
+.qr-step { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.95em; color: #333; }
 .qr-step:last-child { margin-bottom: 0; }
-.qr-step-num {
-width: 28px;
-height: 28px;
-border-radius: 50%;
-background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-color: #1B1B1B;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 800;
-font-size: 0.9em;
-flex-shrink: 0;
-}
-.qr-btn-understand {
-background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-color: #1B1B1B;
-border: none;
-padding: 14px 32px;
-border-radius: 14px;
-font-size: 1.05em;
-font-weight: 700;
-cursor: pointer;
-transition: all 0.25s;
-box-shadow: 0 4px 16px rgba(124, 179, 66, 0.3);
-width: 100%;
-}
+.qr-step-num { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9em; flex-shrink: 0; }
+.qr-btn-understand { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; border: none; padding: 14px 32px; border-radius: 14px; font-size: 1.05em; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 16px rgba(124, 179, 66, 0.3); width: 100%; }
 .qr-btn-understand:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-.qr-btn-understand:active { transform: scale(0.98); }
-.qr-scanner-container {
-width: 100%;
-max-width: 380px;
-border-radius: 20px;
-overflow: hidden;
-background: #000;
-box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-}
-#qr-reader {
-width: 100%;
-min-height: 300px;
-}
-#qr-reader video {
-width: 100% !important;
-border-radius: 20px;
-}
-#qr-reader__scan_region {
-border-radius: 20px;
-overflow: hidden;
-}
-#qr-reader__dashboard {
-padding: 15px !important;
-background: #fff !important;
-border-radius: 0 0 20px 20px;
-}
-#qr-reader__dashboard button {
-background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
-color: #1B1B1B !important;
-border: none !important;
-padding: 10px 20px !important;
-border-radius: 10px !important;
-font-weight: 700 !important;
-cursor: pointer !important;
-}
-#qr-reader__dashboard select {
-border-radius: 10px !important;
-padding: 8px !important;
-border: 2px solid var(--border) !important;
-}
-.qr-scanner-header {
-padding: 16px 20px;
-background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-color: #1B1B1B;
-display: flex;
-justify-content: space-between;
-align-items: center;
-border-radius: 20px 20px 0 0;
-}
-.qr-scanner-title {
-font-weight: 800;
-font-size: 1.1em;
-display: flex;
-align-items: center;
-gap: 10px;
-}
-.qr-close-btn {
-background: rgba(255,255,255,0.3);
-border: none;
-width: 32px;
-height: 32px;
-border-radius: 50%;
-cursor: pointer;
-color: #1B1B1B;
-font-weight: bold;
-font-size: 1.2em;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: all 0.2s;
-}
+.qr-scanner-container { width: 100%; max-width: 380px; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+#qr-reader { width: 100%; min-height: 300px; }
+#qr-reader video { width: 100% !important; border-radius: 20px; }
+#qr-reader__scan_region { border-radius: 20px; overflow: hidden; }
+#qr-reader__dashboard { padding: 15px !important; background: #fff !important; border-radius: 0 0 20px 20px; }
+#qr-reader__dashboard button { background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important; color: #1B1B1B !important; border: none !important; padding: 10px 20px !important; border-radius: 10px !important; font-weight: 700 !important; cursor: pointer !important; }
+#qr-reader__dashboard select { border-radius: 10px !important; padding: 8px !important; border: 2px solid var(--border) !important; }
+.qr-scanner-header { padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1B1B1B; display: flex; justify-content: space-between; align-items: center; border-radius: 20px 20px 0 0; }
+.qr-scanner-title { font-weight: 800; font-size: 1.1em; display: flex; align-items: center; gap: 10px; }
+.qr-close-btn { background: rgba(255,255,255,0.3); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: #1B1B1B; font-weight: bold; font-size: 1.2em; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
 .qr-close-btn:hover { background: rgba(255,255,255,0.5); }
-.qr-manual-input {
-margin-top: 15px;
-padding: 15px;
-background: #f9f9f9;
-border-radius: 14px;
-border: 1px solid var(--border);
-}
-.qr-manual-label {
-font-size: 0.9em;
-color: #666;
-margin-bottom: 10px;
-font-weight: 600;
-display: flex;
-align-items: center;
-gap: 6px;
-}
-.qr-manual-input input {
-width: 100%;
-padding: 12px 14px;
-border: 2px solid var(--border);
-border-radius: 12px;
-font-size: 1em;
-font-family: monospace;
-text-align: center;
-letter-spacing: 1px;
-outline: none;
-transition: 0.25s;
-background: #fff;
-}
-.qr-manual-input input:focus {
-border-color: var(--primary);
-box-shadow: 0 0 0 3px rgba(156, 205, 50, 0.15);
-}
-.qr-manual-submit {
-width: 100%;
-padding: 12px;
-background: linear-gradient(135deg, #42A5F5, #1E88E5);
-color: white;
-border: none;
-border-radius: 12px;
-font-weight: 700;
-font-size: 0.95em;
-cursor: pointer;
-margin-top: 10px;
-transition: 0.25s;
-}
+.qr-manual-input { margin-top: 15px; padding: 15px; background: #f9f9f9; border-radius: 14px; border: 1px solid var(--border); }
+.qr-manual-label { font-size: 0.9em; color: #666; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.qr-manual-input input { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px; font-size: 1em; font-family: monospace; text-align: center; letter-spacing: 1px; outline: none; transition: 0.25s; background: #fff; }
+.qr-manual-input input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(156, 205, 50, 0.15); }
+.qr-manual-submit { width: 100%; padding: 12px; background: linear-gradient(135deg, #42A5F5, #1E88E5); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 0.95em; cursor: pointer; margin-top: 10px; transition: 0.25s; }
 .qr-manual-submit:hover { background: linear-gradient(135deg, #1E88E5, #1565C0); }
-.qr-error-message {
-background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
-border: 1px solid #EF9A9A;
-border-radius: 12px;
-padding: 12px;
-margin-top: 15px;
-color: #C62828;
-font-size: 0.9em;
-font-weight: 600;
-text-align: center;
-display: none;
-}
+.qr-error-message { background: linear-gradient(135deg, #FFEBEE, #FFCDD2); border: 1px solid #EF9A9A; border-radius: 12px; padding: 12px; margin-top: 15px; color: #C62828; font-size: 0.9em; font-weight: 600; text-align: center; display: none; }
 .qr-error-message.show { display: block; animation: fadeIn 0.3s; }
-.qr-success-message {
-background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
-border: 1px solid #A5D6A7;
-border-radius: 12px;
-padding: 12px;
-margin-top: 15px;
-color: #2E7D32;
-font-size: 0.9em;
-font-weight: 600;
-text-align: center;
-display: none;
-}
+.qr-success-message { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border: 1px solid #A5D6A7; border-radius: 12px; padding: 12px; margin-top: 15px; color: #2E7D32; font-size: 0.9em; font-weight: 600; text-align: center; display: none; }
 .qr-success-message.show { display: block; animation: fadeIn 0.3s; }
 
 /* Driver QR Info Card */
-.driver-qr-info-card {
-background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
-border-radius: 16px;
-padding: 16px;
-margin-bottom: 14px;
-border-right: 4px solid #43A047;
-border: 1px solid #A5D6A7;
-box-shadow: 0 4px 16px rgba(67, 160, 71, 0.15);
-}
-.qr-info-header {
-display: flex;
-align-items: center;
-gap: 10px;
-margin-bottom: 12px;
-}
-.qr-info-icon {
-font-size: 1.8em;
-}
-.qr-info-title {
-font-weight: 800;
-color: #2E7D32;
-font-size: 1.05em;
-}
-.qr-info-subtitle {
-font-size: 0.8em;
-color: #558B2F;
-margin-top: 2px;
-}
-.qr-info-details {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 8px;
-}
-.qr-info-item {
-background: #fff;
-padding: 10px;
-border-radius: 10px;
-text-align: center;
-border: 1px solid #C8E6C9;
-}
-.qr-info-item-label {
-font-size: 0.75em;
-color: #666;
-margin-bottom: 4px;
-}
-.qr-info-item-value {
-font-weight: 800;
-color: #2E7D32;
-font-size: 0.95em;
-}
-.qr-days-remaining {
-background: linear-gradient(135deg, #43A047, #2E7D32);
-color: white;
-padding: 8px 16px;
-border-radius: 20px;
-font-weight: 800;
-font-size: 0.9em;
-display: inline-flex;
-align-items: center;
-gap: 6px;
-margin-top: 10px;
-box-shadow: 0 3px 12px rgba(67, 160, 71, 0.3);
-}
-.qr-days-remaining.warning {
-background: linear-gradient(135deg, #FFA726, #F57C00);
-box-shadow: 0 3px 12px rgba(255, 167, 38, 0.3);
-}
-.qr-days-remaining.danger {
-background: linear-gradient(135deg, #EF5350, #C62828);
-box-shadow: 0 3px 12px rgba(239, 83, 80, 0.3);
-}
-.qr-code-display {
-font-family: monospace;
-background: #fff;
-padding: 8px 12px;
-border-radius: 8px;
-font-size: 0.85em;
-color: #555;
-border: 1px dashed #A5D6A7;
-margin-top: 8px;
-text-align: center;
-letter-spacing: 1px;
-}
+.driver-qr-info-card { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-radius: 16px; padding: 16px; margin-bottom: 14px; border-right: 4px solid #43A047; border: 1px solid #A5D6A7; box-shadow: 0 4px 16px rgba(67, 160, 71, 0.15); }
+.qr-info-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.qr-info-icon { font-size: 1.8em; }
+.qr-info-title { font-weight: 800; color: #2E7D32; font-size: 1.05em; }
+.qr-info-subtitle { font-size: 0.8em; color: #558B2F; margin-top: 2px; }
+.qr-info-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qr-info-item { background: #fff; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #C8E6C9; }
+.qr-info-item-label { font-size: 0.75em; color: #666; margin-bottom: 4px; }
+.qr-info-item-value { font-weight: 800; color: #2E7D32; font-size: 0.95em; }
+.qr-days-remaining { background: linear-gradient(135deg, #43A047, #2E7D32); color: white; padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 0.9em; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; box-shadow: 0 3px 12px rgba(67, 160, 71, 0.3); }
+.qr-days-remaining.warning { background: linear-gradient(135deg, #FFA726, #F57C00); box-shadow: 0 3px 12px rgba(255, 167, 38, 0.3); }
+.qr-days-remaining.danger { background: linear-gradient(135deg, #EF5350, #C62828); box-shadow: 0 3px 12px rgba(239, 83, 80, 0.3); }
+.qr-code-display { font-family: monospace; background: #fff; padding: 8px 12px; border-radius: 8px; font-size: 0.85em; color: #555; border: 1px dashed #A5D6A7; margin-top: 8px; text-align: center; letter-spacing: 1px; }
 </style>
 </head>
 <body>
@@ -1295,9 +1044,7 @@ letter-spacing: 1px;
 <button class="close-modal" onclick="closeBookTripModal()">×</button>
 <div style="font-size: 3em; margin-bottom: 10px;">🎫</div>
 <h3 style="color: #3949AB; margin-bottom: 15px; font-weight: 800;">تأكيد الحجز</h3>
-<p style="color: #555; margin-bottom: 20px; font-size: 0.92em; line-height: 1.5;">
-أدخل بياناتك لإتمام الحجز
-</p>
+<p style="color: #555; margin-bottom: 20px; font-size: 0.92em; line-height: 1.5;">أدخل بياناتك لإتمام الحجز</p>
 <div class="form-group">
 <label>📞 رقم هاتفك</label>
 <input type="tel" id="bookTripPhone" class="auth-input" placeholder="مثال: 0555123456">
@@ -1508,22 +1255,11 @@ letter-spacing: 1px;
 <button class="close-modal" onclick="closeQrInstructionModal()">×</button>
 <div class="qr-instruction-icon">📱</div>
 <h3 class="qr-instruction-title">تسجيل السائق عبر QR Code</h3>
-<p class="qr-instruction-text">
-مرحباً بك! لتصبح سائقاً معتمداً في Birine.Line، يجب عليك مسح كود QR الخاص بك.
-</p>
+<p class="qr-instruction-text">مرحباً بك! لتصبح سائقاً معتمداً في Birine.Line، يجب عليك مسح كود QR الخاص بك.</p>
 <div class="qr-instruction-steps">
-<div class="qr-step">
-<div class="qr-step-num">1</div>
-<div>اضغط على "فهمت" لفتح الكاميرا</div>
-</div>
-<div class="qr-step">
-<div class="qr-step-num">2</div>
-<div>وجّه الكاميرا نحو كود QR الخاص بك</div>
-</div>
-<div class="qr-step">
-<div class="qr-step-num">3</div>
-<div>سيتم التحقق تلقائياً وفتح نافذة التسجيل</div>
-</div>
+<div class="qr-step"><div class="qr-step-num">1</div><div>اضغط على "فهمت" لفتح الكاميرا</div></div>
+<div class="qr-step"><div class="qr-step-num">2</div><div>وجّه الكاميرا نحو كود QR الخاص بك</div></div>
+<div class="qr-step"><div class="qr-step-num">3</div><div>سيتم التحقق تلقائياً وفتح نافذة التسجيل</div></div>
 </div>
 <button class="qr-btn-understand" onclick="openQrScanner()">✅ فهمت، افتح الكاميرا</button>
 </div>
@@ -1533,10 +1269,7 @@ letter-spacing: 1px;
 <div id="qrScannerModal" class="modal-overlay">
 <div class="modal-content" style="max-width: 420px; padding: 0; overflow: hidden;">
 <div class="qr-scanner-header">
-<div class="qr-scanner-title">
-<span>📷</span>
-<span>مسح كود QR</span>
-</div>
+<div class="qr-scanner-title"><span>📷</span><span>مسح كود QR</span></div>
 <button class="qr-close-btn" onclick="closeQrScanner()">×</button>
 </div>
 <div class="qr-scanner-container">
@@ -1544,10 +1277,7 @@ letter-spacing: 1px;
 </div>
 <div style="padding: 15px; background: #fff;">
 <div class="qr-manual-input">
-<div class="qr-manual-label">
-<span>⌨️</span>
-<span>أو أدخل الكود يدوياً:</span>
-</div>
+<div class="qr-manual-label"><span>⌨️</span><span>أو أدخل الكود يدوياً:</span></div>
 <input type="text" id="qrManualCode" placeholder="أدخل كود QR هنا..." maxlength="20" style="text-transform: uppercase;">
 <button class="qr-manual-submit" onclick="validateManualQr()">🔍 تحقق من الكود</button>
 </div>
@@ -1585,6 +1315,7 @@ let lastSeenCancelledSpecials = new Set();
 let driverTripsListener = null;
 let lastDriverTripsIds = new Set();
 let driverTripsFirstLoad = true;
+let lastNotifiedFullTrips = new Set();
 let currentBookingTripId = null;
 let currentViewingTripId = null;
 let driverTripBookingsListener = null;
@@ -1595,17 +1326,20 @@ let qrScannerActive = false;
 
 // Valid QR Codes (Batch 1/20 - Codes 1 to 10)
 const VALID_QR_CODES = [
-'1234',
-'123345',
-'4444',
-'1221',
-'X7K9M2P4Q8R1',
-'J8N3V6X1Z4C7',
-'B3N5T8W2Y6Z9',
-'K8M2P5X9Q1W4',
-'AfcgMXAdx9G8',
-'A1aSQHqNgAC7'
+    'ANbrnTP3fAbn',
+    'AFbmOHnKYaXR',
+    'Avj7uff0LYTH',
+    'A8xlZM1JRcor',
+    'AeogrNwwmq6O',
+    'ALkTkx9NIQ0W',
+    'Aobtqn62tOy4',
+    'ACqplqK3yn9F',
+    'AfcgMXAdx9G8',
+    'A1aSQHqNgAC7'
 ];
+
+// نسخة للمقارنة غير الحساسة لحالة الأحرف
+const VALID_QR_CODES_UPPER = VALID_QR_CODES.map(c => c.toUpperCase());
 
 const FIXED_LOCATIONS = [
 { id: '01', name: 'وسط المدينة', lat: 35.633438, lng: 3.222985 },
@@ -2861,155 +2595,176 @@ showToast('❌ ' + (e.message || 'خطأ في المصادقة'), 'error');
 finally { btn.disabled=false; btn.textContent=type==='login'?'🔐 دخول':'✅ إنشاء حساب'; }
 }
 
-// QR Code Validation Functions
+// QR Code Validation Functions - FIXED VERSION
 async function validateQrCode(code) {
-const errorMsg = document.getElementById('qrErrorMessage');
-const successMsg = document.getElementById('qrSuccessMessage');
-errorMsg.classList.remove('show');
-successMsg.classList.remove('show');
+    const errorMsg = document.getElementById('qrErrorMessage');
+    const successMsg = document.getElementById('qrSuccessMessage');
+    errorMsg.classList.remove('show');
+    successMsg.classList.remove('show');
 
-// Check if code is valid
-if (!VALID_QR_CODES.includes(code)) {
-errorMsg.textContent = '❌ هذا الكود غير موجود في النظام';
-errorMsg.classList.add('show');
-return false;
-}
+    // 🔍 تنظيف الكود المدخل (إزالة المسافات والأحرف غير المرئية)
+    const cleanedCode = code.trim().replace(/\s+/g, '').replace(/[^a-zA-Z0-9]/g, '');
+    
+    console.log('🔍 الكود الممسوح (الأصلي):', code);
+    console.log('🔍 الكود بعد التنظيف:', cleanedCode);
+    console.log('🔍 الكود بأحرف كبيرة:', cleanedCode.toUpperCase());
+    console.log('📋 الأكواد الصالحة:', VALID_QR_CODES);
 
-// Check if code already used
-const qrDoc = await db.collection('qrCodes').doc(code).get();
-if (qrDoc.exists) {
-const qrData = qrDoc.data();
-if (qrData.status === 'used') {
-errorMsg.textContent = '❌ هذا الكود تم استخدامه مسبقاً من مستخدم آخر';
-errorMsg.classList.add('show');
-return false;
-}
-if (qrData.status === 'expired') {
-errorMsg.textContent = '❌ انتهت صلاحية هذا الكود';
-errorMsg.classList.add('show');
-return false;
-}
-}
+    if (!cleanedCode) {
+        errorMsg.textContent = '❌ الكود فارغ أو غير صالح';
+        errorMsg.classList.add('show');
+        return false;
+    }
 
-// Mark code as used
-await db.collection('qrCodes').doc(code).set({
-code: code,
-status: 'used',
-usedBy: currentUser.uid,
-scannedAt: firebase.firestore.FieldValue.serverTimestamp(),
-expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-batch: '1/20'
-});
+    // 🔑 المقارنة غير الحساسة لحالة الأحرف
+    const codeUpper = cleanedCode.toUpperCase();
+    const matchedCode = VALID_QR_CODES.find(c => c.toUpperCase() === codeUpper);
+    
+    if (!matchedCode) {
+        errorMsg.innerHTML = `❌ هذا الكود غير موجود في النظام<br><small style="color:#888">الكود المقروء: "${cleanedCode}"</small>`;
+        errorMsg.classList.add('show');
+        return false;
+    }
 
-successMsg.textContent = '✅ تم التحقق من الكود بنجاح! جاري فتح نافذة التسجيل...';
-successMsg.classList.add('show');
-return true;
+    console.log('✅ تم العثور على الكود:', matchedCode);
+
+    // التحقق من Firestore
+    const qrDoc = await db.collection('qrCodes').doc(matchedCode).get();
+    if (qrDoc.exists) {
+        const qrData = qrDoc.data();
+        if (qrData.status === 'used') {
+            errorMsg.textContent = '❌ هذا الكود تم استخدامه مسبقاً من مستخدم آخر';
+            errorMsg.classList.add('show');
+            return false;
+        }
+        if (qrData.status === 'expired') {
+            errorMsg.textContent = '❌ انتهت صلاحية هذا الكود';
+            errorMsg.classList.add('show');
+            return false;
+        }
+    }
+
+    // حفظ في Firestore
+    await db.collection('qrCodes').doc(matchedCode).set({
+        code: matchedCode,
+        status: 'used',
+        usedBy: currentUser.uid,
+        scannedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+        batch: '1/20'
+    });
+
+    successMsg.textContent = `✅ تم التحقق من الكود بنجاح! (${matchedCode}) جاري فتح نافذة التسجيل...`;
+    successMsg.classList.add('show');
+    return true;
 }
 
 function openQrInstructionModal() {
-document.getElementById('qrInstructionModal').classList.add('active');
+    document.getElementById('qrInstructionModal').classList.add('active');
 }
 
 function closeQrInstructionModal() {
-document.getElementById('qrInstructionModal').classList.remove('active');
+    document.getElementById('qrInstructionModal').classList.remove('active');
 }
 
 async function openQrScanner() {
-closeQrInstructionModal();
-document.getElementById('qrScannerModal').classList.add('active');
-document.getElementById('qrErrorMessage').classList.remove('show');
-document.getElementById('qrSuccessMessage').classList.remove('show');
-document.getElementById('qrManualCode').value = '';
+    closeQrInstructionModal();
+    document.getElementById('qrScannerModal').classList.add('active');
+    document.getElementById('qrErrorMessage').classList.remove('show');
+    document.getElementById('qrSuccessMessage').classList.remove('show');
+    document.getElementById('qrManualCode').value = '';
 
-// Initialize QR Scanner
-if (!html5QrCode) {
-html5QrCode = new Html5Qrcode("qr-reader");
-}
+    // Initialize QR Scanner
+    if (!html5QrCode) {
+        html5QrCode = new Html5Qrcode("qr-reader");
+    }
 
-try {
-await html5QrCode.start(
-{ facingMode: "environment" },
-{
-fps: 10,
-qrbox: { width: 250, height: 250 }
-},
-async (decodedText) => {
-// Stop scanner after successful scan
-if (qrScannerActive) {
-qrScannerActive = false;
-await html5QrCode.stop();
-}
+    try {
+        await html5QrCode.start(
+            { facingMode: "environment" },
+            {
+                fps: 10,
+                qrbox: { width: 250, height: 250 }
+            },
+            async (decodedText) => {
+                // Stop scanner after successful scan
+                if (qrScannerActive) {
+                    qrScannerActive = false;
+                    await html5QrCode.stop();
+                }
 
-// Validate the scanned code
-const isValid = await validateQrCode(decodedText);
-if (isValid) {
-setTimeout(() => {
-closeQrScanner();
-openDriverSetupModal();
-}, 1500);
-}
-},
-(error) => {
-// Ignore scan errors (continuous scanning)
-}
-);
-qrScannerActive = true;
-} catch (err) {
-console.error('QR Scanner Error:', err);
-showToast('⚠️ تعذر فتح الكاميرا. يمكنك إدخال الكود يدوياً.', 'warning');
-}
+                // Validate the scanned code
+                const isValid = await validateQrCode(decodedText);
+                if (isValid) {
+                    setTimeout(() => {
+                        closeQrScanner();
+                        openDriverSetupModal();
+                    }, 1500);
+                }
+            },
+            (error) => {
+                // Ignore scan errors (continuous scanning)
+            }
+        );
+        qrScannerActive = true;
+    } catch (err) {
+        console.error('QR Scanner Error:', err);
+        showToast('⚠️ تعذر فتح الكاميرا. يمكنك إدخال الكود يدوياً.', 'warning');
+    }
 }
 
 function closeQrScanner() {
-document.getElementById('qrScannerModal').classList.remove('active');
-if (html5QrCode && qrScannerActive) {
-html5QrCode.stop().catch(e => console.log('QR stop error:', e));
-qrScannerActive = false;
-}
+    document.getElementById('qrScannerModal').classList.remove('active');
+    if (html5QrCode && qrScannerActive) {
+        html5QrCode.stop().catch(e => console.log('QR stop error:', e));
+        qrScannerActive = false;
+    }
 }
 
 async function validateManualQr() {
-const code = document.getElementById('qrManualCode').value.trim().toUpperCase();
-if (!code) {
-showToast('⚠️ يرجى إدخال كود QR', 'warning');
-return;
-}
+    const code = document.getElementById('qrManualCode').value.trim();
+    if (!code) {
+        showToast('⚠️ يرجى إدخال كود QR', 'warning');
+        return;
+    }
 
-const isValid = await validateQrCode(code);
-if (isValid) {
-setTimeout(() => {
-closeQrScanner();
-openDriverSetupModal();
-}, 1500);
-}
+    console.log('⌨️ الكود المدخل يدوياً:', code);
+    
+    const isValid = await validateQrCode(code);
+    if (isValid) {
+        setTimeout(() => {
+            closeQrScanner();
+            openDriverSetupModal();
+        }, 1500);
+    }
 }
 
 // Get days remaining for QR code
 async function getQrDaysRemaining() {
-if (!currentDriver?.uid) return null;
-try {
-const qrSnapshot = await db.collection('qrCodes')
-.where('usedBy', '==', currentDriver.uid)
-.where('status', '==', 'used')
-.limit(1)
-.get();
+    if (!currentDriver?.uid) return null;
+    try {
+        const qrSnapshot = await db.collection('qrCodes')
+            .where('usedBy', '==', currentDriver.uid)
+            .where('status', '==', 'used')
+            .limit(1)
+            .get();
 
-if (qrSnapshot.empty) return null;
+        if (qrSnapshot.empty) return null;
 
-const qrData = qrSnapshot.docs[0].data();
-const expiresAt = qrData.expiresAt?.toDate ? qrData.expiresAt.toDate() : new Date(qrData.expiresAt);
-const now = new Date();
-const daysRemaining = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24));
+        const qrData = qrSnapshot.docs[0].data();
+        const expiresAt = qrData.expiresAt?.toDate ? qrData.expiresAt.toDate() : new Date(qrData.expiresAt);
+        const now = new Date();
+        const daysRemaining = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24));
 
-return {
-daysRemaining: daysRemaining,
-expiresAt: expiresAt,
-code: qrData.code
-};
-} catch (e) {
-console.error('Error getting QR days:', e);
-return null;
-}
+        return {
+            daysRemaining: daysRemaining,
+            expiresAt: expiresAt,
+            code: qrData.code
+        };
+    } catch (e) {
+        console.error('Error getting QR days:', e);
+        return null;
+    }
 }
 
 async function completeDriverSetup() {
